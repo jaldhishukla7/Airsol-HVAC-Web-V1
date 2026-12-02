@@ -127,6 +127,53 @@ export default function HomePage() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        {/* AirnoX Metal Urban Furniture Showcase (matching ProKitchen card layout) */}
+        <div className="mt-16">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-display text-2xl font-bold text-navy sm:text-3xl dark:text-white">
+              Metal Urban Furniture
+            </h3>
+            <span className="rounded-full bg-cyan/15 px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-cyan-ink uppercase ring-1 ring-cyan/35 dark:bg-cyan/20 dark:text-cyan">
+              NEW LINEUP
+            </span>
+          </div>
+
+          <Link
+            href="/products/airnox"
+            className="group mt-5 grid overflow-hidden rounded-2xl border border-line bg-navy shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan lg:grid-cols-[1.05fr_1fr] dark:border-line-dark"
+          >
+            <div className="relative min-h-[260px] overflow-hidden bg-navy-900 sm:min-h-[320px]">
+              <Image
+                src="/images/products/airnox-urban-furniture.jpg"
+                alt="Airsol AirnoX commercial metal urban furniture lineup including benches, planters and bollards"
+                fill
+                sizes="(min-width: 1024px) 620px, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div className="blueprint-dark relative flex flex-col justify-center p-7 text-white sm:p-10">
+              <div className="inline-flex w-fit items-center gap-2 font-mono text-xs font-semibold tracking-wider text-cyan uppercase">
+                <span className="grid size-8 place-items-center rounded-full bg-cyan/15 text-cyan ring-1 ring-cyan/35">
+                  <HvacIcon name="urbanBench" className="size-4" />
+                </span>
+                <span>METAL URBAN FURNITURE</span>
+              </div>
+              <h4 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Airsol AirnoX
+              </h4>
+              <p className="mt-3 max-w-[50ch] text-[15.5px] leading-relaxed text-slate-300">
+                One coordinated lineup covering outdoor &amp; park benches, architectural planter boxes, SS 304/316
+                bollards, litter &amp; recycling bins, bus &amp; car parking shelters, pergolas, canteen tables, and
+                street lighting. Custom fabricated on request.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan transition-colors group-hover:text-white">
+                <span>Explore AirnoX Lineup</span>
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </div>
+          </Link>
+        </div>
       </section>
 
       {/* Turnkey Services */}

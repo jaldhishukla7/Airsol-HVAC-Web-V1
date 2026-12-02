@@ -452,10 +452,13 @@ export function ClientLogo({
   if (size === "sm") {
     return (
       <span className={cn("inline-flex items-center gap-2.5", className)}>
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-slate-200/80">
+        <span
+          style={{ backgroundColor: "#ffffff" }}
+          className="grid size-8 shrink-0 place-items-center rounded-lg p-0.5 shadow-sm ring-1 ring-slate-200/80"
+        >
           <EmblemSvg brand={brand} />
         </span>
-        <span className="font-display text-lg font-bold tracking-tight whitespace-nowrap text-navy dark:text-white">
+        <span className="font-sans text-base font-bold tracking-normal whitespace-nowrap text-navy dark:text-white">
           {client}
         </span>
       </span>
@@ -464,8 +467,9 @@ export function ClientLogo({
 
   return (
     <div
+      style={{ backgroundColor: "#ffffff" }}
       className={cn(
-        "flex items-center gap-3 rounded-lg bg-white px-3.5 py-2.5 shadow-sm ring-1 ring-slate-200/80",
+        "flex items-center gap-3 rounded-lg px-3.5 py-2.5 shadow-sm ring-1 ring-slate-200/80",
         size === "lg" && "px-5 py-3.5",
         className,
       )}
@@ -474,8 +478,8 @@ export function ClientLogo({
       <div className="min-w-0 leading-none">
         <p
           className={cn(
-            "truncate font-display font-extrabold tracking-tight",
-            size === "lg" ? "text-xl" : "text-[15px]",
+            "truncate font-sans font-extrabold tracking-normal",
+            size === "lg" ? "text-xl" : "text-[14.5px]",
           )}
           style={{ color: brand.primary }}
         >
@@ -483,7 +487,7 @@ export function ClientLogo({
         </p>
         {brand.sub ? (
           <p
-            className="mt-0.5 truncate font-mono text-[9.5px] font-semibold tracking-wider uppercase"
+            className="mt-1 truncate font-mono text-[9.5px] font-semibold tracking-wider uppercase"
             style={{ color: brand.accent }}
           >
             {brand.sub}

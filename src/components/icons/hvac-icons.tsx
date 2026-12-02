@@ -220,6 +220,16 @@ const paths = {
       <path d="M12 10v0" />
     </>
   ),
+  /** Metal urban bench / street furniture. */
+  urbanBench: (
+    <>
+      <path d="M4 13h16" />
+      <path d="M5 9h14" />
+      <path d="M5 9v4M19 9v4M12 9v4" />
+      <path d="M3 15h18" />
+      <path d="M6 15v5M18 15v5" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

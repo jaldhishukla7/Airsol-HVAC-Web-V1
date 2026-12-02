@@ -28,6 +28,7 @@ const SPEC_TAGS: Partial<Record<IconName, string>> = {
   globe: "INTERNATIONAL EXPORT",
   fireSafety: "FIRE SAFETY & AMC",
   landmark: "PSU & GOVERNMENT",
+  urbanBench: "METAL URBAN FURNITURE",
 };
 
 /** Engineered card for HVAC products, services and industry applications. */

@@ -3,7 +3,7 @@ import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { SERVICES } from "@content/services";
 import type { IconName } from "@/components/icons/hvac-icons";
 
-export type NavLeaf = { label: string; href: string; icon?: IconName; description?: string };
+export type NavLeaf = { label: string; href: string; icon?: IconName; description?: string; badge?: string };
 export type NavItem = NavLeaf & { mega?: { heading: string; items: NavLeaf[]; footer?: NavLeaf } };
 
 export const MAIN_NAV: NavItem[] = [
@@ -28,6 +28,7 @@ export const MAIN_NAV: NavItem[] = [
       footer: { label: "All services", href: "/services" },
     },
   },
+  { label: "AirnoX", href: "/products/airnox", badge: "NEW" },
   { label: "Industries", href: "/industries" },
   { label: "Projects", href: "/projects" },
   { label: "Tools", href: "/tools" },

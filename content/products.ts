@@ -494,6 +494,12 @@ export const PRODUCT_EXTRAS = [
     summary: "Supply and extract systems for buildings, basements and industrial spaces.",
     href: "/services/industrial-ventilation",
   },
+  {
+    name: "AirnoX Metal Urban Furniture",
+    icon: "urbanBench" as const,
+    summary: "Outdoor benches, architectural planters, SS bollards, litter bins, shelters, pergolas and canteen tables.",
+    href: "/products/airnox",
+  },
 ];
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "/",
     "/products",
+    "/products/airnox",
     "/services",
     "/industries",
     "/projects",

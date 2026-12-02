@@ -111,7 +111,7 @@ export function ProjectCard({
             </p>
           </div>
 
-          <H className="mt-1.5 font-display text-[1.05rem] leading-snug font-bold tracking-tight text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
+          <H className="mt-1.5 font-sans text-[15px] leading-snug font-bold tracking-normal text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
             {project.client}
           </H>
 
@@ -154,7 +154,7 @@ export function ProjectCard({
           </p>
         </div>
 
-        <H className="mt-2 font-display text-[1.3rem] leading-snug font-bold tracking-tight text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
+        <H className="mt-2 font-sans text-lg leading-snug font-bold tracking-normal text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
           {project.client}
         </H>
 
