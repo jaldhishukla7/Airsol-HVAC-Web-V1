@@ -9,6 +9,7 @@ import { PROJECTS, getProject, getSector } from "@content/projects";
 import { SERVICES } from "@content/services";
 import { HvacIcon, type IconName } from "@/components/icons/hvac-icons";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { ClientLogo } from "@/components/sections/client-logo";
 import { Gallery } from "@/components/sections/gallery";
 import { DuctDivider } from "@/components/sections/page-header";
 import { ProjectCard, ProjectCover } from "@/components/sections/project-card";
@@ -89,6 +90,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <HvacIcon name={sector.icon} className="size-4" />
               {sector.label}
             </Link>
+            <div className="mt-5">
+              <ClientLogo slug={p.slug} client={p.client} size="lg" className="w-fit" />
+            </div>
             <h1 className="mt-4 font-display text-5xl leading-[1.02] font-semibold text-white sm:text-6xl">{p.client}</h1>
             <p className="mt-5 max-w-[58ch] text-[17px] leading-relaxed text-mist">{p.overview}</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -104,7 +108,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
           <div className="animate-schematic-in">
             {cover ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-navy-900">
                 <Image src={cover.src} alt={cover.alt} fill priority sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
               </div>
             ) : (
