@@ -26,6 +26,8 @@ const SPEC_TAGS: Partial<Record<IconName, string>> = {
   thermometer: "THERMAL CONTROL",
   ruler: "CUSTOM CALIBRATED",
   globe: "INTERNATIONAL EXPORT",
+  fireSafety: "FIRE SAFETY & AMC",
+  landmark: "PSU & GOVERNMENT",
 };
 
 /** Engineered card for HVAC products, services and industry applications. */

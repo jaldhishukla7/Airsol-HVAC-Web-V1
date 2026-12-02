@@ -80,19 +80,19 @@ export default function HomePage() {
             </div>
             <div className="relative border-l-2 border-cyan pl-4">
               <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-cyan">
-                STATIC PRESSURE
+                SKILL MANPOWER
               </span>
               <p className="mt-1 font-display text-3xl font-extrabold text-navy sm:text-4xl dark:text-white">
-                2,500 <span className="text-xl font-bold text-cyan">Pa</span>
+                60+ <span className="text-xl font-bold text-cyan">Specialists</span>
               </p>
-              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">Heavy-duty industrial static pressure</p>
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">Engineers, fabricators &amp; site technicians</p>
             </div>
             <div className="relative border-l-2 border-cyan pl-4">
               <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-cyan">
                 TRACK RECORD
               </span>
               <p className="mt-1 font-display text-3xl font-extrabold text-navy sm:text-4xl dark:text-white">
-                5+ <span className="text-xl font-bold text-cyan">Years</span>
+                7+ <span className="text-xl font-bold text-cyan">Years</span>
               </p>
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">Turnkey engineering &amp; contracting</p>
             </div>

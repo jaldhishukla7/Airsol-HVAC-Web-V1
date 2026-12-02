@@ -78,7 +78,15 @@ export const SITE = {
   certifications: todo<string[]>([], "No certifications are published until supplied with evidence."),
 
   /** TODO_CONFIRM: add profile URLs the firm actually owns. */
-  social: todo<{ label: string; href: string }[]>([], "Add LinkedIn / other official profiles if any."),
+  instagram: {
+    handle: "@airsol.hvac",
+    url: "https://www.instagram.com/airsol.hvac/",
+  },
+  social: {
+    value: [{ label: "Instagram", href: "https://www.instagram.com/airsol.hvac/" }],
+    confirmed: true,
+    note: "Official Instagram profile (@airsol.hvac).",
+  },
 
   markets: ["India", "UAE", "USA", "Other international markets"],
 } as const;
@@ -120,7 +128,7 @@ export const LOCATIONS: Location[] = [
 
 /** Years in operation, computed from the single founding-year value. */
 export function yearsInOperation(now: Date = new Date()): number {
-  return Math.max(1, now.getFullYear() - SITE.foundedYear.value);
+  return Math.max(7, now.getFullYear() - SITE.foundedYear.value);
 }
 
 export const absoluteUrl = (path = "/") => new URL(path, SITE.url).toString();
@@ -128,8 +136,10 @@ export const absoluteUrl = (path = "/") => new URL(path, SITE.url).toString();
 export const mailto = (subject?: string) =>
   `mailto:${SITE.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 
-export const whatsappUrl = (text = "Hello Airsol, I would like to discuss an HVAC requirement.") =>
-  `https://wa.me/${SITE.phone.whatsapp}?text=${encodeURIComponent(text)}`;
+export const whatsappUrl = (
+  text = "Hello Airsol, I would like to discuss an HVAC requirement.",
+  whatsappNumber: string = SITE.phone.whatsapp,
+) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 /**
  * Collects every unconfirmed value so the README / admin can list them.

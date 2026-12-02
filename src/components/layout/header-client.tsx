@@ -13,6 +13,16 @@ import type { NavItem } from "@/lib/nav";
 import { SITE, mailto } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+function InstagramGlyph({ className = "size-3.5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function HeaderClient({ nav }: { nav: NavItem[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -56,10 +66,22 @@ export function HeaderClient({ nav }: { nav: NavItem[] }) {
               </a>
             </li>
           </ul>
-          <Link href="/international" className="flex items-center gap-1.5 whitespace-nowrap text-cyan transition-colors hover:text-white">
-            <Globe className="size-3 sm:size-3.5" strokeWidth={1.5} aria-hidden />
-            <span>India, UAE &amp; Global Projects</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
+            <a
+              href={SITE.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-cyan"
+            >
+              <InstagramGlyph className="size-3 text-cyan sm:size-3.5" />
+              <span>{SITE.instagram.handle}</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <Link href="/international" className="flex items-center gap-1.5 whitespace-nowrap text-cyan transition-colors hover:text-white">
+              <Globe className="size-3 sm:size-3.5" strokeWidth={1.5} aria-hidden />
+              <span>India, UAE &amp; Global Projects</span>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -173,28 +195,40 @@ function MegaMenuItem({
         if (!ref.current?.contains(e.relatedTarget as Node)) onOpenChange(false);
       }}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => {
-          if (open && Date.now() - hoverOpenedAt.current < 400) return;
-          onOpenChange(!open);
-        }}
+      <div
         className={cn(
-          "flex items-center gap-1.5 rounded-lg px-3 py-2 text-[15px] font-medium tracking-tight transition-colors",
+          "flex items-center rounded-lg transition-colors",
           open || active
             ? "bg-slate-100 font-semibold text-steel dark:bg-white/10 dark:text-cyan"
             : "text-slate-700 hover:bg-slate-50 hover:text-navy dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white",
         )}
       >
-        {item.label}
-        <ChevronDown
-          aria-hidden
-          strokeWidth={1.75}
-          className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
-        />
-      </button>
+        <Link
+          href={item.href}
+          aria-current={active ? "page" : undefined}
+          onClick={() => onOpenChange(false)}
+          className="py-2 pl-3 pr-1 text-[15px] font-medium tracking-tight"
+        >
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={`Toggle ${item.label} menu`}
+          onClick={() => {
+            if (open && Date.now() - hoverOpenedAt.current < 400) return;
+            onOpenChange(!open);
+          }}
+          className="py-2 pl-0.5 pr-2.5"
+        >
+          <ChevronDown
+            aria-hidden
+            strokeWidth={1.75}
+            className={cn("size-4 transition-transform duration-200", open && "rotate-180")}
+          />
+        </button>
+      </div>
       <div
         id={panelId}
         data-open={open}
@@ -217,6 +251,7 @@ function MegaMenuItem({
               <li key={leaf.href + leaf.label}>
                 <Link
                   href={leaf.href}
+                  onClick={() => onOpenChange(false)}
                   className="group flex gap-3.5 rounded-xl p-3 transition-colors hover:bg-slate-100 focus-visible:bg-slate-100 dark:hover:bg-white/5 dark:focus-visible:bg-white/5"
                 >
                   {leaf.icon ? (
@@ -297,6 +332,16 @@ function MobileMenu({ nav }: { nav: NavItem[] }) {
           </nav>
 
           <div className="mt-auto space-y-4 border-t border-slate-200 pt-6 dark:border-white/10">
+            <a
+              href={SITE.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
+            >
+              <InstagramGlyph className="size-4 text-steel dark:text-cyan" />
+              <span>Instagram {SITE.instagram.handle}</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
             <ThemeToggle variant="full" />
             <Button asChild size="lg" className="w-full">
               <Link href="/request-a-quote">Request a quote</Link>

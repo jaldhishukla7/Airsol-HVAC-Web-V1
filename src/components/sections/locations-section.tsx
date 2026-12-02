@@ -71,6 +71,22 @@ export function LocationsSection({ className, headingLevel = "h2" }: { className
                     {SITE.email}
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={SITE.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 font-semibold hover:text-cyan"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden className="size-5 shrink-0 text-cyan" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>{SITE.instagram.handle}</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
               </ul>
               {loc.mapUrl ? (
                 <a

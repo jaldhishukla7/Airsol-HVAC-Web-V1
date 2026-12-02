@@ -76,9 +76,14 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
         <p className="mt-2 text-[15px] text-graphite">
           Thank you, {done.name.split(" ")[0]}. Our sales team has your request (reference{" "}
           <strong>{done.reference}</strong>) and will reply from {SITE.email}. For anything urgent, call{" "}
-          <a className="font-semibold text-steel underline" href={`tel:${SITE.phone.tel}`}>
-            {SITE.phone.display}
-          </a>
+          {SITE.phones.map((p, idx) => (
+            <span key={p.tel}>
+              <a className="font-semibold text-steel underline" href={`tel:${p.tel}`}>
+                {p.display}
+              </a>
+              {idx < SITE.phones.length - 1 ? " or " : ""}
+            </span>
+          ))}
           .
         </p>
         <Button variant="outline" size="sm" className="mt-5" onClick={() => setDone(null)}>

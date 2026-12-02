@@ -95,9 +95,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <Button asChild size="lg">
                 <Link href="#quote-title">Discuss a similar project</Link>
               </Button>
-              <Button asChild size="lg" variant="ghostDark">
-                <a href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
-              </Button>
+              {SITE.phones.map((ph) => (
+                <Button key={ph.tel} asChild size="lg" variant="ghostDark">
+                  <a href={`tel:${ph.tel}`}>Call {ph.display}</a>
+                </Button>
+              ))}
             </div>
           </div>
           <div className="animate-schematic-in">

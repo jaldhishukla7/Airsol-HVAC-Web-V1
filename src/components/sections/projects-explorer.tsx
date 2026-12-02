@@ -6,7 +6,7 @@ import type { Project, Sector } from "@content/projects";
 import { ProjectCard } from "@/components/sections/project-card";
 import { cn } from "@/lib/utils";
 
-/** Filter chips plus an animated, re-flowing grid of project cards. */
+/** Filter chips plus an animated, compact grid of project cards. */
 export function ProjectsExplorer({ projects, sectors }: { projects: Project[]; sectors: Sector[] }) {
   const [filter, setFilter] = useState<string>("all");
   const reduce = useReducedMotion();
@@ -28,14 +28,16 @@ export function ProjectsExplorer({ projects, sectors }: { projects: Project[]; s
               aria-pressed={on}
               onClick={() => setFilter(c.id)}
               className={cn(
-                "relative rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                on ? "border-navy text-white" : "border-line text-graphite hover:border-steel hover:text-steel",
+                "relative rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+                on
+                  ? "border-navy text-white dark:border-cyan"
+                  : "border-line text-graphite hover:border-steel hover:text-steel dark:border-line-dark dark:text-slate-300 dark:hover:border-cyan dark:hover:text-cyan",
               )}
             >
               {on ? (
                 <motion.span
                   layoutId="chip-bg"
-                  className="absolute inset-0 -z-0 rounded-full bg-navy"
+                  className="absolute inset-0 -z-0 rounded-full bg-navy dark:bg-steel"
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
                 />
               ) : null}
@@ -49,7 +51,7 @@ export function ProjectsExplorer({ projects, sectors }: { projects: Project[]; s
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} projects
       </p>
-      <motion.ul layout={!reduce} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout={!reduce} className="mt-7 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((p) => (
             <motion.li
@@ -58,9 +60,9 @@ export function ProjectsExplorer({ projects, sectors }: { projects: Project[]; s
               initial={reduce ? false : { opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
-              <ProjectCard project={p} headingLevel="h2" />
+              <ProjectCard project={p} headingLevel="h2" compact />
             </motion.li>
           ))}
         </AnimatePresence>

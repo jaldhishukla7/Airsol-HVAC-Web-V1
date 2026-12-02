@@ -16,9 +16,14 @@ export function QuoteSection({ projectType, subject }: { projectType?: ProjectTy
           </p>
           <p className="mt-6 text-sm text-muted">
             Prefer to talk?{" "}
-            <a href={`tel:${SITE.phone.tel}`} className="font-semibold text-steel underline">
-              {SITE.phone.display}
-            </a>
+            {SITE.phones.map((p, idx) => (
+              <span key={p.tel}>
+                <a href={`tel:${p.tel}`} className="font-semibold text-steel underline">
+                  {p.display}
+                </a>
+                {idx < SITE.phones.length - 1 ? " / " : ""}
+              </span>
+            ))}
           </p>
         </div>
         <div className="relative rounded-lg border border-line bg-white p-5 sm:p-7">

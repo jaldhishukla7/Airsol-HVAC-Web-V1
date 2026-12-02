@@ -54,10 +54,14 @@ export default function RequestQuotePage() {
               </a>{" "}
               and mention your name so we can match them to this request.
             </p>
-            <a href={`tel:${SITE.phone.tel}`} className="mt-4 inline-flex items-center gap-2 font-semibold text-navy hover:text-steel">
-              <Phone className="size-4" strokeWidth={1.5} aria-hidden />
-              {SITE.phone.display}
-            </a>
+            <div className="mt-4 flex flex-col gap-2">
+              {SITE.phones.map((p) => (
+                <a key={p.tel} href={`tel:${p.tel}`} className="inline-flex items-center gap-2 font-semibold text-navy hover:text-steel">
+                  <Phone className="size-4" strokeWidth={1.5} aria-hidden />
+                  {p.display}
+                </a>
+              ))}
+            </div>
           </div>
         </aside>
       </div>

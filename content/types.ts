@@ -43,6 +43,7 @@ export const PROJECT_TYPES = [
   { value: "ducting", label: "Ducting" },
   { value: "industrial-ventilation", label: "Industrial ventilation" },
   { value: "basement-ventilation", label: "Basement ventilation" },
+  { value: "fire-safety", label: "Fire safety installation & AMC" },
   { value: "other", label: "Other" },
 ] as const;
 

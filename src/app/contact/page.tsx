@@ -25,10 +25,24 @@ export default function ContactPage() {
             <a href={`tel:${p.tel}`}>{p.display}</a>
           </Button>
         ))}
-        <Button asChild size="lg">
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden strokeWidth={1.5} />
-            WhatsApp Us<span className="sr-only"> (opens in a new tab)</span>
+        {SITE.phones.map((p) => (
+          <Button key={p.whatsapp} asChild size="lg">
+            <a href={whatsappUrl(undefined, p.whatsapp)} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden strokeWidth={1.5} />
+              WhatsApp {p.display}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </Button>
+        ))}
+        <Button asChild size="lg" variant="ghostDark">
+          <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+            Instagram {SITE.instagram.handle}
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </Button>
       </PageHeader>

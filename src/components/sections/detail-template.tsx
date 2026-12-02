@@ -32,9 +32,11 @@ export function DetailTemplate({
         <Button asChild size="lg">
           <Link href="#quote-title">Request a quote</Link>
         </Button>
-        <Button asChild size="lg" variant="ghostDark">
-          <a href={`tel:${SITE.phone.tel}`}>Call {SITE.phone.display}</a>
-        </Button>
+        {SITE.phones.map((p) => (
+          <Button key={p.tel} asChild size="lg" variant="ghostDark">
+            <a href={`tel:${p.tel}`}>Call {p.display}</a>
+          </Button>
+        ))}
       </PageHeader>
 
       <div className="container-x grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_380px]">

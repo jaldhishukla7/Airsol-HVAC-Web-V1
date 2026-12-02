@@ -44,6 +44,22 @@ export function Footer() {
                 <span>{SITE.email}</span>
               </a>
             </li>
+            <li>
+              <a
+                href={SITE.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 no-underline text-slate-300 transition-colors hover:text-cyan"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden className="size-4 shrink-0 text-cyan" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Instagram: {SITE.instagram.handle}</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
             {LOCATIONS.map((loc) => (
               <li key={loc.id} className="flex gap-3">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-cyan" strokeWidth={1.5} aria-hidden />

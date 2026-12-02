@@ -14,87 +14,88 @@ function WhatsAppGlyph() {
 }
 
 /**
- * Floating contact: WhatsApp button plus a call button that opens a small
- * menu with both phone numbers.
+ * Floating contact: WhatsApp menu and Call menu, each showing both phone numbers.
  */
 export function FloatingContact() {
-  const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<"call" | "whatsapp" | null>(null);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    if (!openMenu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenMenu(null);
+    const onDown = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpenMenu(null);
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onDown);
     };
-  }, [open]);
+  }, [openMenu]);
 
   return (
     <div ref={ref} className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       <AnimatePresence>
-        {open ? (
+        {openMenu ? (
           <motion.ul
-            id="call-menu"
+            id={openMenu === "call" ? "call-menu" : "whatsapp-menu"}
             initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-64 origin-bottom-right overflow-hidden rounded-xl border border-line bg-white shadow-2xl dark:border-line-dark dark:bg-navy-900"
           >
-            {SITE.phones.map((p) => (
-              <li key={p.tel} className="border-b border-line last:border-0 dark:border-line-dark">
-                <a href={`tel:${p.tel}`} className="flex items-center gap-3 px-4 py-3 hover:bg-ice dark:hover:bg-navy-800">
-                  <span className="grid size-9 place-items-center rounded-full bg-navy text-cyan dark:bg-navy-800 dark:text-cyan">
-                    <Phone className="size-4" strokeWidth={1.5} aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-navy dark:text-white">{p.display}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 px-4 py-3 hover:bg-ice dark:hover:bg-navy-800"
-              >
-                <span className="grid size-9 place-items-center rounded-full bg-[#1f7a4c] text-white">
-                  <MessageCircle className="size-4" strokeWidth={1.5} aria-hidden />
-                </span>
-                <span className="font-semibold text-navy dark:text-white">
-                  WhatsApp {SITE.phone.display}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </span>
-              </a>
-            </li>
+            {openMenu === "call"
+              ? SITE.phones.map((p) => (
+                  <li key={p.tel} className="border-b border-line last:border-0 dark:border-line-dark">
+                    <a href={`tel:${p.tel}`} className="flex items-center gap-3 px-4 py-3 hover:bg-ice dark:hover:bg-navy-800">
+                      <span className="grid size-9 place-items-center rounded-full bg-navy text-cyan dark:bg-navy-800 dark:text-cyan">
+                        <Phone className="size-4" strokeWidth={1.5} aria-hidden />
+                      </span>
+                      <span className="block font-semibold text-navy dark:text-white">{p.display}</span>
+                    </a>
+                  </li>
+                ))
+              : SITE.phones.map((p) => (
+                  <li key={p.whatsapp} className="border-b border-line last:border-0 dark:border-line-dark">
+                    <a
+                      href={whatsappUrl(undefined, p.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-ice dark:hover:bg-navy-800"
+                    >
+                      <span className="grid size-9 place-items-center rounded-full bg-[#1f7a4c] text-white">
+                        <MessageCircle className="size-4" strokeWidth={1.5} aria-hidden />
+                      </span>
+                      <span className="font-semibold text-navy dark:text-white">
+                        WhatsApp {p.display}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
           </motion.ul>
         ) : null}
       </AnimatePresence>
-      <a
-        href={whatsappUrl()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Airsol on WhatsApp (opens in a new tab)"
-        className="grid size-13 place-items-center rounded-full bg-[#1f7a4c] text-white shadow-lg transition-transform hover:scale-105"
-      >
-        <WhatsAppGlyph />
-      </a>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
+        onClick={() => setOpenMenu((m) => (m === "whatsapp" ? null : "whatsapp"))}
+        aria-expanded={openMenu === "whatsapp"}
+        aria-controls="whatsapp-menu"
+        aria-label={openMenu === "whatsapp" ? "Close WhatsApp options" : "Chat with Airsol on WhatsApp"}
+        className="grid size-13 place-items-center rounded-full bg-[#1f7a4c] text-white shadow-lg transition-transform hover:scale-105"
+      >
+        {openMenu === "whatsapp" ? <X className="size-5" strokeWidth={1.5} aria-hidden /> : <WhatsAppGlyph />}
+      </button>
+      <button
+        type="button"
+        onClick={() => setOpenMenu((m) => (m === "call" ? null : "call"))}
+        aria-expanded={openMenu === "call"}
         aria-controls="call-menu"
-        aria-label={open ? "Close call options" : "Call Airsol"}
+        aria-label={openMenu === "call" ? "Close call options" : "Call Airsol"}
         className="relative grid size-13 place-items-center rounded-full bg-navy text-white shadow-lg ring-1 ring-cyan/40 transition-transform hover:scale-105"
       >
-        {open ? <X className="size-5" strokeWidth={1.5} aria-hidden /> : <Phone className="size-5" strokeWidth={1.5} aria-hidden />}
+        {openMenu === "call" ? <X className="size-5" strokeWidth={1.5} aria-hidden /> : <Phone className="size-5" strokeWidth={1.5} aria-hidden />}
       </button>
     </div>
   );

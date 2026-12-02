@@ -542,6 +542,82 @@ export const SERVICES: DetailPage[] = [
       { label: "Contact us", href: "/contact" },
     ],
   },
+  {
+    slug: "fire-safety-installation-amc",
+    name: "Fire Safety Installation and AMC Services",
+    short: "Fire safety installation & AMC",
+    icon: "fireSafety",
+    seoTitle: "Fire Safety Installation & AMC Services | Airsol",
+    metaDescription:
+      "Fire safety system installation, smoke extraction integration, hydrant and sprinkler works, and Annual Maintenance Contracts (AMC) by Airsol.",
+    h1: "Fire safety installation and AMC services",
+    summary:
+      "Complete fire protection installations, smoke-management integration with HVAC systems, and scheduled Annual Maintenance Contracts (AMC) for industrial, commercial and hospitality facilities.",
+    quoteProjectType: "fire-safety",
+    sections: [
+      {
+        heading: "Integrated fire protection and smoke management",
+        paragraphs: [
+          "Fire safety in modern factories, hospitals, commercial buildings and commercial kitchens works hand in hand with HVAC and ventilation. When a fire or smoke event occurs, fire suppression, hydrant lines, fire dampers, staircase pressurization and basement smoke extraction must operate together reliably.",
+          "Our engineering and site teams deliver fire safety installations alongside our HVAC and ventilation contracts, ensuring pipework, dampers, detection interfaces and exhaust systems are coordinated cleanly without site clashes.",
+        ],
+      },
+      {
+        heading: "Fire safety installation scope",
+        paragraphs: [
+          "We execute fire hydrant systems, wet and dry risers, automatic sprinkler networks, fire pump rooms, hose reels, portable extinguishers and kitchen hood suppression coordination. Every installation is pressure-tested, flushed and commissioned to match project specifications and local fire authority guidelines.",
+          "For facilities with ducted HVAC, we integrate motorized fire and smoke dampers, AHU trip interlocks and high-temperature smoke exhaust fans so HVAC systems support containment rather than spreading smoke.",
+        ],
+      },
+      {
+        heading: "Annual Maintenance Contracts (AMC)",
+        paragraphs: [
+          "Fire safety systems sit idle until an emergency — which makes routine inspection and testing essential. Under our AMC services, our technicians conduct scheduled preventive checks on fire pumps, jockey pumps, hydrant valves, sprinkler heads, pressure gauges, alarm panels, smoke extract fans and HVAC fire dampers.",
+          "After each inspection visit, you receive a clear condition log, pressure readings and corrective recommendations, keeping your facility compliant and ready year-round.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Protection systems", value: "Hydrant lines, sprinkler networks, hose reels, pump rooms" },
+      { label: "HVAC integration", value: "Fire & smoke dampers, AHU trip interlocks, smoke extraction" },
+      { label: "Testing", value: "Hydrostatic pressure testing, flow checks and commissioning" },
+      { label: "AMC coverage", value: "Quarterly / monthly preventive inspections and breakdown support" },
+      { label: "Documentation", value: "Inspection checklists, pressure logs and service reports" },
+    ],
+    selectionInputs: [
+      "Building layout, floor area and occupancy type",
+      "Fire consultant drawings or NOC requirements",
+      "Pump room and water storage details",
+      "Existing fire & HVAC equipment list (for AMC)",
+      "Preferred inspection schedule",
+    ],
+    applications: [
+      "Manufacturing plants and warehouses",
+      "Pharmaceutical and healthcare facilities",
+      "Hotels, restaurants and commercial kitchens",
+      "Commercial buildings and basements",
+    ],
+    faqs: [
+      {
+        q: "Do you handle both new fire safety installations and AMCs for existing buildings?",
+        a: "Yes. We undertake turnkey fire safety installations for new and retrofit projects, as well as Annual Maintenance Contracts after an initial site audit.",
+      },
+      {
+        q: "Can you combine HVAC maintenance and fire safety AMC under one contract?",
+        a: "Yes. Combining HVAC, kitchen exhaust, smoke extraction and fire safety maintenance keeps scheduling simple and ensures interlocks between systems are tested together.",
+      },
+      {
+        q: "What is checked during a fire safety AMC visit?",
+        a: "Main, diesel and jockey pump operation, system pressure, hydrant and landing valves, hose reels, sprinkler lines, fire dampers, alarm indicators and extinguisher readiness.",
+      },
+    ],
+    related: [
+      { label: "Basement ventilation", href: "/services/basement-ventilation" },
+      { label: "Maintenance and support", href: "/services/maintenance-support" },
+      { label: "Commercial kitchen exhaust", href: "/services/commercial-kitchen-exhaust" },
+      { label: "Contact us", href: "/contact" },
+    ],
+  },
 ];
 
 /** Service on the facts list without its own route; shown on /services. */

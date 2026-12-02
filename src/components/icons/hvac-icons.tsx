@@ -204,6 +204,22 @@ const paths = {
       <path d="M7 13l2 2M10 10l1.5 1.5M13 7l2 2" />
     </>
   ),
+  /** Fire safety shield and flame. */
+  fireSafety: (
+    <>
+      <path d="M12 2l7 3.5v6c0 5-3.2 8.7-7 10.5-3.8-1.8-7-5.5-7-10.5v-6L12 2z" />
+      <path d="M12.2 8.2c.3 1.7 2.3 2.5 2.3 4.6a2.7 2.7 0 0 1-5.4 0c0-1.3.7-2.4 1.5-3.1.1.9.6 1.4 1.1 1.4.4 0 .6-.7.5-2.9z" />
+    </>
+  ),
+  /** Public sector / government landmark building. */
+  landmark: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M5 21V10M9 21V10M15 21V10M19 21V10" />
+      <path d="M2 10l10-6 10 6z" />
+      <path d="M12 10v0" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;
