@@ -108,9 +108,38 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
           <div className="animate-schematic-in">
             {cover ? (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-navy-900">
-                <Image src={cover.src} alt={cover.alt} fill priority sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
-              </div>
+              cover.fit === "contain" ? (
+                <div
+                  className={
+                    cover.plate !== "dark"
+                      ? "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-white/25 p-6 sm:p-8"
+                      : "relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-navy-900 p-6 sm:p-8"
+                  }
+                  style={cover.plate !== "dark" ? { backgroundColor: "#ffffff" } : undefined}
+                >
+                  <Image
+                    src={cover.src}
+                    alt={cover.alt}
+                    width={cover.width}
+                    height={cover.height}
+                    priority
+                    unoptimized={cover.src.startsWith("/images/projects/")}
+                    className="h-auto w-auto max-h-full max-w-full object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-navy-900">
+                  <Image
+                    src={cover.src}
+                    alt={cover.alt}
+                    fill
+                    priority
+                    unoptimized={cover.src.startsWith("/images/projects/")}
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )
             ) : (
               <ProjectCover project={p} large className="aspect-[4/3] rounded-xl border border-white/15" />
             )}

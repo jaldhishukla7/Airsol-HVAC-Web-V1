@@ -31,12 +31,35 @@ export function ProjectCover({
   const sector = getSector(project.sector);
   const photo = project.images?.[0];
   if (photo) {
+    if (photo.fit === "contain") {
+      const isWhite = photo.plate !== "dark";
+      return (
+        <div
+          className={cn(
+            "relative flex items-center justify-center overflow-hidden p-4 sm:p-5",
+            isWhite ? "border-b border-navy-100/70" : "bg-navy-900",
+            className,
+          )}
+          style={isWhite ? { backgroundColor: "#ffffff" } : undefined}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            unoptimized={photo.src.startsWith("/images/projects/")}
+            className="h-auto w-auto max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
+      );
+    }
     return (
       <div className={cn("relative overflow-hidden bg-ice dark:bg-navy-900", className)}>
         <Image
           src={photo.src}
           alt={photo.alt}
           fill
+          unoptimized={photo.src.startsWith("/images/projects/")}
           sizes={large ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />

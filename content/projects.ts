@@ -4,7 +4,14 @@ import type { IconName } from "@/components/icons/hvac-icons";
  * Projects and End-Consumer Clients.
  */
 
-export type ProjectImage = { src: string; alt: string; width: number; height: number };
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  fit?: "cover" | "contain";
+  plate?: "white" | "dark";
+};
 
 export type Sector = {
   id: string;
@@ -52,8 +59,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/brussels-laboratories-real.jpg",
         alt: "Pharmaceutical cleanroom facility for Brussels Laboratories Pvt. Ltd",
-        width: 1000,
-        height: 750,
+        width: 1280,
+        height: 961,
       },
     ],
     overview:
@@ -84,8 +91,10 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/apollo-cvhf-bing.webp",
         alt: "Apollo CVHF Heart Institute hospital building in Ahmedabad",
-        width: 800,
-        height: 600,
+        width: 467,
+        height: 428,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -100,8 +109,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/namostu-te-hospitals-bing.jpg",
         alt: "Namo'stu Te Hospitals facility entrance",
-        width: 800,
-        height: 550,
+        width: 680,
+        height: 453,
       },
     ],
     overview:
@@ -119,8 +128,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/highly-banner2.jpg",
         alt: "Highly Electrical Appliance India Pvt. Ltd manufacturing facility",
-        width: 1000,
-        height: 400,
+        width: 1500,
+        height: 866,
       },
     ],
     overview:
@@ -142,10 +151,12 @@ export const PROJECTS: Project[] = [
     location: "Vapi, Gujarat",
     images: [
       {
-        src: "/images/projects/cropnosys-india-real.webp",
-        alt: "Cropnosys India Pvt. Ltd agrochemical operations",
-        width: 1000,
-        height: 750,
+        src: "/images/projects/cropnosys-hd.webp",
+        alt: "Cropnosys India Pvt. Ltd official logo",
+        width: 1718,
+        height: 238,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -166,8 +177,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/gujarat-fluorochemicals-gfl2-bing2.jpg",
         alt: "Gujarat Fluorochemicals Limited manufacturing complex",
-        width: 1000,
-        height: 560,
+        width: 1280,
+        height: 720,
       },
     ],
     overview:
@@ -190,8 +201,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/aia-engineering-bing.jpg",
         alt: "AIA Engineering industrial plant facility",
-        width: 800,
-        height: 530,
+        width: 576,
+        height: 400,
       },
     ],
     overview:
@@ -207,10 +218,12 @@ export const PROJECTS: Project[] = [
     featured: true,
     images: [
       {
-        src: "/images/projects/indian-oil.jpg",
-        alt: "Indian Oil Corporation Limited facility",
-        width: 1000,
-        height: 660,
+        src: "/images/projects/indian-oil-hd.png",
+        alt: "Indian Oil Corporation Limited emblem",
+        width: 1280,
+        height: 1530,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -226,8 +239,10 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/army-dhrangadhra-jaisalmer.png",
         alt: "Indian Army emblem representing Dhrangadhra & Jaisalmer units",
-        width: 800,
-        height: 800,
+        width: 960,
+        height: 961,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -243,8 +258,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/ongc-mehsana.jpg",
         alt: "ONGC (Oil and Natural Gas Corporation) campus",
-        width: 1000,
-        height: 560,
+        width: 1280,
+        height: 720,
       },
     ],
     overview:
@@ -258,10 +273,12 @@ export const PROJECTS: Project[] = [
     location: "Gujarat",
     images: [
       {
-        src: "/images/projects/government-of-gujarat-real.jpg",
-        alt: "Gujarat Vidhan Sabha, Gandhinagar",
-        width: 1000,
-        height: 750,
+        src: "/images/projects/government-of-gujarat-hd.png",
+        alt: "State Emblem of India representing Government of Gujarat",
+        width: 1280,
+        height: 2040,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -275,10 +292,12 @@ export const PROJECTS: Project[] = [
     location: "Gandhinagar, Gujarat",
     images: [
       {
-        src: "/images/projects/gandhinagar-municipal-corporation.jpg",
-        alt: "Gandhinagar civic architecture",
-        width: 1000,
-        height: 630,
+        src: "/images/projects/gandhinagar-municipal-corporation-hd.png",
+        alt: "Gandhinagar Municipal Corporation official emblem",
+        width: 500,
+        height: 293,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -292,9 +311,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/indian-railways.jpg",
-        alt: "Indian Railways headquarters building",
-        width: 1000,
-        height: 560,
+        alt: "Indian Railways official crest",
+        width: 447,
+        height: 447,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -307,10 +328,12 @@ export const PROJECTS: Project[] = [
     subtitle: "Railway Catering & Hospitality PSU",
     images: [
       {
-        src: "/images/projects/irctc.jpg",
-        alt: "IRCTC and Indian Railways passenger service train",
-        width: 1000,
-        height: 660,
+        src: "/images/projects/irctc-fallback-hd.png",
+        alt: "IRCTC official logo",
+        width: 3840,
+        height: 2160,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -326,8 +349,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/sai-gandhinagar.jpg",
         alt: "Sports Authority of India athletic stadium facility",
-        width: 1000,
-        height: 820,
+        width: 536,
+        height: 373,
       },
     ],
     overview:
@@ -345,8 +368,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/club-mahindra.jpg",
         alt: "Club Mahindra Resort property",
-        width: 1000,
-        height: 560,
+        width: 739,
+        height: 415,
       },
     ],
     overview:
@@ -362,8 +385,10 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/one8-real.jpg",
         alt: "One8 Commune hospitality and dining venue",
-        width: 1000,
-        height: 750,
+        width: 452,
+        height: 678,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -378,8 +403,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/the-secret-kitchen-real.jpg",
         alt: "The Secret Kitchen restaurant culinary presentation",
-        width: 800,
-        height: 720,
+        width: 516,
+        height: 387,
       },
     ],
     overview:
@@ -394,9 +419,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/bhagwati-sweets-mart-patan-real.jpg",
-        alt: "Famous Dewda sweets from Bhagwati Sweets Mart in Patan, Gujarat",
-        width: 1000,
-        height: 560,
+        alt: "Bhagwati Sweet Mart brand badge",
+        width: 447,
+        height: 447,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -412,8 +439,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/kensville-golf-country-club-real.jpg",
         alt: "Golf and country club greens and hospitality landscape",
-        width: 1000,
-        height: 660,
+        width: 547,
+        height: 365,
       },
     ],
     overview:
@@ -428,8 +455,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/ninis-kitchen-real.jpg",
         alt: "Contemporary café and fine-dining restaurant interior",
-        width: 1000,
-        height: 750,
+        width: 506,
+        height: 395,
       },
     ],
     overview:
@@ -442,10 +469,12 @@ export const PROJECTS: Project[] = [
     subtitle: "Dining & Hospitality",
     images: [
       {
-        src: "/images/projects/niro-by-ninis-real.jpg",
-        alt: "Niro by Nini's café interior",
-        width: 1000,
-        height: 750,
+        src: "/images/projects/niro-by-ninis-hd.jpg",
+        alt: "Niro by Nini's specialty beverage",
+        width: 1639,
+        height: 2048,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -460,8 +489,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/barbeque-culture-real.jpg",
         alt: "Grilled skewers and live barbecue dining platter",
-        width: 1000,
-        height: 660,
+        width: 638,
+        height: 480,
       },
     ],
     overview:
@@ -476,8 +505,10 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/rustic-rays-real.jpg",
         alt: "Warm brick-and-wood café dining interior",
-        width: 1000,
-        height: 1500,
+        width: 398,
+        height: 502,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -494,6 +525,8 @@ export const PROJECTS: Project[] = [
         alt: "Kiwa by Rustic Rays hospitality interiors",
         width: 1024,
         height: 402,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -507,9 +540,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/realbite-bing2.png",
-        alt: "Real Bites confectionery product",
-        width: 600,
-        height: 800,
+        alt: "Real Bites brand emblem",
+        width: 450,
+        height: 444,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -523,9 +558,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/poptos-bing.jpg",
-        alt: "Poptos café and dining storefront",
-        width: 1000,
-        height: 660,
+        alt: "Poptos café and dining interior",
+        width: 480,
+        height: 640,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -539,9 +576,9 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/papa-louies-pizza-real.jpg",
-        alt: "Wood-fired pizza kitchen oven",
-        width: 1000,
-        height: 660,
+        alt: "Papa Louie's Pizza dining interior",
+        width: 506,
+        height: 395,
       },
     ],
     overview:
@@ -555,9 +592,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/us-pizza-real.jpg",
-        alt: "Fresh baked pizza dining presentation",
-        width: 900,
-        height: 600,
+        alt: "U.S. Pizza brand banner",
+        width: 738,
+        height: 258,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -571,9 +610,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/torritos-real.jpg",
-        alt: "Torritos signature culinary dish",
-        width: 1000,
-        height: 430,
+        alt: "Torritos restaurant exterior",
+        width: 399,
+        height: 501,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -587,9 +628,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/hotel-dakshinayan-bing.png",
-        alt: "Dakshinayan Restaurant exterior signage and entrance",
-        width: 980,
-        height: 642,
+        alt: "Dakshinayan Restaurant logo",
+        width: 554,
+        height: 554,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -602,10 +645,12 @@ export const PROJECTS: Project[] = [
     subtitle: "Hotel & Banquets",
     images: [
       {
-        src: "/images/projects/hotel-saffron-bing.jpg",
-        alt: "Hotel Saffron guest room interior",
-        width: 1000,
-        height: 750,
+        src: "/images/projects/hotel-saffron-hd.png",
+        alt: "Hotel Saffron official brand logo",
+        width: 972,
+        height: 242,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -620,8 +665,10 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/the-biryani-legend-bing.jpg",
         alt: "The Biryani Legend signature biryani platter",
-        width: 1000,
-        height: 560,
+        width: 447,
+        height: 447,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -640,8 +687,8 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/general/commercial-office.webp",
         alt: "Modern commercial real-estate building exterior",
-        width: 1000,
-        height: 660,
+        width: 986,
+        height: 657,
       },
     ],
     overview:
@@ -657,9 +704,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/jumbo-group-africa.jpg",
-        alt: "Jumbo Group commercial showroom",
-        width: 800,
-        height: 400,
+        alt: "Jumbo Group corporate logo",
+        width: 4601,
+        height: 497,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
@@ -675,8 +724,10 @@ export const PROJECTS: Project[] = [
       {
         src: "/images/projects/modern-group-uganda-real.jpg",
         alt: "Modern Group Uganda leadership",
-        width: 1000,
-        height: 400,
+        width: 1920,
+        height: 640,
+        fit: "contain",
+        plate: "dark",
       },
     ],
     overview:
@@ -690,9 +741,11 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: "/images/projects/balaji-buildcon-bing.jpg",
-        alt: "Shree Balaji Buildcon residential and commercial tower",
-        width: 800,
-        height: 450,
+        alt: "Balaji Buildcon brand emblem",
+        width: 200,
+        height: 200,
+        fit: "contain",
+        plate: "white",
       },
     ],
     overview:
