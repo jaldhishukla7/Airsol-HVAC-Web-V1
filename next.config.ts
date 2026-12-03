@@ -2,10 +2,13 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
   devIndicators: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   poweredByHeader: false,
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75, 85],
   },
@@ -16,15 +19,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async redirects() {
-    // Keep old static-site URLs working after the migration.
-    return [
-      { source: "/index.html", destination: "/", permanent: true },
-      { source: "/about-us.html", destination: "/about", permanent: true },
-      { source: "/contact-us.html", destination: "/contact", permanent: true },
-      { source: "/blogs.html", destination: "/resources", permanent: true },
-    ];
   },
 };
 

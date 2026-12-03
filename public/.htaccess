@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Old static-site URLs
+RedirectMatch 301 ^/index\.html$ /
+RedirectMatch 301 ^/about-us\.html$ /about/
+RedirectMatch 301 ^/contact-us\.html$ /contact/
+RedirectMatch 301 ^/blogs\.html$ /blogs/
+
+ErrorDocument 404 /404.html
+
+<FilesMatch "^opengraph-image$">
+  ForceType image/png
+</FilesMatch>

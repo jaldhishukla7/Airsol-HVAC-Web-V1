@@ -5,14 +5,24 @@ import { CircleCheck, LoaderCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
 import { useForm, type FieldPath } from "react-hook-form";
-import { submitQuote } from "@/app/actions/quote";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PROJECT_TYPES, type ProjectType } from "@content/types";
-import { quoteSchema, type QuoteInput } from "@/lib/quote-schema";
+import { quoteSchema, type QuoteInput, type QuoteResult } from "@/lib/quote-schema";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+async function submitQuote(input: QuoteInput): Promise<QuoteResult> {
+  const res = await fetch("/api/quote.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(input),
+  });
+  const data = (await res.json()) as QuoteResult;
+  if (typeof data?.ok !== "boolean") throw new Error(`Unexpected response (${res.status})`);
+  return data;
+}
 
 type Props = {
   variant?: "full" | "compact";
@@ -144,16 +154,16 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
       )}
       {compact
         ? field("city", "City", <Input autoComplete="address-level2" {...a11y("city")} {...register("city")} />, {
-            optional: true,
-          })
+          optional: true,
+        })
         : field("area", "Area (sq ft)", <Input inputMode="decimal" {...a11y("area")} {...register("area")} />, {
-            optional: true,
-          })}
+          optional: true,
+        })}
       {compact
         ? null
         : field("city", "City", <Input autoComplete="address-level2" {...a11y("city")} {...register("city")} />, {
-            optional: true,
-          })}
+          optional: true,
+        })}
       {field(
         "message",
         "Project details",
