@@ -92,12 +92,7 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 {group.links.map((l) => (
                   <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="inline-block no-underline text-slate-400 transition-all duration-200 hover:text-cyan hover:translate-x-0.5"
-                    >
-                      {l.label}
-                    </Link>
+                    <Link href={l.href}>{l.label}</Link>
                   </li>
                 ))}
               </ul>

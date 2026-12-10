@@ -7,6 +7,8 @@ import { SITE, absoluteUrl } from "@/lib/site";
  */
 
 const ORG_ID = `${SITE.url}/#organization`;
+const WEBSITE_ID = `${SITE.url}/#website`;
+const AREA_SERVED_NAMES = SITE.markets.slice(0, 3);
 
 export function organizationSchema() {
   const org: Record<string, unknown> = {
@@ -51,10 +53,65 @@ export function websiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${SITE.url}/#website`,
+    "@id": WEBSITE_ID,
     url: SITE.url,
     name: SITE.name,
     publisher: { "@id": ORG_ID },
+  };
+}
+
+export function hvacBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "@id": `${SITE.url}/#hvac-business`,
+    name: SITE.name,
+    legalName: SITE.legalName,
+    url: SITE.url,
+    image: absoluteUrl("/images/airsol-logo.webp"),
+    email: SITE.email,
+    telephone: SITE.phone.tel,
+    address: SITE.address.confirmed
+      ? { "@type": "PostalAddress", ...SITE.address.value }
+      : {
+          "@type": "PostalAddress",
+          addressLocality: SITE.city,
+          addressRegion: SITE.region,
+          addressCountry: SITE.countryCode,
+        },
+    ...(SITE.mapUrl.confirmed ? { hasMap: SITE.mapUrl.value } : {}),
+    areaServed: AREA_SERVED_NAMES,
+    parentOrganization: { "@id": ORG_ID },
+  };
+}
+
+export function webPageSchema({ path, name, description }: { path: string; name: string; description: string }) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    inLanguage: "en-IN",
+  };
+}
+
+export function itemListSchema({ name, items }: { name: string; items: { name: string; href: string }[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      url: absoluteUrl(item.href),
+    })),
   };
 }
 
@@ -83,6 +140,19 @@ export function faqSchema(faqs: Faq[]) {
   };
 }
 
+export function serviceSummarySchema(s: { name: string; serviceType?: string; description: string; href: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.serviceType ?? s.name,
+    description: s.description,
+    url: absoluteUrl(s.href),
+    provider: { "@id": ORG_ID },
+    areaServed: AREA_SERVED_NAMES,
+  };
+}
+
 export function serviceSchema(s: DetailPage, path: string) {
   return {
     "@context": "https://schema.org",
@@ -92,11 +162,31 @@ export function serviceSchema(s: DetailPage, path: string) {
     description: s.metaDescription,
     url: absoluteUrl(path),
     provider: { "@id": ORG_ID, "@type": "Organization", name: SITE.name },
-    areaServed: SITE.markets.slice(0, 3).map((name) => ({ "@type": "Country", name })),
+    areaServed: AREA_SERVED_NAMES.map((name) => ({ "@type": "Country", name })),
   };
 }
 
 /** Product schema without offers: the equipment is custom-quoted, so no price is published. */
+export function productSummarySchema(p: {
+  name: string;
+  description: string;
+  href: string;
+  category?: string;
+  image?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    description: p.description,
+    url: absoluteUrl(p.href),
+    category: p.category ?? "HVAC equipment",
+    brand: { "@type": "Brand", name: SITE.shortName },
+    manufacturer: { "@id": ORG_ID },
+    ...(p.image ? { image: absoluteUrl(p.image) } : {}),
+  };
+}
+
 export function productSchema(p: DetailPage, path: string) {
   return {
     "@context": "https://schema.org",
@@ -111,15 +201,33 @@ export function productSchema(p: DetailPage, path: string) {
   };
 }
 
-export function articleSchema(a: { title: string; description: string; date: string; slug: string }) {
+export function webApplicationSchema({
+  path = "/tools",
+  name = "Airsol HVAC Engineering Calculators",
+  description = "Preliminary online HVAC calculators for CFM to CMH conversion, air changes per hour (ACH) airflow sizing, and commercial kitchen hood exhaust estimation.",
+}: { path?: string; name?: string; description?: string } = {}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    url: absoluteUrl(path),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    description,
+    provider: { "@id": ORG_ID },
+  };
+}
+
+export function articleSchema(a: { title: string; description: string; date: string; slug: string; topic?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: a.title,
     description: a.description,
+    ...(a.topic ? { articleSection: a.topic } : {}),
     datePublished: a.date,
     dateModified: a.date,
-    url: absoluteUrl(`/resources/${a.slug}`),
+    url: absoluteUrl(`/blogs/${a.slug}`),
     author: { "@id": ORG_ID, "@type": "Organization", name: SITE.name },
     publisher: { "@id": ORG_ID, "@type": "Organization", name: SITE.name },
   };

@@ -1,13 +1,16 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ARTICLES } from "@content/articles";
 import { INDUSTRIES } from "@content/industries";
 import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { PROJECTS, SITE_PHOTOS } from "@content/projects";
 import { SERVICES } from "@content/services";
+import type { Faq } from "@content/types";
 import { HvacIcon } from "@/components/icons/hvac-icons";
 import { JsonLd } from "@/components/layout/json-ld";
 import { ClientMarquee } from "@/components/sections/client-marquee";
+import { FaqSection } from "@/components/sections/faq-section";
 import { Gallery } from "@/components/sections/gallery";
 import { Hero } from "@/components/sections/hero";
 import { LocationsSection } from "@/components/sections/locations-section";
@@ -19,7 +22,36 @@ import { QuoteCta } from "@/components/sections/quote-cta";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
-import { organizationSchema, websiteSchema } from "@/lib/schema";
+import {
+  articleSchema,
+  hvacBusinessSchema,
+  itemListSchema,
+  organizationSchema,
+  productSummarySchema,
+  serviceSummarySchema,
+  webApplicationSchema,
+  webPageSchema,
+  websiteSchema,
+} from "@/lib/schema";
+
+const HOME_FAQS: Faq[] = [
+  {
+    q: "What HVAC equipment does Airsol manufacture in-house?",
+    a: "Airsol manufactures double-skin and single-skin air handling units (AHUs), rectangular and round HVAC ducting, cleanroom HEPA filtration systems, centrifugal blowers, axial flow fans, commercial kitchen exhaust hoods, scrubbers, mist collectors, air showers, and biogas dehumidifiers & dryers at its Odhav Industrial Estate facility in Ahmedabad.",
+  },
+  {
+    q: "Does Airsol handle both equipment manufacturing and turnkey installation?",
+    a: "Yes. Across India, Airsol manages engineering selection, in-house fabrication, site installation, ducting erection, airflow balancing, commissioning, and annual maintenance so one team owns both equipment quality and delivered site performance.",
+  },
+  {
+    q: "Which markets does Airsol serve beyond India?",
+    a: "In addition to full design-build HVAC contracting across India, Airsol supplies custom-manufactured AHUs, blowers, kitchen exhaust equipment, and cleanroom systems for projects in the UAE, the USA, and other international markets.",
+  },
+  {
+    q: "What details are needed to request an HVAC engineering quote?",
+    a: "Share your required airflow (CFM or CMH), external static pressure, room dimensions or cleanroom classification, filtration stages, and project location. If only architectural drawings or room usage are available, our engineering team derives the sizing during evaluation.",
+  },
+];
 
 export const metadata = pageMetadata({
   title: "HVAC Manufacturer & Engineering Contractor | Airsol",
@@ -201,20 +233,14 @@ export default function HomePage() {
             {SERVICES.map((s) => (
               <StaggerItem key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="group flex items-start gap-4 py-5.5">
-                  <span className="turbine-spin grid size-12 shrink-0 place-items-center rounded-lg border border-line bg-white text-steel transition-all duration-300 group-hover:border-cyan group-hover:bg-navy group-hover:text-cyan dark:border-line-dark dark:bg-navy-900 dark:text-cyan dark:group-hover:bg-cyan dark:group-hover:text-navy">
+                  <span className="turbine-spin airsol-service-icon">
                     <HvacIcon name={s.icon} className="size-6" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display text-2xl font-bold text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
-                      {s.short}
-                    </span>
-                    <span className="mt-1 block text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">{s.summary}</span>
+                    <span className="airsol-service-title">{s.short}</span>
+                    <span className="airsol-service-desc">{s.summary}</span>
                   </span>
-                  <ArrowRight
-                    aria-hidden
-                    strokeWidth={1.5}
-                    className="mt-2.5 size-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1.5 group-hover:text-steel dark:text-mist dark:group-hover:text-cyan"
-                  />
+                  <ArrowRight aria-hidden strokeWidth={1.5} className="airsol-service-arrow" />
                 </Link>
               </StaggerItem>
             ))}
@@ -339,12 +365,9 @@ export default function HomePage() {
               { href: "/tools#kitchen", icon: "hood" as const, t: "Kitchen Exhaust", sub: "Hood capture velocity estimate" },
             ].map((x) => (
               <li key={x.href}>
-                <Link
-                  href={x.href}
-                  className="spotlight aero-shimmer group flex h-full flex-col justify-between rounded-xl border border-line bg-white p-5.5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan hover:shadow-md dark:border-line-dark dark:bg-[#0a1c32]/95 dark:hover:border-cyan"
-                >
+                <Link href={x.href} className="spotlight aero-shimmer group airsol-card !p-5.5">
                   <div>
-                    <span className="turbine-spin grid size-11 place-items-center rounded-lg bg-ice text-steel transition-colors group-hover:bg-navy group-hover:text-cyan dark:bg-navy-900 dark:text-cyan dark:group-hover:bg-cyan dark:group-hover:text-navy">
+                    <span className="turbine-spin airsol-tool-icon">
                       <HvacIcon name={x.icon} className="size-6" />
                     </span>
                     <span className="mt-4 block font-display text-lg font-bold text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
@@ -360,12 +383,85 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
+        <div className="container-x border-t border-line/70 py-10 dark:border-line-dark/70">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-display text-2xl font-bold text-navy dark:text-white">Engineering notes &amp; sizing guides</h3>
+            <Link href="/blogs" className="link-underline text-sm font-semibold text-steel dark:text-cyan">
+              All Articles &rarr;
+            </Link>
+          </div>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {ARTICLES.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/blogs/${a.slug}`} className="group airsol-card !p-4.5">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-ink dark:text-cyan">
+                    {a.topic}
+                  </span>
+                  <span className="mt-2 block font-display text-base font-bold leading-snug text-navy group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
+                    {a.title}
+                  </span>
+                  <span className="mt-3 block font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    {a.readingMinutes} min read &rarr;
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
+
+      <div className="container-x border-t border-line py-16 dark:border-line-dark">
+        <FaqSection faqs={HOME_FAQS} title="Frequently asked engineering questions" />
+      </div>
 
       <LocationsSection className="border-t border-line dark:border-line-dark" />
 
       <QuoteCta />
-      <JsonLd data={[organizationSchema(), websiteSchema()]} />
+      <JsonLd
+        data={[
+          organizationSchema(),
+          websiteSchema(),
+          hvacBusinessSchema(),
+          webPageSchema({
+            path: "/",
+            name: "HVAC Manufacturer & Engineering Contractor | Airsol",
+            description:
+              "Airsol HVAC Industry designs, manufactures and installs AHUs, ducting, HEPA filtration, blowers, ventilation and kitchen exhaust systems for projects in India, the UAE, the USA and beyond.",
+          }),
+          itemListSchema({
+            name: "Airsol HVAC Equipment & Engineering Services",
+            items: [
+              ...PRODUCTS.map((p) => ({ name: p.name, href: `/products/${p.slug}` })),
+              ...SERVICES.map((s) => ({ name: s.short, href: `/services/${s.slug}` })),
+            ],
+          }),
+          ...PRODUCTS.map((p) =>
+            productSummarySchema({
+              name: p.name,
+              description: p.summary,
+              href: `/products/${p.slug}`,
+              image: p.image?.src,
+            }),
+          ),
+          productSummarySchema({
+            name: "AirnoX Metal Urban Furniture",
+            description:
+              "Outdoor benches, architectural planters, stainless steel bollards, litter bins, shelters, pergolas and canteen tables engineered by Airsol.",
+            href: "/products/airnox",
+            category: "Architectural Metal Furniture",
+          }),
+          ...SERVICES.map((s) =>
+            serviceSummarySchema({
+              name: s.name,
+              serviceType: s.short,
+              description: s.summary,
+              href: `/services/${s.slug}`,
+            }),
+          ),
+          webApplicationSchema(),
+          ...ARTICLES.map((a) => articleSchema(a)),
+        ]}
+      />
     </>
   );
 }

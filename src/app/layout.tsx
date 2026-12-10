@@ -4,6 +4,7 @@ import { FloatingContact } from "@/components/layout/floating-contact";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SpotlightEffect } from "@/components/layout/spotlight-effect";
+import { WebMcpTools } from "@/components/layout/webmcp-tools";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -32,6 +33,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${barlow.variable} ${inter.variable}`}>
       <head>
+        <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs site index" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("airsol-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`,
@@ -52,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <FloatingContact />
         <SpotlightEffect />
+        <WebMcpTools />
       </body>
     </html>
   );

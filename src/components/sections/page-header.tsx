@@ -136,17 +136,12 @@ function HvacSystemSchematic() {
 /** Section divider drawn like a precision HVAC duct seam with flange joints. */
 export function DuctDivider({ tone = "light" }: { tone?: "light" | "ice" }) {
   return (
-    <div className="relative block h-[18px] w-full overflow-hidden">
-      <svg aria-hidden viewBox="0 0 1200 18" preserveAspectRatio="none" className="relative block h-[18px] w-full">
-        <path
-          d="M0 18V8h1200v10z"
-          className={cn(tone === "ice" ? "fill-ice dark:fill-[#07172b]" : "fill-white dark:fill-[#061325]")}
-        />
-        <path d="M0 8h1200" stroke="#00B4D8" strokeOpacity=".5" strokeWidth="1.5" />
-        {Array.from({ length: 13 }, (_, i) => (
-          <path key={i} d={`M${i * 100} 3v5`} stroke="#00E5FF" strokeOpacity=".7" strokeWidth="1.5" />
-        ))}
-      </svg>
-    </div>
+    <div
+      aria-hidden
+      className={cn(
+        "relative h-2.5 w-full border-t-[1.5px] border-cyan/50",
+        tone === "ice" ? "bg-ice dark:bg-[#07172b]" : "bg-white dark:bg-[#061325]",
+      )}
+    />
   );
 }

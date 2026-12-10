@@ -9,7 +9,7 @@ import { HvacIcon } from "@/components/icons/hvac-icons";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
-import type { NavItem } from "@/lib/nav";
+import { MAIN_NAV, type NavItem } from "@/lib/nav";
 import { SITE, mailto } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ function InstagramGlyph({ className = "size-3.5" }: { className?: string }) {
   );
 }
 
-export function HeaderClient({ nav }: { nav: NavItem[] }) {
+export function HeaderClient({ nav = MAIN_NAV }: { nav?: NavItem[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const pathname = usePathname();
@@ -234,52 +234,54 @@ function MegaMenuItem({
           />
         </button>
       </div>
-      <div
-        id={panelId}
-        data-open={open}
-        className="mega-panel absolute inset-x-0 top-full border-t border-slate-200 bg-white/98 shadow-[0_24px_48px_-12px_rgba(11,37,69,0.2)] backdrop-blur-xl dark:border-white/10 dark:bg-[#071324]/98 dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.8)]"
-      >
-        <div className="container-x grid grid-cols-[240px_1fr] gap-10 py-8">
-          <div className="border-r border-slate-200 pr-8 dark:border-white/10">
-            <p className="font-display text-2xl font-bold text-navy dark:text-white">{mega.heading}</p>
-            {mega.footer ? (
-              <Link
-                href={mega.footer.href}
-                className="link-underline mt-4 inline-block text-sm font-semibold text-steel dark:text-cyan"
-              >
-                {mega.footer.label} &rarr;
-              </Link>
-            ) : null}
-          </div>
-          <ul className="grid grid-cols-2 gap-x-8 gap-y-2 xl:grid-cols-3">
-            {mega.items.map((leaf) => (
-              <li key={leaf.href + leaf.label}>
+      {open ? (
+        <div
+          id={panelId}
+          data-open="true"
+          className="mega-panel absolute inset-x-0 top-full border-t border-slate-200 bg-white/98 shadow-[0_24px_48px_-12px_rgba(11,37,69,0.2)] backdrop-blur-xl dark:border-white/10 dark:bg-[#071324]/98 dark:shadow-[0_24px_50px_-12px_rgba(0,0,0,0.8)]"
+        >
+          <div className="container-x grid grid-cols-[240px_1fr] gap-10 py-8">
+            <div className="border-r border-slate-200 pr-8 dark:border-white/10">
+              <p className="font-display text-2xl font-bold text-navy dark:text-white">{mega.heading}</p>
+              {mega.footer ? (
                 <Link
-                  href={leaf.href}
-                  onClick={() => onOpenChange(false)}
-                  className="group flex gap-3.5 rounded-xl p-3 transition-colors hover:bg-slate-100 focus-visible:bg-slate-100 dark:hover:bg-white/5 dark:focus-visible:bg-white/5"
+                  href={mega.footer.href}
+                  className="link-underline mt-4 inline-block text-sm font-semibold text-steel dark:text-cyan"
                 >
-                  {leaf.icon ? (
-                    <span className="turbine-spin mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-steel shadow-sm group-hover:border-cyan group-hover:bg-navy group-hover:text-cyan dark:border-white/10 dark:bg-navy-900 dark:text-cyan dark:group-hover:border-cyan dark:group-hover:bg-cyan dark:group-hover:text-navy">
-                      <HvacIcon name={leaf.icon} className="size-5" />
-                    </span>
-                  ) : null}
-                  <span>
-                    <span className="block text-[15px] font-semibold text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
-                      {leaf.label}
-                    </span>
-                    {leaf.description ? (
-                      <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-slate-500 dark:text-slate-400">
-                        {leaf.description}
+                  {mega.footer.label} &rarr;
+                </Link>
+              ) : null}
+            </div>
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-2 xl:grid-cols-3">
+              {mega.items.map((leaf) => (
+                <li key={leaf.href + leaf.label}>
+                  <Link
+                    href={leaf.href}
+                    onClick={() => onOpenChange(false)}
+                    className="group flex gap-3.5 rounded-xl p-3 transition-colors hover:bg-slate-100 focus-visible:bg-slate-100 dark:hover:bg-white/5 dark:focus-visible:bg-white/5"
+                  >
+                    {leaf.icon ? (
+                      <span className="turbine-spin mt-0.5 grid size-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-steel shadow-sm group-hover:border-cyan group-hover:bg-navy group-hover:text-cyan dark:border-white/10 dark:bg-navy-900 dark:text-cyan dark:group-hover:border-cyan dark:group-hover:bg-cyan dark:group-hover:text-navy">
+                        <HvacIcon name={leaf.icon} className="size-5" />
                       </span>
                     ) : null}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                    <span>
+                      <span className="block text-[15px] font-semibold text-navy transition-colors group-hover:text-steel dark:text-white dark:group-hover:text-cyan">
+                        {leaf.label}
+                      </span>
+                      {leaf.description ? (
+                        <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-slate-500 dark:text-slate-400">
+                          {leaf.description}
+                        </span>
+                      ) : null}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      ) : null}
     </li>
   );
 }

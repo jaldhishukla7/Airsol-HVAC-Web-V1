@@ -36,7 +36,7 @@ jobs:
 
       - name: Check the export is complete
         run: |
-          for f in index.html 404.html .htaccess api/quote.php api/project-types.json; do
+          for f in index.html index.md 404.html .htaccess robots.txt llms.txt api/quote.php api/project-types.json; do
             test -f "out/$f" || { echo "Missing out/$f"; exit 1; }
           done
 

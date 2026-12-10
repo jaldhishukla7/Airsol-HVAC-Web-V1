@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ARTICLES } from "@content/articles";
+import { JsonLd } from "@/components/layout/json-ld";
 import { Stagger, StaggerItem } from "@/components/sections/motion";
 import { PageHeader } from "@/components/sections/page-header";
 import { QuoteCta } from "@/components/sections/quote-cta";
 import { pageMetadata } from "@/lib/metadata";
+import { articleSchema, webPageSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   title: "HVAC Engineering Resources & Articles | Airsol",
@@ -41,6 +43,17 @@ export default function ResourcesPage() {
         </Stagger>
       </section>
       <QuoteCta />
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/blogs",
+            name: "HVAC Engineering Resources & Articles | Airsol",
+            description:
+              "Practical HVAC engineering articles: AHU selection for pharma, kitchen exhaust CFM, ventilation ACH and static pressure, and centrifugal blower selection.",
+          }),
+          ...ARTICLES.map((a) => articleSchema(a)),
+        ]}
+      />
     </>
   );
 }

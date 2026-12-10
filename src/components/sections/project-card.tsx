@@ -117,7 +117,7 @@ export function ProjectCard({
       <Link
         href={`/projects/${project.slug}`}
         data-spotlight
-        className="spotlight aero-shimmer corner-notch group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan hover:shadow-[0_8px_24px_-6px_rgba(0,180,216,0.22)] dark:border-line-dark dark:bg-[#0a1c32]/95 dark:hover:border-cyan dark:hover:shadow-[0_8px_24px_-6px_rgba(0,229,255,0.25)]"
+        className="spotlight aero-shimmer corner-notch group airsol-card !p-0"
       >
         <div className={cn("relative overflow-hidden bg-gradient-to-br p-3", TONES[project.sector] ?? TONES.commercial)}>
           <div aria-hidden className="blueprint-lines absolute inset-0 opacity-60" />
@@ -166,7 +166,7 @@ export function ProjectCard({
     <Link
       href={`/projects/${project.slug}`}
       data-spotlight
-      className="spotlight aero-shimmer corner-notch group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-cyan hover:shadow-[0_10px_28px_-6px_rgba(0,180,216,0.22)] dark:border-line-dark dark:bg-[#0a1c32]/95 dark:hover:border-cyan dark:hover:shadow-[0_10px_32px_-6px_rgba(0,229,255,0.25)]"
+      className="spotlight aero-shimmer corner-notch group airsol-card !p-0"
     >
       <ProjectCover project={project} className="aspect-[16/9]" />
       <div className="flex flex-1 flex-col p-5">

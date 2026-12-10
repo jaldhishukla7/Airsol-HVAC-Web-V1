@@ -1,8 +1,10 @@
+import { JsonLd } from "@/components/layout/json-ld";
+import { PageHeader } from "@/components/sections/page-header";
 import { AchCalculator } from "@/components/tools/ach-calculator";
 import { CfmConverter } from "@/components/tools/cfm-converter";
 import { KitchenExhaustCalculator } from "@/components/tools/kitchen-exhaust-calculator";
-import { PageHeader } from "@/components/sections/page-header";
 import { pageMetadata } from "@/lib/metadata";
+import { webApplicationSchema, webPageSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   title: "HVAC Calculators: CFM, ACH & Kitchen Exhaust | Airsol",
@@ -37,6 +39,17 @@ export default function ToolsPage() {
         <AchCalculator />
         <KitchenExhaustCalculator />
       </div>
+      <JsonLd
+        data={[
+          webPageSchema({
+            path: "/tools",
+            name: "HVAC Calculators: CFM, ACH & Kitchen Exhaust | Airsol",
+            description:
+              "Free preliminary HVAC calculators: CFM to CMH converter, air changes per hour airflow calculator and commercial kitchen exhaust airflow estimate.",
+          }),
+          webApplicationSchema(),
+        ]}
+      />
     </>
   );
 }

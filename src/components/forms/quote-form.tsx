@@ -128,7 +128,14 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className={cn("grid gap-4 sm:grid-cols-2", className)} aria-label="Quote request">
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      className={cn("grid gap-4 sm:grid-cols-2", className)}
+      aria-label="Quote request"
+      toolname="submit_hvac_quote_request"
+      tooldescription="Submit an HVAC equipment, cleanroom, ductwork, biogas drying, or AirnoX project quote request to Airsol HVAC Industry."
+    >
       {field("name", "Name", <Input autoComplete="name" {...a11y("name")} {...register("name")} />)}
       {field(
         "company",

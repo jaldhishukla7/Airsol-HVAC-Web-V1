@@ -1,7 +1,6 @@
-import { ArrowRight, FileText, Phone } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { SITE } from "@/lib/site";
 
 export function QuoteCta({
   title = "Share your drawings or requirements",
