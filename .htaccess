@@ -12,6 +12,39 @@ RedirectMatch 301 ^/blogs\.html$ /blogs/
 
 ErrorDocument 404 /404.html
 
+# Serve Markdown when agents send Accept: text/markdown
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_URI} !\.md$ [NC]
+RewriteRule ^$ /index.md [L,E=SERVED_MD:1]
+
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_URI} !\.md$ [NC]
+RewriteCond %{REQUEST_URI} ^/(.+?)/?$
+RewriteCond %{DOCUMENT_ROOT}/%1/index.md -f
+RewriteRule ^ /%1/index.md [L,E=SERVED_MD:1]
+
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\.md$ [NC]
+RewriteCond %{REQUEST_URI} !^/llms\.txt$ [NC]
+RewriteRule ^ /llms.txt [L,E=SERVED_MD:1]
+
+<FilesMatch "\.md$">
+  ForceType text/markdown
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header merge Vary "Accept"
+  <FilesMatch "\.(?:html|md)$">
+    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+  </FilesMatch>
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+  Header set Content-Type "text/markdown; charset=utf-8" env=SERVED_MD
+  Header set Content-Type "text/markdown; charset=utf-8" env=REDIRECT_SERVED_MD
+</IfModule>
+
 <FilesMatch "^opengraph-image$">
   ForceType image/png
 </FilesMatch>

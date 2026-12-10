@@ -1,0 +1,102 @@
+# Airsol HVAC Industry
+
+> Redefine Air For Greener Tomorrow — HVAC manufacturer and HVAC engineering contractor based in Ahmedabad, Gujarat, India, serving India, the UAE, the USA, and international markets.
+
+Airsol HVAC Industry designs, fabricates, installs, and commissions custom HVAC equipment, cleanrooms, industrial ventilation, commercial kitchen exhaust systems, biogas dehumidifiers and dryers, fire safety systems, and AirnoX metal urban furniture.
+
+- Website: https://www.airsolhvac.com/
+- Email: sales@airsolhvac.com
+- Phone: +91 81418 48212 / +91 79905 44540
+- Address: Road B Line 5, Plot No. 38/3, Odhav Road, Odhav Industrial Estate, Ahmedabad, Gujarat, 382415
+- Instagram: https://www.instagram.com/airsol.hvac/
+
+## Core Pages
+- [Home](https://www.airsolhvac.com/): Company overview, capabilities, engineered equipment, and client portfolio
+- [Products](https://www.airsolhvac.com/products/): Full HVAC, Biogas Dehumidifiers & Dryers, and AirnoX catalog
+- [Services](https://www.airsolhvac.com/services/): Turnkey design, installation, commissioning, fire safety & AMC
+- [Industries](https://www.airsolhvac.com/industries/): Sector-specific HVAC & ventilation engineering
+- [Projects](https://www.airsolhvac.com/projects/): 37 healthcare, industrial, PSU, hospitality, and commercial client projects
+- [AirnoX Metal Urban Furniture](https://www.airsolhvac.com/products/airnox/): Metal Urban Furniture & Architectural Site Products
+- [Engineering Tools](https://www.airsolhvac.com/tools/): CFM/CMH converter, ACH airflow estimator, and kitchen exhaust calculator
+- [Engineering Blogs](https://www.airsolhvac.com/blogs/): Technical selection guides for AHUs, blowers, kitchen exhaust, and ACH
+- [International Supply](https://www.airsolhvac.com/international/): Export manufacturing and project support across India, UAE, USA & global markets
+- [About Airsol](https://www.airsolhvac.com/about/): Company background, partnership profile, and manufacturing approach
+- [Request a Quote](https://www.airsolhvac.com/request-a-quote/): Submit project airflow, filtration, equipment, or biogas drying requirements
+- [Contact](https://www.airsolhvac.com/contact/): Ahmedabad head office, manufacturing plant location, phones, and map
+
+## Products
+- [Air Handling Units (AHU)](https://www.airsolhvac.com/products/air-handling-units/): Double-skin and single-skin AHUs configured section by section, from fresh-air mixing to final filtration, for comfort, process and cleanroom applications.
+- [HVAC Ducting and Accessories](https://www.airsolhvac.com/products/hvac-ducting/): Rectangular and round ductwork, fittings, dampers, grilles and diffusers, made in our own facility and installed to the approved shop drawings.
+- [Clean Room and HEPA Filtration Systems](https://www.airsolhvac.com/products/hepa-filtration/): Clean rooms, pre-filters, fine filters and HEPA stages arranged for controlled environments, in AHUs, ducted housings and terminal modules.
+- [Industrial Ventilation Fans and Blowers](https://www.airsolhvac.com/products/blowers-and-fans/): Centrifugal blowers and axial fans selected to the airflow and static pressure of your system, for exhaust, fresh air and process duty.
+- [Air Washers and Treated Fresh Air Units](https://www.airsolhvac.com/products/air-washers/): Evaporative air washers for large industrial spaces, and TFA units that filter and condition outdoor air before it reaches occupied rooms.
+- [Dust Collection and Industrial Air Management Equipment](https://www.airsolhvac.com/products/dust-collection/): Extraction hoods, conveying ductwork, collectors and fans designed together, so dust is captured at the source and carried to where it can be handled.
+- [Biogas Dehumidifier – Refrigerated Type](https://www.airsolhvac.com/products/biogas-dehumidifier-refrigerated-type/): Single-skid stainless steel refrigerated dehumidifier removing biogas moisture to protect gas engines from corrosion and cavitation.
+- [Biogas Dryer – Heatless Type](https://www.airsolhvac.com/products/biogas-dryer-heatless-type/): Fully automatic twin-tower molecular sieve desiccant dryer achieving -40°C dew point for CBG plants and biogas pipelines.
+- [Biogas Dryer – Externally Heated Type](https://www.airsolhvac.com/products/biogas-dryer-externally-heated-type/): Advanced externally heated twin-tower biogas dryer using dry hot biogas regeneration for dew points down to -60°C with very low purge loss.
+- [Commercial kitchen exhaust hoods](https://www.airsolhvac.com/services/commercial-kitchen-exhaust/): Wall and island canopy hoods with grease filters, supplied as part of a full kitchen exhaust system.
+- [Fresh air and exhaust ventilation systems](https://www.airsolhvac.com/services/industrial-ventilation/): Supply and extract systems for buildings, basements and industrial spaces.
+- [AirnoX Metal Urban Furniture](https://www.airsolhvac.com/products/airnox/): Outdoor benches, architectural planters, SS bollards, litter bins, shelters, pergolas and canteen tables.
+
+## Engineering Services
+- [Commercial Kitchen Exhaust and Fresh Air Ventilation](https://www.airsolhvac.com/services/commercial-kitchen-exhaust/): Hoods, grease-duty ducting, exhaust blowers and make-up air designed as one system, so smoke, heat and grease leave the kitchen and fresh air replaces them.
+- [Pharmaceutical and Cleanroom HVAC](https://www.airsolhvac.com/services/cleanroom-hvac/): Air handling, filtration, pressure control and air distribution for controlled environments, designed around your room classes and process.
+- [Industrial and Commercial Ventilation](https://www.airsolhvac.com/services/industrial-ventilation/): Fresh-air supply and exhaust systems that remove heat, fumes and stale air from factories, warehouses and commercial buildings.
+- [Basement Ventilation](https://www.airsolhvac.com/services/basement-ventilation/): Supply and exhaust systems that keep basements and car parks clear of vehicle fumes and stale air, with air paths planned across the whole floor.
+- [Duct Fabrication and Installation](https://www.airsolhvac.com/services/hvac-ducting-installation/): From shop drawing to balanced system: ductwork fabricated in our workshop and installed, sealed, insulated and balanced by our own site teams.
+- [AHU Installation and Commissioning](https://www.airsolhvac.com/services/ahu-installation-commissioning/): Setting, connecting, starting and proving air handling units, with measured airflow and pressure readings handed over at the end.
+- [Maintenance and After-Sales Support](https://www.airsolhvac.com/services/maintenance-support/): Planned maintenance and responsive support for the AHUs, fans, filters, ductwork and kitchen exhaust systems we install.
+- [Fire Safety Installation and AMC Services](https://www.airsolhvac.com/services/fire-safety-installation-amc/): Complete fire protection installations, smoke-management integration with HVAC systems, and scheduled Annual Maintenance Contracts (AMC) for industrial, commercial and hospitality facilities.
+
+## Industries
+- [Hotels and restaurants](https://www.airsolhvac.com/industries/hotels-restaurants/): Kitchen exhaust, make-up air and guest-area ventilation that keep heat, smoke and odour where they belong.
+- [Pharmaceutical and healthcare](https://www.airsolhvac.com/industries/pharmaceutical-healthcare/): Controlled air for cleanrooms, operating theatres and laboratories: filtration, pressure cascades and stable conditions.
+- [Food processing](https://www.airsolhvac.com/industries/food-processing/): Clean, filtered air for processing and packing rooms, and exhaust for cooking, frying and steam.
+- [Manufacturing Industries](https://www.airsolhvac.com/industries/manufacturing/): Heat removal, fresh air, and dust and fume extraction for production floors and process areas.
+- [Commercial buildings](https://www.airsolhvac.com/industries/commercial-buildings/): Air handling, ducting, fresh air and basement ventilation coordinated with the building's other services.
+- [Warehouses and industrial facilities](https://www.airsolhvac.com/industries/warehouses-industrial-facilities/): Large-volume air movement for tall sheds and storage buildings, sized for heat and the people working inside.
+
+## Technical Guides
+- [How to select the right AHU for a pharmaceutical facility](https://www.airsolhvac.com/blogs/ahu-selection-pharmaceutical-facility/): A step-by-step guide to specifying an air handling unit for pharmaceutical cleanrooms: room data, air changes, filtration staging, humidity, pressure cascades and construction.
+- [Commercial kitchen exhaust CFM calculation](https://www.airsolhvac.com/blogs/commercial-kitchen-exhaust-cfm-calculation/): How to estimate kitchen hood exhaust airflow from hood length and cooking duty, with a worked example, make-up air, duct velocity and static pressure.
+- [Industrial ventilation: ACH and static pressure](https://www.airsolhvac.com/blogs/industrial-ventilation-ach-static-pressure/): How air changes per hour turn into airflow, when heat load governs instead, and how static pressure decides whether a fan actually delivers that airflow.
+- [How to select a centrifugal blower](https://www.airsolhvac.com/blogs/how-to-select-centrifugal-blower/): A practical guide to choosing a centrifugal blower: duty point, impeller types, the air stream, fan laws, motor power, drive arrangement and installation.
+
+## Client Projects
+- [Brussels Laboratories Pvt. Ltd](https://www.airsolhvac.com/projects/brussels-laboratories/): AHU Maintenance, Cleanroom & Dust Collection
+- [Apollo CVHF Heart Institute](https://www.airsolhvac.com/projects/apollo-cvhf/): Cardiac Care Hospital HVAC — Ahmedabad, Gujarat
+- [Namo'stu Te Hospitals](https://www.airsolhvac.com/projects/namostu-te-hospitals/): Hospital Air Handling & Ventilation
+- [Highly Electrical Appliance India Pvt. Ltd](https://www.airsolhvac.com/projects/highly-electrical-appliance/): 2,50,000 sq. ft. Ventilation & Machine Cleanroom
+- [Cropnosys India Pvt. Ltd](https://www.airsolhvac.com/projects/cropnosys-india/): Vapi Plant Kitchen Exhaust & Fresh Air — Vapi, Gujarat
+- [Gujarat Fluorochemicals (GFL-2)](https://www.airsolhvac.com/projects/gujarat-fluorochemicals-gfl2/): 15,000 Pax/Day Round-the-Clock Kitchen System — Gujarat
+- [AIA Engineering](https://www.airsolhvac.com/projects/aia-engineering/): Industrial Plant Ventilation
+- [IOCL (Indian Oil Limited)](https://www.airsolhvac.com/projects/indian-oil/): Energy & Refinery PSU
+- [Indian Army (Dhrangadhra & Jaisalmer Unit)](https://www.airsolhvac.com/projects/army-dhrangadhra-jaisalmer/): Defence Establishments — Dhrangadhra & Jaisalmer
+- [ONGC Mehsana](https://www.airsolhvac.com/projects/ongc-mehsana/): Oil & Natural Gas PSU — Mehsana, Gujarat
+- [Government of Gujarat](https://www.airsolhvac.com/projects/government-of-gujarat/): State Government Infrastructure — Gujarat
+- [Gandhinagar Municipal Corporation](https://www.airsolhvac.com/projects/gandhinagar-municipal-corporation/): Civic & Municipal Facilities — Gandhinagar, Gujarat
+- [Indian Railways](https://www.airsolhvac.com/projects/indian-railways/): National Rail Infrastructure
+- [IRCTC](https://www.airsolhvac.com/projects/irctc/): Railway Catering & Hospitality PSU
+- [SAI (Sports Authority of India - Gandhinagar)](https://www.airsolhvac.com/projects/sai-gandhinagar/): National Sports Training Centre — Gandhinagar, Gujarat
+- [Club Mahindra](https://www.airsolhvac.com/projects/club-mahindra/): Resorts & Hospitality
+- [One8](https://www.airsolhvac.com/projects/one8/): Brand owned by Virat Kohli
+- [The Secret Kitchen](https://www.airsolhvac.com/projects/the-secret-kitchen/): Founded by Chef Aanal Kotak
+- [Bhagwati Sweets Mart - Patan](https://www.airsolhvac.com/projects/bhagwati-sweets-mart-patan/): Renowned for Dewda · Patan, Gujarat — Patan, Gujarat
+- [Kensville Golf and Country Club](https://www.airsolhvac.com/projects/kensville-golf-country-club/): Golf & Leisure Destination — Ahmedabad, Gujarat
+- [Nini's Kitchen](https://www.airsolhvac.com/projects/ninis-kitchen/): Fine Dining & Café Chain
+- [Niro by Nini's](https://www.airsolhvac.com/projects/niro-by-ninis/): Dining & Hospitality
+- [Barbeque Culture](https://www.airsolhvac.com/projects/barbeque-culture/): Live-Grill Dining
+- [Rustic Rays](https://www.airsolhvac.com/projects/rustic-rays/): Restaurant & Café
+- [Kiwa by Rustic Rays](https://www.airsolhvac.com/projects/kiwa-by-rustic-rays/): Specialty Dining by Rustic Rays
+- [Realbite](https://www.airsolhvac.com/projects/realbite/): Food & Hospitality
+- [Poptos](https://www.airsolhvac.com/projects/poptos/): Café & QSR Dining
+- [Papa Louie's Pizza](https://www.airsolhvac.com/projects/papa-louies-pizza/): Pizzeria & QSR Kitchen
+- [US Pizza](https://www.airsolhvac.com/projects/us-pizza/): Pizza Restaurant Chain
+- [Torritos](https://www.airsolhvac.com/projects/torritos/): Restaurant & Kitchen
+- [Hotel Dakshinayan](https://www.airsolhvac.com/projects/hotel-dakshinayan/): Hotel & Hospitality
+- [Hotel Saffron](https://www.airsolhvac.com/projects/hotel-saffron/): Hotel & Banquets
+- [The Biryani Legend](https://www.airsolhvac.com/projects/the-biryani-legend/): Restaurant Kitchens
+- [Adani Shantigram](https://www.airsolhvac.com/projects/adani-shantigram/): Integrated Township — Ahmedabad, Gujarat
+- [Jumbo Group - Africa](https://www.airsolhvac.com/projects/jumbo-group-africa/): International Commercial & Industrial — Africa
+- [Modern Group - Uganda, Africa](https://www.airsolhvac.com/projects/modern-group-uganda/): East Africa Industrial & Commercial — Uganda, Africa
+- [Balaji Buildcon](https://www.airsolhvac.com/projects/balaji-buildcon/): Commercial & Real Estate
