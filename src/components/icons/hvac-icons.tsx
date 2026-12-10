@@ -230,6 +230,36 @@ const paths = {
       <path d="M6 15v5M18 15v5" />
     </>
   ),
+  /** Biogas refrigerated dehumidifier: shell heat-exchanger vessel with condensate droplet. */
+  biogasDehumidifier: (
+    <>
+      <path d="M10 13.5V4.5a2 2 0 0 0-4 0v9a3.5 3.5 0 1 0 4 0z" />
+      <path d="M8 9.5v5.5" />
+      <path d="M16.5 6.5s3 3.4 3 5.5a3 3 0 1 1-6 0c0-2.1 3-5.5 3-5.5z" />
+      <path d="M14 4h6" />
+    </>
+  ),
+  /** Twin-tower heatless desiccant biogas dryer. */
+  biogasHeatless: (
+    <>
+      <rect x="3" y="6" width="6.5" height="14" rx="2" />
+      <rect x="14.5" y="6" width="6.5" height="14" rx="2" />
+      <path d="M6.25 6V3.5h11.5V6" />
+      <path d="M9.5 11h5M9.5 16h5" />
+      <path d="M2 20h20" />
+    </>
+  ),
+  /** Twin-tower externally heated biogas dryer with regeneration heater. */
+  biogasHeated: (
+    <>
+      <rect x="3" y="6" width="6" height="14" rx="2" />
+      <rect x="11" y="6" width="6" height="14" rx="2" />
+      <path d="M6 6V3.5h8V6" />
+      <path d="M9 12h2M9 16h2" />
+      <path d="M20 7l-1.8 4h2.6L19 15" />
+      <path d="M2 20h17" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

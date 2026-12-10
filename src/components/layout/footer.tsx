@@ -16,7 +16,7 @@ export function Footer() {
         <div>
           <Logo tone="dark" className="h-10 w-auto" />
           <p className="mt-5 max-w-sm font-display text-2xl font-bold tracking-tight text-white">
-            {SITE.tagline}
+            Redefine <span className="text-blue-400">Air</span> For <span className="text-green-400">Greener</span> Tomorrow
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
             {SITE.name} is a {SITE.legalForm.toLowerCase()}: an HVAC manufacturer and engineering contractor serving

@@ -1,0 +1,49 @@
+# Builds the static site on every push to main and publishes the contents of
+# out/ to the "deploy" branch. Hostinger's Git deployment watches "deploy"
+# (never main) and copies it into public_html.
+name: Build and publish for Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write # needed to push the deploy branch
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Check the export is complete
+        run: |
+          for f in index.html 404.html .htaccess api/quote.php api/project-types.json; do
+            test -f "out/$f" || { echo "Missing out/$f"; exit 1; }
+          done
+
+      - name: Publish out/ to the deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./out
+          commit_message: "Deploy ${{ github.sha }}"

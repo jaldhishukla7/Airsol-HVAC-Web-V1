@@ -26,7 +26,7 @@ export const SITE = {
   legalName: "Airsol HVAC Industry",
   legalForm: "Partnership Firm",
   shortName: "Airsol",
-  tagline: "Engineered Air. Efficient Environments.",
+  tagline: "Redefine Air For Greener Tomorrow",
   positioning: "HVAC manufacturer and HVAC engineering contractor",
   url: "https://www.airsolhvac.com",
   email: "sales@airsolhvac.com",

@@ -478,6 +478,258 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Article: industrial ventilation, ACH and static pressure", href: "/blogs/industrial-ventilation-ach-static-pressure" },
     ],
   },
+  {
+    slug: "biogas-dehumidifier-refrigerated-type",
+    name: "Biogas Dehumidifier – Refrigerated Type",
+    short: "Biogas Dehumidifier (Refrigerated)",
+    icon: "biogasDehumidifier",
+    seoTitle: "Refrigerated Biogas Dehumidifier Manufacturer | Airsol",
+    metaDescription:
+      "Single-skid stainless steel refrigerated biogas dehumidifier from Airsol removing water vapor to protect gas engines from corrosion and cavitation. 300 to 2,000 Nm³/hr.",
+    h1: "Biogas dehumidifier – refrigerated type",
+    summary:
+      "Single-skid stainless steel refrigerated dehumidifier removing biogas moisture to protect gas engines from corrosion and cavitation.",
+    image: {
+      src: "/images/products/biogas-dehumidifier-refrigerated.jpg",
+      alt: "Single-skid stainless steel refrigerated biogas dehumidifier unit",
+    },
+    quoteProjectType: "biogas-drying",
+    sections: [
+      {
+        heading: "How refrigerated biogas dehumidification works",
+        paragraphs: [
+          "Raw biogas leaves digesters and reactors saturated with water vapor. Airsol's Refrigerated Biogas Dehumidifier lowers the inlet biogas temperature to a controlled dew point level so entrained moisture condenses cleanly and is trapped before the gas reaches a gas engine, compressor or downstream upgrading stage.",
+          "Built with stainless steel wetted parts in an automatic, single skid-mounted assembly with air-cooled or water-cooled condenser options, the package maintains a very low gas-side pressure drop while continuously draining condensate.",
+        ],
+      },
+      {
+        heading: "Engine protection and combustion quality",
+        paragraphs: [
+          "Removing free liquid water and reducing outlet relative humidity below 60% prevents corrosive condensate formation and cavitation inside biogas engines, blowers and piping. Drier biogas also burns more stably and evenly across power-generation gas engines and industrial boilers.",
+          "Each unit uses a non-ozone-depleting refrigerant circuit and user-friendly automatic controls sized to your gas flow, inlet temperature and operating pressure.",
+        ],
+      },
+      {
+        heading: "Single-skid package for plant integration",
+        paragraphs: [
+          "Because heat exchangers, moisture separator, refrigeration chiller and control panel are integrated onto one structural skid, site installation requires only process gas, condensate drain and utility connections.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Operation", value: "Automatic" },
+      { label: "Design", value: "Customized" },
+      { label: "Capacity", value: "300 to 2,000 Nm³/hr" },
+      { label: "Operating pressure", value: "0.1 to 0.3 kg/cm²(g)" },
+      { label: "Inlet biogas temp.", value: "Up to 40°C" },
+      { label: "Outlet relative humidity", value: "Less than 60%" },
+      { label: "Dew point", value: "Up to 3°C (ATM)" },
+      { label: "Condenser type", value: "Water Cooled / Air Cooled" },
+      { label: "Material (MOC)", value: "Stainless Steel" },
+    ],
+    selectionInputs: [
+      "Biogas flow rate (Nm³/hr)",
+      "Inlet biogas temperature and operating pressure",
+      "Target outlet dew point or relative humidity",
+      "Preference for air-cooled or water-cooled condenser",
+      "Gas composition including moisture and H₂S trace levels",
+    ],
+    applications: [
+      "Sugar industries and distilleries",
+      "Breweries and wineries",
+      "Dehydration of landfill gas",
+      "Wastewater and sewage treatment plants",
+      "Biogas gas engines and power generation",
+      "Organic waste-to-energy plants",
+    ],
+    faqs: [
+      {
+        q: "What dew point does a refrigerated biogas dehumidifier achieve?",
+        a: "Airsol's refrigerated biogas dehumidifier cools and dries biogas up to a 3°C atmospheric dew point with outlet relative humidity below 60%.",
+      },
+      {
+        q: "Are air-cooled and water-cooled condensers both available?",
+        a: "Yes. We configure either an air-cooled or water-cooled refrigeration condenser depending on utility water availability and ambient conditions at site.",
+      },
+      {
+        q: "Why is stainless steel used on the gas side?",
+        a: "Raw biogas carries moisture and acidic trace components. Stainless steel wetted construction resists corrosion and extends service life.",
+      },
+    ],
+    related: [
+      { label: "Biogas Dryer – Heatless Type", href: "/products/biogas-dryer-heatless-type" },
+      { label: "Biogas Dryer – Externally Heated Type", href: "/products/biogas-dryer-externally-heated-type" },
+      { label: "Request a biogas quote", href: "/request-a-quote?type=biogas-drying" },
+    ],
+  },
+  {
+    slug: "biogas-dryer-heatless-type",
+    name: "Biogas Dryer – Heatless Type",
+    short: "Biogas Dryer (Heatless)",
+    icon: "biogasHeatless",
+    seoTitle: "Heatless Biogas Dryer (Molecular Sieve -40°C) | Airsol",
+    metaDescription:
+      "Fully automatic twin-tower molecular sieve heatless biogas dryer achieving -40°C dew point for CBG plants and biogas pipelines, manufactured by Airsol.",
+    h1: "Biogas dryer – heatless type",
+    summary:
+      "Fully automatic twin-tower molecular sieve desiccant dryer achieving -40°C dew point for CBG plants and biogas pipelines.",
+    image: {
+      src: "/images/products/biogas-dryer-heatless.jpg",
+      alt: "Twin-tower heatless molecular sieve biogas dryer skid",
+      fit: "contain",
+    },
+    quoteProjectType: "biogas-drying",
+    sections: [
+      {
+        heading: "Deep moisture removal for CBG and pipelines",
+        paragraphs: [
+          "Water in liquid or vapor form causes corrosion, cavitation and hydrate freezing inside high-pressure compressors, cylinders and distribution pipelines. Before filling Compressed Bio-Gas (CBG) into cylinders, a deep dew point is essential.",
+          "Airsol's Heatless Type Biogas Dryer uses a twin-tower pressure-swing adsorption design packed with special-grade molecular sieves to achieve a -40°C atmospheric dew point rapidly after start-up.",
+        ],
+      },
+      {
+        heading: "Uninterrupted twin-tower cycle",
+        paragraphs: [
+          "While one molecular sieve tower performs adsorption drying on the pressurized biogas stream, the second tower depressurizes and regenerates on a timed automatic cycle, ensuring continuous dry biogas delivery without operator intervention.",
+          "Because the heatless architecture has no external regeneration heater, mechanical complexity and routine service overhead remain low.",
+        ],
+      },
+      {
+        heading: "Single skid-mounted assembly",
+        paragraphs: [
+          "All towers, actuated switching valves, instrumentation and flameproof control panel are pre-piped and tested on a single rigid base frame for straightforward installation at CBG, sugar, distillery and wastewater biogas plants.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Operation", value: "Automatic" },
+      { label: "Design", value: "Customized" },
+      { label: "Capacity", value: "200 to 3,000 Nm³/hr" },
+      { label: "Operating pressure", value: "5 to 15 kg/cm²(g)" },
+      { label: "Inlet biogas temp.", value: "Up to 30°C" },
+      { label: "Dew point", value: "-40°C (ATM)" },
+      { label: "Type", value: "Twin Tower (Molecular Sieve Desiccant)" },
+      { label: "Installation", value: "Single Skid Mounted" },
+    ],
+    selectionInputs: [
+      "Biogas flow capacity (Nm³/hr)",
+      "Operating pressure (kg/cm²g) and inlet temperature",
+      "Required atmospheric dew point (-40°C)",
+      "Upstream gas purification and pre-cooling status",
+      "Hazardous-area electrical classification",
+    ],
+    applications: [
+      "Compressed Bio-Gas (CBG) plants",
+      "Sugar industries",
+      "Breweries and wineries",
+      "Dehumidification of landfill gas",
+      "Wastewater treatment plants",
+      "Industrial biogas distribution pipelines",
+    ],
+    faqs: [
+      {
+        q: "What pressure range does the heatless biogas dryer operate at?",
+        a: "Standard heatless molecular sieve units are engineered for 5 to 15 kg/cm²(g) operating pressure across capacities from 200 to 3,000 Nm³/hr.",
+      },
+      {
+        q: "How does the dryer supply dry biogas continuously?",
+        a: "Two molecular sieve towers alternate automatically: one dries the compressed biogas while the parallel tower regenerates on a preset timed cycle.",
+      },
+      {
+        q: "When should I choose externally heated instead of heatless?",
+        a: "Choose our Externally Heated Type dryer if minimizing biogas purge loss to maximize net CBG recovery or achieving a -60°C dew point is critical.",
+      },
+    ],
+    related: [
+      { label: "Biogas Dryer – Externally Heated Type", href: "/products/biogas-dryer-externally-heated-type" },
+      { label: "Biogas Dehumidifier – Refrigerated Type", href: "/products/biogas-dehumidifier-refrigerated-type" },
+      { label: "Request a biogas quote", href: "/request-a-quote?type=biogas-drying" },
+    ],
+  },
+  {
+    slug: "biogas-dryer-externally-heated-type",
+    name: "Biogas Dryer – Externally Heated Type",
+    short: "Biogas Dryer (Externally Heated)",
+    icon: "biogasHeated",
+    seoTitle: "Externally Heated Biogas Dryer (-60°C Dew Point) | Airsol",
+    metaDescription:
+      "Externally heated twin-tower biogas dryer using dry hot biogas regeneration for dew points down to -60°C with very low purge loss, engineered by Airsol.",
+    h1: "Biogas dryer – externally heated type",
+    summary:
+      "Advanced externally heated twin-tower biogas dryer using dry hot biogas regeneration for dew points down to -60°C with very low purge loss.",
+    image: {
+      src: "/images/products/biogas-dryer-externally-heated.jpg",
+      alt: "Externally heated twin-tower biogas dryer skid with regeneration heater",
+      fit: "contain",
+    },
+    quoteProjectType: "biogas-drying",
+    sections: [
+      {
+        heading: "Dry hot biogas regeneration with very low purge loss",
+        paragraphs: [
+          "Standard heatless dryers rely solely on unheated dry gas purge to strip moisture from the regenerating bed. Airsol's Externally Heated Biogas Dryer adds an external pre-installed heater that warms dry regeneration biogas before it passes through the off-stream molecular sieve tower.",
+          "Hot biogas regeneration desorbs moisture far more effectively, dramatically reducing purge gas loss and preserving maximum net CBG output for sale or cylinder bottling.",
+        ],
+      },
+      {
+        heading: "Deep dew points down to -60°C",
+        paragraphs: [
+          "Standard packages deliver a consistent -40°C atmospheric dew point, with configurations down to -60°C (ATM) available on request for stringent CBG bottling and pipeline injection specifications.",
+          "Twin towers cycle automatically with fast dew-point pull-down on start-up and stable thermal control during regeneration.",
+        ],
+      },
+      {
+        heading: "Engineered for continuous industrial upgrading lines",
+        paragraphs: [
+          "Supplied as a customized, single skid-mounted assembly complete with dual molecular sieve vessels, external heater vessel, actuated valves and automated controls for low-maintenance continuous duty.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Operation", value: "Automatic" },
+      { label: "Design", value: "Customized" },
+      { label: "Capacity", value: "200 to 3,000 Nm³/hr" },
+      { label: "Operating pressure", value: "5 to 15 kg/cm²(g)" },
+      { label: "Inlet biogas temp.", value: "Up to 30°C" },
+      { label: "Dew point", value: "-40°C (-60°C possible on request)" },
+      { label: "Type", value: "Twin Tower with External Heater" },
+      { label: "Purge loss", value: "Very Low (Hot Biogas Regeneration)" },
+    ],
+    selectionInputs: [
+      "Biogas flow capacity (Nm³/hr)",
+      "Operating pressure (5 to 15 kg/cm²g) and inlet temperature",
+      "Required dew point (-40°C standard or down to -60°C)",
+      "Utility power supply and hazardous-area classification",
+      "Downstream CBG compressor or pipeline interface details",
+    ],
+    applications: [
+      "Compressed Bio-Gas (CBG) plants",
+      "Sugar industries",
+      "Breweries and wineries",
+      "Dehumidification of landfill gas",
+      "Wastewater treatment plants",
+      "High-efficiency biogas upgrading lines",
+    ],
+    faqs: [
+      {
+        q: "How does the externally heated dryer reduce biogas purge loss?",
+        a: "Passing dry regeneration biogas through an external heater increases its moisture-carrying capacity, so far less dry biogas is needed to regenerate the molecular sieve tower.",
+      },
+      {
+        q: "Can it achieve -60°C dew point?",
+        a: "Yes. Standard configuration targets -40°C atmospheric dew point, and systems can be engineered to deliver -60°C dew point on request.",
+      },
+      {
+        q: "Is the unit supplied pre-assembled on a skid?",
+        a: "Yes. Both adsorption towers, the external heater, switching valves, instruments and control panel are mounted on a single skid for quick commissioning.",
+      },
+    ],
+    related: [
+      { label: "Biogas Dryer – Heatless Type", href: "/products/biogas-dryer-heatless-type" },
+      { label: "Biogas Dehumidifier – Refrigerated Type", href: "/products/biogas-dehumidifier-refrigerated-type" },
+      { label: "Request a biogas quote", href: "/request-a-quote?type=biogas-drying" },
+    ],
+  },
 ];
 
 /** Products on the facts list that are covered on a service page rather than a product page. */

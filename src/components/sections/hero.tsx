@@ -50,7 +50,14 @@ export function Hero() {
           </h1>
 
           <p
-            className="animate-page-in mt-6 max-w-[54ch] text-[17px] leading-relaxed text-slate-300"
+            className="animate-page-in mt-4 font-display text-xl font-bold tracking-tight text-white sm:text-2xl"
+            style={{ animationDelay: "120ms" }}
+          >
+            Redefine <span className="text-blue-400">Air</span> For <span className="text-green-400">Greener</span> Tomorrow
+          </p>
+
+          <p
+            className="animate-page-in mt-4 max-w-[54ch] text-[17px] leading-relaxed text-slate-300"
             style={{ animationDelay: "160ms" }}
           >
             We design, fabricate and commission custom double-skin AHUs, precision ductwork, certified cleanroom HEPA

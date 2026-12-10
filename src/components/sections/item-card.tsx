@@ -29,6 +29,9 @@ const SPEC_TAGS: Partial<Record<IconName, string>> = {
   fireSafety: "FIRE SAFETY & AMC",
   landmark: "PSU & GOVERNMENT",
   urbanBench: "METAL URBAN FURNITURE",
+  biogasDehumidifier: "REFRIGERATED BIOGAS",
+  biogasHeatless: "MOLECULAR SIEVE (-40°C)",
+  biogasHeated: "HOT REGEN (-60°C)",
 };
 
 /** Engineered card for HVAC products, services and industry applications. */

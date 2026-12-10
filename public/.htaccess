@@ -15,3 +15,6 @@ ErrorDocument 404 /404.html
 <FilesMatch "^opengraph-image$">
   ForceType image/png
 </FilesMatch>
+
+# Hide the .git folder left by Hostinger's Git deployment
+RedirectMatch 404 /\.git

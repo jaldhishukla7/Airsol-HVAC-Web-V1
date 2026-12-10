@@ -34,7 +34,13 @@ export async function renderOg({ title, eyebrow }: { title: string; eyebrow?: st
           {title}
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 30, color: "#A9C1D9" }}>
-          <span>{SITE.tagline}</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span>Redefine</span>
+            <span style={{ color: "#60A5FA" }}>Air</span>
+            <span>For</span>
+            <span style={{ color: "#4ADE80" }}>Greener</span>
+            <span>Tomorrow</span>
+          </span>
           <span style={{ color: "#F77F00" }}>airsolhvac.com</span>
         </div>
       </div>

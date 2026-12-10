@@ -31,7 +31,7 @@ export type DetailPage = {
   faqs: Faq[];
   related: RelatedLink[];
   /** Optional photo (must exist in /public). */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; fit?: "cover" | "contain" };
   /** Project type pre-selected in the quote form. */
   quoteProjectType: ProjectType;
 };
@@ -45,6 +45,7 @@ export const PROJECT_TYPES = [
   { value: "basement-ventilation", label: "Basement ventilation" },
   { value: "fire-safety", label: "Fire safety installation & AMC" },
   { value: "airnox", label: "AirnoX – Metal Urban Furniture" },
+  { value: "biogas-drying", label: "Biogas Dehumidifier / Dryer" },
   { value: "other", label: "Other" },
 ] as const;
 

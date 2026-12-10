@@ -69,13 +69,13 @@ export function DetailTemplate({
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           {page.image ? (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-ice">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-ice dark:border-line-dark dark:bg-navy-900">
               <Image
                 src={page.image.src}
                 alt={page.image.alt}
                 fill
                 sizes="(min-width: 1024px) 380px, 100vw"
-                className="object-cover"
+                className={page.image.fit === "contain" ? "object-contain p-2" : "object-cover"}
               />
             </div>
           ) : null}
