@@ -36,7 +36,12 @@ RewriteRule ^ /llms.txt [L,E=SERVED_MD:1]
 <IfModule mod_headers.c>
   Header merge Vary "Accept"
   <FilesMatch "\.(?:html|md)$">
-    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+  </FilesMatch>
+  <FilesMatch "server-card\.json$">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, OPTIONS"
   </FilesMatch>
   <FilesMatch "\.md$">
     Header set Content-Type "text/markdown; charset=utf-8"

@@ -8,16 +8,33 @@ export type WebMcpToolResult = {
   isError?: boolean;
 };
 
+export type WebMcpToolAnnotations = {
+  title?: string;
+  readOnlyHint?: boolean;
+  destructiveHint?: boolean;
+  idempotentHint?: boolean;
+  consequentialHint?: boolean;
+  openWorldHint?: boolean;
+};
+
+export type WebMcpToolClient = {
+  requestUserInteraction?: (callback: () => Promise<unknown>) => Promise<unknown>;
+};
+
 export type WebMcpToolDefinition = {
   name: string;
   description: string;
   inputSchema: Record<string, unknown>;
-  execute: (args: Record<string, unknown>) => Promise<WebMcpToolResult> | WebMcpToolResult;
+  annotations?: WebMcpToolAnnotations;
+  execute: (
+    args: Record<string, unknown>,
+    client?: WebMcpToolClient,
+  ) => Promise<WebMcpToolResult> | WebMcpToolResult;
 };
 
 export type ModelContextApi = {
-  registerTool: (tool: WebMcpToolDefinition) => void;
-  unregisterTool?: (name: string) => void;
+  registerTool: (tool: WebMcpToolDefinition) => Promise<void> | void;
+  unregisterTool?: (name: string) => Promise<void> | void;
 };
 
 declare global {

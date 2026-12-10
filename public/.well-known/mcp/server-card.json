@@ -1,0 +1,71 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "version": "1.0.0",
+  "protocolVersion": "2025-03-26",
+  "name": "com.airsolhvac/hvac-tools",
+  "title": "Airsol HVAC Industry MCP Server",
+  "description": "Airsol HVAC Industry company info, services, project types, client projects & airflow calculators.",
+  "websiteUrl": "https://www.airsolhvac.com",
+  "serverInfo": {
+    "name": "com.airsolhvac/hvac-tools",
+    "title": "Airsol HVAC Industry MCP Server",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.airsolhvac.com/api/mcp.php",
+    "url": "https://www.airsolhvac.com/api/mcp.php"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.airsolhvac.com/api/mcp.php"
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_company_information",
+      "description": "Get Airsol HVAC Industry's company overview, tagline, official contacts, Ahmedabad facility address, and service markets."
+    },
+    {
+      "name": "get_hvac_services",
+      "description": "Retrieve Airsol's HVAC engineering services and manufactured equipment lines with optional keyword or slug lookup."
+    },
+    {
+      "name": "get_project_types",
+      "description": "List valid HVAC, cleanroom, ductwork, fire safety, AirnoX, and biogas drying projectType options."
+    },
+    {
+      "name": "get_project_details",
+      "description": "Browse Airsol client installations by sector or keyword, or look up project scope and equipment by slug."
+    },
+    {
+      "name": "calculate_hvac_airflow",
+      "description": "Run preliminary CFM/CMH conversion, ACH room ventilation sizing, or commercial kitchen hood exhaust airflow calculations."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://www.airsolhvac.com/llms.txt",
+      "name": "Airsol llms.txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://www.airsolhvac.com/index.md",
+      "name": "Airsol Homepage Markdown",
+      "mimeType": "text/markdown"
+    }
+  ]
+}
