@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ahu-selection-pharmaceutical-facility","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"blogs","h":131136,"c":"$Q2"}]]
-0:{"b":"K4S2ix53HJNUZUD-fxoqV","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"fW9OvXsUwQX3xvIxkz-XB","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
