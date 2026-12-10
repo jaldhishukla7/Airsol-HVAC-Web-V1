@@ -33,7 +33,7 @@ export type WebMcpToolDefinition = {
 };
 
 export type ModelContextApi = {
-  registerTool: (tool: WebMcpToolDefinition) => Promise<void> | void;
+  registerTool: (tool: WebMcpToolDefinition, options?: { signal?: AbortSignal }) => Promise<void> | void;
   unregisterTool?: (name: string) => Promise<void> | void;
 };
 

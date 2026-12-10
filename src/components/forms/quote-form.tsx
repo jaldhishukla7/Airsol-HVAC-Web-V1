@@ -80,15 +80,18 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
 
   if (done) {
     return (
-      <div role="status" className={cn("rounded-lg border border-success/30 bg-white p-6", className)}>
+      <div
+        role="status"
+        className={cn("rounded-lg border border-success/30 bg-white p-6 dark:bg-navy-900", className)}
+      >
         <CircleCheck className="size-8 text-success" strokeWidth={1.5} aria-hidden />
-        <p className="mt-3 font-display text-2xl font-semibold text-navy">Request sent</p>
-        <p className="mt-2 text-[15px] text-graphite">
+        <p className="mt-3 font-display text-2xl font-semibold text-navy dark:text-white">Request sent</p>
+        <p className="mt-2 text-[15px] text-graphite dark:text-slate-300">
           Thank you, {done.name.split(" ")[0]}. Our sales team has your request (reference{" "}
           <strong>{done.reference}</strong>) and will reply from {SITE.email}. For anything urgent, call{" "}
           {SITE.phones.map((p, idx) => (
             <span key={p.tel}>
-              <a className="font-semibold text-steel underline" href={`tel:${p.tel}`}>
+              <a className="font-semibold text-steel underline dark:text-cyan" href={`tel:${p.tel}`}>
                 {p.display}
               </a>
               {idx < SITE.phones.length - 1 ? " or " : ""}
@@ -190,7 +193,7 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
       </div>
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] text-muted">
+        <p className="text-[13px] text-muted dark:text-slate-400">
           Sent to {SITE.email}. We use your details only to respond to this request.
         </p>
         <Button type="submit" size="lg" disabled={isSubmitting} className="sm:min-w-48">

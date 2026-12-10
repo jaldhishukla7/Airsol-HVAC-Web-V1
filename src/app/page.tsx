@@ -416,7 +416,7 @@ export default function HomePage() {
 
       <LocationsSection className="border-t border-line dark:border-line-dark" />
 
-      <QuoteCta />
+      <QuoteCta showForm />
       <JsonLd
         data={[
           organizationSchema(),

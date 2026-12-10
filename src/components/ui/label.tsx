@@ -4,5 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export function Label({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
-  return <LabelPrimitive.Root className={cn("text-sm font-medium text-navy", className)} {...props} />;
+  return (
+    <LabelPrimitive.Root className={cn("text-sm font-medium text-navy dark:text-slate-200", className)} {...props} />
+  );
 }

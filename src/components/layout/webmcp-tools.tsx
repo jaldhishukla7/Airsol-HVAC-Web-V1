@@ -631,40 +631,61 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
 
 export function WebMcpTools() {
   useEffect(() => {
-    const modelContext = document.modelContext ?? navigator.modelContext;
-    if (!modelContext || typeof modelContext.registerTool !== "function") return;
+    const targets = Array.from(
+      new Set(
+        [
+          typeof document !== "undefined" ? document.modelContext : undefined,
+          typeof navigator !== "undefined" ? navigator.modelContext : undefined,
+        ].filter((ctx): ctx is NonNullable<typeof ctx> => !!ctx && typeof ctx.registerTool === "function"),
+      ),
+    );
+    if (targets.length === 0) return;
 
     let cancelled = false;
-    const registered: string[] = [];
+    const tools = buildAirsolTools();
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const registrations: { ctx: (typeof targets)[number]; name: string }[] = [];
 
-    for (const tool of buildAirsolTools()) {
-      try {
-        Promise.resolve(modelContext.registerTool(tool))
-          .then(() => {
-            if (cancelled) {
-              try {
-                Promise.resolve(modelContext.unregisterTool?.(tool.name)).catch(() => {});
-              } catch {
-                // Ignore cleanup errors
+    for (const ctx of targets) {
+      for (const tool of tools) {
+        const invoke = () => {
+          if (!controller) return ctx.registerTool(tool);
+          try {
+            return ctx.registerTool(tool, { signal: controller.signal });
+          } catch {
+            return ctx.registerTool(tool);
+          }
+        };
+
+        try {
+          Promise.resolve(invoke())
+            .then(() => {
+              if (cancelled) {
+                try {
+                  Promise.resolve(ctx.unregisterTool?.(tool.name)).catch(() => {});
+                } catch {
+                  // Ignore cleanup errors
+                }
+                return;
               }
-              return;
-            }
-            registered.push(tool.name);
-          })
-          .catch(() => {
-            // Ignore async duplicate registration or permission errors
-          });
-      } catch {
-        // Ignore synchronous duplicate registration or unsupported browser errors
+              registrations.push({ ctx, name: tool.name });
+            })
+            .catch(() => {
+              // Ignore async duplicate registration or permission errors
+            });
+        } catch {
+          // Ignore synchronous duplicate registration or unsupported browser errors
+        }
       }
     }
 
     return () => {
       cancelled = true;
-      if (typeof modelContext.unregisterTool !== "function") return;
-      for (const name of registered) {
+      controller?.abort();
+      for (const { ctx, name } of registrations) {
+        if (typeof ctx.unregisterTool !== "function") continue;
         try {
-          Promise.resolve(modelContext.unregisterTool(name)).catch(() => {});
+          Promise.resolve(ctx.unregisterTool(name)).catch(() => {});
         } catch {
           // Ignore cleanup errors
         }

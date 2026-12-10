@@ -1,13 +1,16 @@
 import { ArrowRight, FileText } from "lucide-react";
 import Link from "next/link";
+import { QuoteForm } from "@/components/forms/quote-form";
 import { Button } from "@/components/ui/button";
 
 export function QuoteCta({
   title = "Share your drawings or requirements",
   body = "Send room sizes, airflow, layouts or a consultant's specification. Our engineering team will review them and come back with a proposal.",
+  showForm = false,
 }: {
   title?: string;
   body?: string;
+  showForm?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden border-t border-cyan/20 bg-gradient-to-b from-[#061224] via-[#091C36] to-[#040D1A] py-16 text-white sm:py-20">
@@ -26,7 +29,7 @@ export function QuoteCta({
           {/* Subtle blueprint line accent */}
           <div aria-hidden className="blueprint-lines pointer-events-none absolute inset-0 opacity-30" />
 
-          <div className="relative z-10 max-w-2xl">
+          <div className={showForm ? "relative z-10 max-w-xl" : "relative z-10 max-w-2xl"}>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-3.5 py-1 font-mono text-xs font-semibold tracking-wider text-cyan-light uppercase">
               <FileText className="size-3.5 text-cyan" />
               <span>RAPID ENGINEERING ESTIMATE &bull; 24-HOUR RESPONSE</span>
@@ -37,16 +40,32 @@ export function QuoteCta({
             <p className="mt-3.5 text-base leading-relaxed text-slate-300 sm:text-lg">
               {body}
             </p>
+            {showForm ? (
+              <div className="mt-6">
+                <Button asChild size="sm" variant="ghostDark">
+                  <Link href="/request-a-quote" className="inline-flex items-center gap-2">
+                    <span>Open full project form</span>
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+              </div>
+            ) : null}
           </div>
 
-          <div className="relative z-10 mt-8 flex flex-wrap items-center gap-4 lg:mt-0 lg:shrink-0">
-            <Button asChild size="lg" className="font-semibold shadow-[0_0_24px_rgba(247,127,0,0.4)]">
-              <Link href="/request-a-quote" className="flex items-center gap-2">
-                <span>Request a quote</span>
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-          </div>
+          {showForm ? (
+            <div className="relative z-10 mt-8 rounded-xl border border-line bg-white p-5 text-graphite shadow-lg sm:p-6 lg:mt-0 lg:w-[500px] lg:shrink-0 dark:border-line-dark dark:bg-[#07172b] dark:text-slate-100">
+              <QuoteForm variant="compact" />
+            </div>
+          ) : (
+            <div className="relative z-10 mt-8 flex flex-wrap items-center gap-4 lg:mt-0 lg:shrink-0">
+              <Button asChild size="lg" className="font-semibold shadow-[0_0_24px_rgba(247,127,0,0.4)]">
+                <Link href="/request-a-quote" className="flex items-center gap-2">
+                  <span>Request a quote</span>
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </section>
