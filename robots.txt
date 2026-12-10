@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+
+User-Agent: OAI-SearchBot
+Allow: /
+
+Host: https://www.airsolhvac.com/
+Sitemap: https://www.airsolhvac.com/sitemap.xml
