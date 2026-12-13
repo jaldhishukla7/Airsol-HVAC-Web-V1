@@ -16,11 +16,14 @@ export function Footer() {
         <div>
           <Logo tone="dark" className="h-10 w-auto" />
           <p className="mt-5 max-w-sm font-display text-2xl font-bold tracking-tight text-white">
-            Redefine <span className="text-blue-400">Air</span> For <span className="text-green-400">Greener</span> Tomorrow
+            Redefine <span className="text-blue-400">Air</span> for <span className="text-green-400">Greener</span> Tomorrow
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
-            {SITE.name} is a {SITE.legalForm.toLowerCase()}: an HVAC manufacturer and engineering contractor serving
-            India, the UAE, the USA and international markets.
+            {SITE.name} is an {SITE.positioning} in Ahmedabad, India, manufacturing HVAC equipment and executing projects
+            across India and international markets.
+          </p>
+          <p className="mt-2.5 max-w-sm font-mono text-[11px] leading-relaxed text-slate-400">
+            ISO 9001:2015 Certified · MSME ZED Bronze · Member of ISHRAE
           </p>
 
           <ul className="mt-7 space-y-3.5 text-sm">
@@ -35,15 +38,17 @@ export function Footer() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={mailto("Enquiry from website")}
-                className="inline-flex items-center gap-3 no-underline text-slate-300 transition-colors hover:text-cyan"
-              >
-                <Mail className="size-4 shrink-0 text-cyan" strokeWidth={1.5} aria-hidden />
-                <span>{SITE.email}</span>
-              </a>
-            </li>
+            {SITE.emails.map((email) => (
+              <li key={email}>
+                <a
+                  href={mailto("Enquiry from website", email)}
+                  className="inline-flex items-center gap-3 no-underline text-slate-300 transition-colors hover:text-cyan"
+                >
+                  <Mail className="size-4 shrink-0 text-cyan" strokeWidth={1.5} aria-hidden />
+                  <span>{email}</span>
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href={SITE.instagram.url}

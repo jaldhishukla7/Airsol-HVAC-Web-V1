@@ -13,19 +13,20 @@ export const dynamic = "force-static";
  * history and page/content updates.
  */
 const PAGE_LASTMOD: Record<string, string> = {
-  "/": "2026-12-10",
-  "/products": "2026-12-10",
+  "/": "2026-12-13",
+  "/manufacturing-capacity": "2026-12-13",
+  "/products": "2026-12-13",
   "/products/airnox": "2026-12-02",
-  "/services": "2026-12-02",
-  "/industries": "2026-11-18",
+  "/services": "2026-12-13",
+  "/industries": "2026-12-13",
   "/projects": "2026-12-10",
-  "/international": "2026-11-18",
+  "/international": "2026-12-13",
   "/blogs": "2026-11-23",
   "/tools": "2026-11-18",
-  "/about": "2026-11-18",
+  "/about": "2026-12-13",
   "/contact": "2026-12-02",
-  "/request-a-quote": "2026-12-03",
-  "/privacy-policy": "2026-11-18",
+  "/request-a-quote": "2026-12-13",
+  "/privacy-policy": "2026-12-13",
   "/terms": "2026-11-18",
 };
 
@@ -81,21 +82,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productEntries = PRODUCTS.map((p) => ({
     path: `/products/${p.slug}`,
-    lastModified: p.slug.startsWith("biogas-") ? "2026-12-10" : "2026-11-18",
+    lastModified: p.slug.startsWith("biogas-") ? "2026-12-10" : "2026-12-13",
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const serviceEntries = SERVICES.map((s) => ({
     path: `/services/${s.slug}`,
-    lastModified: s.slug === "fire-safety-amc" ? "2026-12-02" : "2026-11-18",
+    lastModified: "2026-12-13",
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const industryEntries = INDUSTRIES.map((i) => ({
     path: `/industries/${i.slug}`,
-    lastModified: "2026-11-18",
+    lastModified: i.slug === "manufacturing" ? "2026-12-13" : "2026-11-18",
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

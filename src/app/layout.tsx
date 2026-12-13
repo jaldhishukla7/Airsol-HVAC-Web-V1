@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { barlow, inter } from "@/app/fonts";
 import { FloatingContact } from "@/components/layout/floating-contact";
 import { Footer } from "@/components/layout/footer";
+import { GoogleAnalytics } from "@/components/layout/google-analytics";
 import { Header } from "@/components/layout/header";
 import { SpotlightEffect } from "@/components/layout/spotlight-effect";
 import { WebMcpTools } from "@/components/layout/webmcp-tools";
@@ -11,11 +12,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "HVAC Manufacturer & Engineering Contractor | Airsol",
+    default: "HVAC Equipment Manufacturer in Ahmedabad | Airsol",
     template: "%s | Airsol",
   },
   description:
-    "Airsol HVAC Industry designs, manufactures and installs AHUs, ducting, HEPA filtration, ventilation and kitchen exhaust systems for India, the UAE and international markets.",
+    "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, ventilation equipment and sheet-metal components at our own facility in Ahmedabad.",
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <FloatingContact />
         <SpotlightEffect />
         <WebMcpTools />
+        <GoogleAnalytics />
       </body>
     </html>
   );

@@ -37,7 +37,7 @@ export async function renderOg({ title, eyebrow }: { title: string; eyebrow?: st
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span>Redefine</span>
             <span style={{ color: "#60A5FA" }}>Air</span>
-            <span>For</span>
+            <span>for</span>
             <span style={{ color: "#4ADE80" }}>Greener</span>
             <span>Tomorrow</span>
           </span>

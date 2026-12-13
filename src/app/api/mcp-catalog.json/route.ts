@@ -1,4 +1,10 @@
 import { AIRNOX } from "@content/airnox";
+import {
+  INSTALLED_MACHINERY,
+  MANUFACTURING_APPROACH,
+  MANUFACTURING_CAPABILITIES,
+  MANUFACTURING_SPACE,
+} from "@content/manufacturing";
 import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { PROJECTS, SECTORS } from "@content/projects";
 import { SERVICES } from "@content/services";
@@ -12,14 +18,16 @@ export function GET() {
     company: {
       name: SITE.name,
       legalName: SITE.legalName,
-      legalForm: SITE.legalForm,
       positioning: SITE.positioning,
       tagline: SITE.tagline,
       url: SITE.url,
       email: SITE.email,
+      emails: SITE.emails,
       phones: SITE.phones.map((p) => ({ display: p.display, tel: p.tel })),
       instagram: SITE.instagram.url,
       markets: SITE.markets,
+      certifications: SITE.certifications.details,
+      memberships: SITE.memberships,
       locations: LOCATIONS.map((loc) => ({
         id: loc.id,
         label: loc.label,
@@ -27,6 +35,14 @@ export function GET() {
         address: loc.addressLines.join(", "),
         mapUrl: loc.mapUrl,
       })),
+    },
+    manufacturingCapacity: {
+      url: "/manufacturing-capacity",
+      location: "Odhav Industrial Estate, Ahmedabad, Gujarat, India",
+      floorSpace: MANUFACTURING_SPACE,
+      capabilities: MANUFACTURING_CAPABILITIES,
+      machinery: INSTALLED_MACHINERY,
+      approach: MANUFACTURING_APPROACH,
     },
     services: SERVICES.map((s) => ({
       slug: s.slug,

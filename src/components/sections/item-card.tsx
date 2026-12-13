@@ -32,6 +32,8 @@ const SPEC_TAGS: Partial<Record<IconName, string>> = {
   biogasDehumidifier: "REFRIGERATED BIOGAS",
   biogasHeatless: "MOLECULAR SIEVE (-40°C)",
   biogasHeated: "HOT REGEN (-60°C)",
+  sheetMetal: "CNC LASER & FORMING",
+  accessories: "SUPPORTS & HARDWARE",
 };
 
 /** Engineered card for HVAC products, services and industry applications. */

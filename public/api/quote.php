@@ -235,6 +235,30 @@ if ($v !== null) {
     $data['city'] = $v;
 }
 
+// country: optional, trim, max 80
+$v = $str('country', false);
+if ($v !== null) {
+    $v = js_trim($v);
+    if (js_len($v) > 80) $errors['country'] ??= too_big(80);
+    $data['country'] = $v;
+}
+
+// productCategory: optional, trim, max 80
+$v = $str('productCategory', false);
+if ($v !== null) {
+    $v = js_trim($v);
+    if (js_len($v) > 80) $errors['productCategory'] ??= too_big(80);
+    $data['productCategory'] = $v;
+}
+
+// quantity: optional, trim, max 80
+$v = $str('quantity', false);
+if ($v !== null) {
+    $v = js_trim($v);
+    if (js_len($v) > 80) $errors['quantity'] ??= too_big(80);
+    $data['quantity'] = $v;
+}
+
 // message: trim, min 10, max 4000
 $v = $str('message', true);
 if ($v !== null) {
@@ -346,7 +370,15 @@ if ($store !== null && is_readable($store . '/quote-config.php')) {
 }
 
 $reference = make_reference();
-$q = $data + ['company' => '', 'area' => '', 'city' => '', 'source' => ''];
+$q = $data + [
+    'company' => '',
+    'productCategory' => '',
+    'quantity' => '',
+    'area' => '',
+    'city' => '',
+    'country' => '',
+    'source' => '',
+];
 
 $rows = [
     ['Reference', $reference],
@@ -355,8 +387,11 @@ $rows = [
     ['Phone', $q['phone']],
     ['Email', $q['email']],
     ['Project type', $projectTypes[$q['projectType']] ?? $q['projectType']],
+    ['Product category', $q['productCategory'] !== '' ? $q['productCategory'] : '-'],
+    ['Quantity', $q['quantity'] !== '' ? $q['quantity'] : '-'],
     ['Area (sq ft)', $q['area'] !== '' ? $q['area'] : '-'],
     ['City', $q['city'] !== '' ? $q['city'] : '-'],
+    ['Country', $q['country'] !== '' ? $q['country'] : '-'],
     ['Sent from', $q['source'] !== '' ? $q['source'] : '-'],
     ['Message', $q['message']],
 ];

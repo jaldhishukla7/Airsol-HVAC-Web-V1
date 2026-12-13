@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { INDUSTRIES } from "@content/industries";
+import { MANUFACTURING_SPACE } from "@content/manufacturing";
 import { PageHeader } from "@/components/sections/page-header";
 import { QuoteCta } from "@/components/sections/quote-cta";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE, yearsInOperation } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About Airsol HVAC Industry | Airsol",
+  title: "About Airsol HVAC Industry | HVAC Equipment Manufacturer",
   description:
-    "Airsol HVAC Industry is a partnership firm and an HVAC manufacturer and engineering contractor serving India, the UAE, the USA and other markets.",
+    "Airsol HVAC Industry is an HVAC equipment and OEM manufacturer with its own space and machinery in Ahmedabad, plus HVAC installation and services.",
   path: "/about",
 });
 
@@ -19,31 +20,80 @@ export default function AboutPage() {
     <>
       <PageHeader
         crumbs={[{ label: "About", href: "/about" }]}
-        title="An HVAC manufacturer and engineering contractor"
-        summary={`${SITE.name} is a ${SITE.legalForm.toLowerCase()} that has designed, built and installed air systems for industrial, pharmaceutical and commercial clients for ${years}+ years, in India and for international projects.`}
+        title="We are HVAC equipment manufacturers"
+        summary={`${SITE.name} (${years}+ years) operates its own manufacturing space and machinery in Ahmedabad for HVAC and OEM equipment production, plus installation, commissioning and maintenance services.`}
       />
       <div className="container-x grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_420px]">
         <div className="min-w-0 space-y-5 text-[16.5px] leading-[1.7] text-graphite">
-          <h2 className="font-display text-3xl font-semibold text-navy">What we do</h2>
+          <h2 className="font-display text-3xl font-semibold text-navy">Who we are</h2>
           <p>
-            We manufacture HVAC equipment and we install it. Our manufacturing facility builds air handling
-            units, ducting and accessories, HEPA and air filtration systems, industrial fans and blowers, air washers
-            and treated fresh air units, commercial kitchen exhaust hoods, ventilation systems and dust collection
-            equipment. Our engineering and site teams design systems around that equipment, install them, commission
-            them and maintain them.
+            {SITE.name} is an {SITE.positioning} based at {SITE.address.value.streetAddress},{" "}
+            {SITE.address.value.addressLocality}, {SITE.address.value.addressRegion}. We manufacture HVAC ducting,
+            Air Handling Units, commercial kitchen exhaust hoods, fresh air and exhaust ventilation systems, industrial
+            ventilation equipment, sheet-metal components and HVAC accessories in our own facility.
           </p>
           <p>
-            Keeping manufacture and contracting in one firm means the people who calculate the airflow are the people
-            who draw the duct, build the unit and measure the result on site. When something needs to change, it
-            changes in one place.
+            Alongside manufacturing, we also provide{" "}
+            <Link href="/services" className="text-steel underline underline-offset-2">
+              HVAC services in Ahmedabad
+            </Link>{" "}
+            and across India: engineering design, installation, ducting erection, commissioning and planned maintenance.
           </p>
-          <h2 className="pt-4 font-display text-3xl font-semibold text-navy">How we approach a project</h2>
+
+          <h2 className="pt-4 font-display text-3xl font-semibold text-navy">Our space and machinery</h2>
           <p>
-            Each project is evaluated on its application requirements, airflow, static pressure, filtration needs,
-            environmental conditions and the engineering standards that apply to it. We aim for cost-effective
-            engineering rather than over-specification, quality manufacturing, timely delivery and dependable
-            after-sales service.
+            At our {MANUFACTURING_SPACE}{" "}
+            <Link href="/manufacturing-capacity" className="text-steel underline underline-offset-2">
+              manufacturing facility in Ahmedabad
+            </Link>
+            , we operate sheet-metal cutting and processing equipment (1.5 kW CNC laser cutting, shearing, power
+            press/bending, drilling and grinding), HVAC duct manufacturing machinery (5 ft duct grooving, lock-forming,
+            Pittsburgh lock-forming and TDF flange forming), and MIG, TIG, laser and spot welding equipment.
           </p>
+
+          <h2 className="pt-4 font-display text-3xl font-semibold text-navy">Manufacturing approach and quality</h2>
+          <p>
+            Every product goes through a controlled manufacturing sequence: material selection and inspection,
+            sheet-metal cutting and processing, component forming and fabrication, welding and assembly, dimensional and
+            workmanship checks, and final inspection before dispatch. For installation projects, our site teams install,
+            balance and hand over measured airflow readings.
+          </p>
+
+          <p>
+            Read more on our{" "}
+            <Link href="/manufacturing-capacity" className="font-medium text-steel underline underline-offset-2">
+              OEM &amp; Manufacturing Capacity
+            </Link>{" "}
+            page.
+          </p>
+
+          <h2 id="certifications" className="pt-4 font-display text-3xl font-semibold text-navy">
+            Certifications &amp; industry membership
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {SITE.certifications.details.map((cert) => (
+              <div key={cert.certificateNumber} className="rounded-lg border border-line bg-ice p-5 text-sm">
+                <p className="font-display text-lg font-bold text-navy">{cert.name}</p>
+                <p className="mt-1 font-mono text-xs font-semibold text-steel">
+                  Certificate No.: {cert.certificateNumber}
+                </p>
+                <p className="mt-2 text-graphite">Issued by: {cert.issuingBody}</p>
+                {"accreditation" in cert ? (
+                  <p className="mt-1 text-graphite">
+                    Accreditation: {cert.accreditation} · Valid: {cert.initialRegistration} to {cert.validUntil}
+                  </p>
+                ) : (
+                  <p className="mt-1 text-graphite">
+                    Udyam: {cert.udyamNumber} · Issued: {cert.issuedOn} ({cert.validity})
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+          <p>
+            <strong>Industry Membership:</strong> {SITE.memberships[0].label}.
+          </p>
+
           <h2 className="pt-4 font-display text-3xl font-semibold text-navy">Who we work for</h2>
           <p>
             Our clients include{" "}
@@ -55,8 +105,12 @@ export default function AboutPage() {
                 {idx < INDUSTRIES.length - 2 ? ", " : idx === INDUSTRIES.length - 2 ? " and " : ""}
               </span>
             ))}
-            . We work across India and supply equipment for projects in the UAE, the USA and other international
-            markets; see <Link href="/international" className="text-steel underline underline-offset-2">how we work internationally</Link>.
+            . We execute projects across India and supply custom-manufactured HVAC equipment for buyers in the UAE,
+            the USA and other international markets; see{" "}
+            <Link href="/international" className="text-steel underline underline-offset-2">
+              how we work internationally
+            </Link>
+            .
           </p>
         </div>
         <aside className="space-y-4">
@@ -71,7 +125,10 @@ export default function AboutPage() {
           </div>
           <dl className="divide-y divide-line rounded-md border border-line text-sm">
             {[
-              ["Firm", `${SITE.name}, ${SITE.legalForm}`],
+              ["Company", SITE.name],
+              ["Facility space", MANUFACTURING_SPACE],
+              ["Certifications", "ISO 9001:2015, MSME ZED Bronze"],
+              ["Membership", "Member of ISHRAE"],
               ["Head office", "Gujarat, India"],
               ["Since", String(SITE.foundedYear.value)],
               ["Markets", SITE.markets.join(", ")],

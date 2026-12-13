@@ -21,13 +21,13 @@ export function organizationSchema() {
     logo: absoluteUrl("/images/airsol-logo.webp"),
     slogan: SITE.tagline,
     description: `${SITE.name} is an ${SITE.positioning} serving India, the UAE, the USA and other international markets.`,
-    email: SITE.email,
+    email: SITE.emails,
     telephone: SITE.phone.tel,
     areaServed: SITE.markets.slice(0, 3).map((name) => ({ "@type": "Country", name })),
-    contactPoint: SITE.phones.map((p) => ({
+    contactPoint: SITE.phones.map((p, idx) => ({
       "@type": "ContactPoint",
       contactType: "sales",
-      email: SITE.email,
+      email: SITE.emails[idx] ?? SITE.email,
       telephone: p.tel,
       availableLanguage: ["English", "Hindi", "Gujarati"],
     })),
@@ -46,6 +46,25 @@ export function organizationSchema() {
   }
   if (SITE.foundedYear.confirmed) org.foundingDate = String(SITE.foundedYear.value);
   if (SITE.social.confirmed && SITE.social.value.length) org.sameAs = SITE.social.value.map((s) => s.href);
+  if (SITE.memberships.length) {
+    org.memberOf = SITE.memberships.map((m) => ({
+      "@type": "Organization",
+      name: `${m.name} (${m.fullName})`,
+    }));
+  }
+  if (SITE.certifications.confirmed && SITE.certifications.details.length) {
+    org.hasCertification = SITE.certifications.details.map((cert) => ({
+      "@type": "Certification",
+      name: cert.name,
+      certificationIdentification: cert.certificateNumber,
+      issuedBy: {
+        "@type": "Organization",
+        name: cert.issuingBody,
+      },
+      ...("initialRegistration" in cert ? { validFrom: cert.initialRegistration } : {}),
+      ...("validUntil" in cert ? { expires: cert.validUntil } : {}),
+    }));
+  }
   return org;
 }
 
@@ -69,7 +88,7 @@ export function hvacBusinessSchema() {
     legalName: SITE.legalName,
     url: SITE.url,
     image: absoluteUrl("/images/airsol-logo.webp"),
-    email: SITE.email,
+    email: SITE.emails,
     telephone: SITE.phone.tel,
     address: SITE.address.confirmed
       ? { "@type": "PostalAddress", ...SITE.address.value }

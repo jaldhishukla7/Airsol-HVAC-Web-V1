@@ -6,12 +6,14 @@ export const SERVICES: DetailPage[] = [
     name: "Commercial Kitchen Exhaust and Fresh Air Ventilation",
     short: "Commercial kitchen exhaust",
     icon: "hood",
-    seoTitle: "Commercial Kitchen Exhaust System Manufacturer | Airsol",
+    seoTitle: "Commercial Kitchen Exhaust System & Hoods | Airsol HVAC",
     metaDescription:
-      "Kitchen exhaust hoods, grease-duty ducting, exhaust blowers and make-up air for hotels, restaurants and central kitchens. Designed, built and installed by Airsol.",
+      "Commercial kitchen exhaust hoods, grease-duty ducting, centrifugal blowers and make-up air manufactured in Ahmedabad and installed across Gujarat and India by Airsol.",
     h1: "Commercial kitchen exhaust and fresh air systems",
     summary:
       "Hoods, grease-duty ducting, exhaust blowers and make-up air designed as one system, so smoke, heat and grease leave the kitchen and fresh air replaces them.",
+    directAnswer:
+      "We design, manufacture and install commercial kitchen exhaust hoods, grease-duty ductwork, centrifugal exhaust blowers and fresh-air make-up systems for hotels, restaurants, central kitchens and industrial canteens. Based at Odhav Industrial Estate in Ahmedabad, we execute projects across Gujarat and India.",
     image: { src: "/images/work/site-3.webp", alt: "Commercial kitchen with stainless steel exhaust hoods over the cooking line" },
     quoteProjectType: "kitchen-exhaust",
     sections: [
@@ -78,10 +80,12 @@ export const SERVICES: DetailPage[] = [
       },
     ],
     related: [
-      { label: "Tool: kitchen exhaust airflow estimate", href: "/tools#kitchen" },
-      { label: "Article: commercial kitchen exhaust CFM calculation", href: "/blogs/commercial-kitchen-exhaust-cfm-calculation" },
-      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
+      { label: "Commercial kitchen exhaust hoods", href: "/products/commercial-kitchen-exhaust-hoods" },
       { label: "Blowers and fans", href: "/products/blowers-and-fans" },
+      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
+      { label: "Project: Kensville Golf and Country Club", href: "/projects/kensville-golf-country-club" },
+      { label: "Article: commercial kitchen exhaust CFM calculation", href: "/blogs/commercial-kitchen-exhaust-cfm-calculation" },
+      { label: "Tool: kitchen exhaust airflow estimate", href: "/tools#kitchen" },
     ],
   },
   {
@@ -89,12 +93,14 @@ export const SERVICES: DetailPage[] = [
     name: "Pharmaceutical and Cleanroom HVAC",
     short: "Cleanroom HVAC",
     icon: "cleanroom",
-    seoTitle: "Cleanroom HVAC & HEPA Filtration Solutions | Airsol",
+    seoTitle: "Cleanroom HVAC Contractor & Manufacturer in India | Airsol",
     metaDescription:
-      "HVAC for pharmaceutical cleanrooms and controlled areas: AHUs, HEPA terminals, pressure cascades and air-change design, manufactured and installed by Airsol.",
+      "Cleanroom HVAC design, AHUs, HEPA filtration, ducting and room pressure balancing for pharmaceutical and healthcare facilities across Gujarat and India by Airsol.",
     h1: "Pharmaceutical and cleanroom HVAC",
     summary:
       "Air handling, filtration, pressure control and air distribution for controlled environments, designed around your room classes and process.",
+    directAnswer:
+      "We design, manufacture and commission pharmaceutical and cleanroom HVAC systems—including cleanroom AHUs, HEPA terminal housings, sealed ductwork and pressure-cascade balancing—for pharmaceutical plants, laboratories and hospital operating theatres. Based at Odhav Industrial Estate in Ahmedabad, we execute projects across Gujarat and India.",
     quoteProjectType: "cleanroom",
     sections: [
       {
@@ -156,7 +162,9 @@ export const SERVICES: DetailPage[] = [
     related: [
       { label: "HEPA filtration", href: "/products/hepa-filtration" },
       { label: "Air handling units", href: "/products/air-handling-units" },
+      { label: "HVAC ducting and accessories", href: "/products/hvac-ducting" },
       { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Project: Brussels Laboratories", href: "/projects/brussels-laboratories" },
       { label: "Article: selecting an AHU for a pharmaceutical facility", href: "/blogs/ahu-selection-pharmaceutical-facility" },
     ],
   },
@@ -165,12 +173,14 @@ export const SERVICES: DetailPage[] = [
     name: "Industrial and Commercial Ventilation",
     short: "Industrial ventilation",
     icon: "airflow",
-    seoTitle: "Industrial & Commercial Ventilation Systems | Airsol",
+    seoTitle: "Industrial Ventilation Systems & Contracting in India | Airsol",
     metaDescription:
-      "Fresh air and exhaust ventilation for factories, warehouses and commercial buildings, designed around air changes, heat load and static pressure.",
+      "Industrial and commercial fresh-air and exhaust ventilation manufactured in Ahmedabad and installed across Gujarat and India for factories, warehouses and commercial buildings.",
     h1: "Industrial and commercial ventilation systems",
     summary:
       "Fresh-air supply and exhaust systems that remove heat, fumes and stale air from factories, warehouses and commercial buildings.",
+    directAnswer:
+      "We engineer, manufacture and install industrial and commercial ventilation systems for factories, warehouses, workshops and commercial buildings. Based at Odhav Industrial Estate in Ahmedabad, we build axial/centrifugal ventilation equipment, air washers, TFA units and ductwork and execute projects across Gujarat and India.",
     image: { src: "/images/work/site-8.webp", alt: "Centrifugal exhaust blower with galvanised ducting on a rooftop" },
     quoteProjectType: "industrial-ventilation",
     sections: [
@@ -232,6 +242,8 @@ export const SERVICES: DetailPage[] = [
     related: [
       { label: "Blowers and fans", href: "/products/blowers-and-fans" },
       { label: "Air washers and TFA units", href: "/products/air-washers" },
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Project: Highly Electrical Appliance", href: "/projects/highly-electrical-appliance" },
       { label: "Tool: air changes per hour", href: "/tools#ach" },
       { label: "Article: industrial ventilation, ACH and static pressure", href: "/blogs/industrial-ventilation-ach-static-pressure" },
     ],
@@ -241,12 +253,14 @@ export const SERVICES: DetailPage[] = [
     name: "Basement Ventilation",
     short: "Basement ventilation",
     icon: "basement",
-    seoTitle: "Basement & Car Park Ventilation Systems | Airsol",
+    seoTitle: "Basement & Car Park Ventilation Services in India | Airsol",
     metaDescription:
-      "Basement and underground car-park ventilation: supply and exhaust fans, ductwork and air paths designed to remove vehicle fumes and stale air.",
+      "Basement and underground car-park ventilation systems designed, fabricated in Ahmedabad and installed across Gujarat and India for commercial, residential and hospital buildings.",
     h1: "Basement and underground car-park ventilation",
     summary:
       "Supply and exhaust systems that keep basements and car parks clear of vehicle fumes and stale air, with air paths planned across the whole floor.",
+    directAnswer:
+      "We design, supply and install mechanical basement and underground car-park ventilation systems for commercial complexes, residential towers, hotels and hospitals. Based at Odhav Industrial Estate in Ahmedabad, we manufacture the ductwork and fan assemblies and execute projects across Gujarat and India.",
     image: { src: "/images/general/basement.webp", alt: "Large covered interior floor of a building basement" },
     quoteProjectType: "basement-ventilation",
     sections: [
@@ -309,6 +323,7 @@ export const SERVICES: DetailPage[] = [
       { label: "Blowers and fans", href: "/products/blowers-and-fans" },
       { label: "Industrial ventilation", href: "/services/industrial-ventilation" },
       { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Project: Adani Shantigram", href: "/projects/adani-shantigram" },
       { label: "Tool: air changes per hour", href: "/tools#ach" },
     ],
   },
@@ -317,12 +332,14 @@ export const SERVICES: DetailPage[] = [
     name: "Duct Fabrication and Installation",
     short: "Ducting installation",
     icon: "duct",
-    seoTitle: "HVAC Ducting Manufacturer & Installation | Airsol",
+    seoTitle: "HVAC Duct Fabrication & Installation in India | Airsol",
     metaDescription:
-      "Duct fabrication in our own facility and site installation by Airsol's own teams: shop drawings, supports, sealing, insulation and air balancing.",
+      "Rectangular and round HVAC duct fabrication at our Ahmedabad plant and site installation, sealing, insulation and balancing across Gujarat and India.",
     h1: "Duct fabrication and installation",
     summary:
       "From shop drawing to balanced system: ductwork fabricated in our workshop and installed, sealed, insulated and balanced by our own site teams.",
+    directAnswer:
+      "We manufacture rectangular, round and TDF-flanged HVAC ductwork in-house at Odhav Industrial Estate in Ahmedabad and execute site installation, insulation and airflow balancing across Gujarat and India for commercial, pharmaceutical, hospitality and industrial projects.",
     image: { src: "/images/general/duct-installation.webp", alt: "Installer fixing an overhead round duct in a ceiling space" },
     quoteProjectType: "ducting",
     sections: [
@@ -385,6 +402,7 @@ export const SERVICES: DetailPage[] = [
       { label: "HVAC ducting and accessories", href: "/products/hvac-ducting" },
       { label: "AHU installation and commissioning", href: "/services/ahu-installation-commissioning" },
       { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Project: Apollo CVHF Heart Institute", href: "/projects/apollo-cvhf" },
       { label: "Tool: CFM and CMH converter", href: "/tools#converter" },
     ],
   },
@@ -393,12 +411,14 @@ export const SERVICES: DetailPage[] = [
     name: "AHU Installation and Commissioning",
     short: "AHU installation and commissioning",
     icon: "ahu",
-    seoTitle: "AHU Installation & Commissioning Services | Airsol",
+    seoTitle: "AHU Installation & Commissioning Services in India | Airsol",
     metaDescription:
-      "Air handling unit installation, connection, start-up and commissioning: airflow, pressure and functional checks recorded and handed over.",
+      "Air handling unit installation, connection, airflow balancing and commissioning for pharmaceutical, hospital and commercial sites across Gujarat and India by Airsol.",
     h1: "AHU installation and commissioning",
     summary:
       "Setting, connecting, starting and proving air handling units, with measured airflow and pressure readings handed over at the end.",
+    directAnswer:
+      "We install, connect, balance and commission Air Handling Units (AHUs) for pharmaceutical plants, hospitals, commercial buildings and factories. Based at Odhav Industrial Estate in Ahmedabad, our teams commission both Airsol-manufactured AHUs and existing site units across Gujarat and India.",
     image: { src: "/images/work/site-6.webp", alt: "Plant room with an air handling unit and chilled-water piping" },
     quoteProjectType: "ahu",
     sections: [
@@ -461,8 +481,9 @@ export const SERVICES: DetailPage[] = [
     related: [
       { label: "Air handling units", href: "/products/air-handling-units" },
       { label: "Maintenance and after-sales support", href: "/services/maintenance-support" },
-      { label: "Cleanroom HVAC", href: "/services/cleanroom-hvac" },
-      { label: "Ducting installation", href: "/services/hvac-ducting-installation" },
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Project: Apollo CVHF Heart Institute", href: "/projects/apollo-cvhf" },
+      { label: "Article: selecting an AHU for a pharmaceutical facility", href: "/blogs/ahu-selection-pharmaceutical-facility" },
     ],
   },
   {
@@ -470,12 +491,14 @@ export const SERVICES: DetailPage[] = [
     name: "Maintenance and After-Sales Support",
     short: "Maintenance and support",
     icon: "wrench",
-    seoTitle: "HVAC Maintenance & After-Sales Support | Airsol",
+    seoTitle: "HVAC Maintenance & AMC Services Across Gujarat & India | Airsol",
     metaDescription:
-      "Planned maintenance and after-sales support for AHUs, kitchen exhaust, ventilation fans, filters and ductwork installed by Airsol.",
+      "Planned HVAC maintenance, AHU servicing, filter replacement and kitchen exhaust servicing across Gujarat and India by Airsol HVAC Industry.",
     h1: "Maintenance and after-sales support",
     summary:
       "Planned maintenance and responsive support for the AHUs, fans, filters, ductwork and kitchen exhaust systems we install.",
+    directAnswer:
+      "We provide planned preventive maintenance, breakdown support, filter replacement and airflow re-balancing for AHUs, ventilation fans, kitchen exhausts and cleanroom HVAC systems. Based at Odhav Industrial Estate in Ahmedabad, we service systems manufactured or installed by Airsol as well as third-party sites after a survey.",
     image: { src: "/images/general/technician-diffuser.webp", alt: "Technician servicing a ceiling air diffuser" },
     quoteProjectType: "other",
     sections: [
@@ -537,8 +560,9 @@ export const SERVICES: DetailPage[] = [
     ],
     related: [
       { label: "AHU installation and commissioning", href: "/services/ahu-installation-commissioning" },
-      { label: "Commercial kitchen exhaust", href: "/services/commercial-kitchen-exhaust" },
+      { label: "HVAC accessories and supports", href: "/products/hvac-accessories" },
       { label: "HEPA filtration", href: "/products/hepa-filtration" },
+      { label: "Project: Brussels Laboratories", href: "/projects/brussels-laboratories" },
       { label: "Contact us", href: "/contact" },
     ],
   },
@@ -547,12 +571,14 @@ export const SERVICES: DetailPage[] = [
     name: "Fire Safety Installation and AMC Services",
     short: "Fire safety installation & AMC",
     icon: "fireSafety",
-    seoTitle: "Fire Safety Installation & AMC Services | Airsol",
+    seoTitle: "Fire Safety Installation & AMC Services Across Gujarat & India | Airsol",
     metaDescription:
-      "Fire safety system installation, smoke extraction integration, hydrant and sprinkler works, and Annual Maintenance Contracts (AMC) by Airsol.",
+      "Fire hydrant, sprinkler, smoke-extraction integration and Annual Maintenance Contracts (AMC) executed across Gujarat and India by Airsol HVAC Industry.",
     h1: "Fire safety installation and AMC services",
     summary:
       "Complete fire protection installations, smoke-management integration with HVAC systems, and scheduled Annual Maintenance Contracts (AMC) for industrial, commercial and hospitality facilities.",
+    directAnswer:
+      "We execute fire safety installations—including hydrant lines, sprinkler networks, pump rooms, fire damper interlocks and smoke extraction integration—alongside scheduled Annual Maintenance Contracts (AMC) for industrial, commercial and hospitality buildings from our base in Odhav, Ahmedabad.",
     quoteProjectType: "fire-safety",
     sections: [
       {
@@ -614,7 +640,8 @@ export const SERVICES: DetailPage[] = [
     related: [
       { label: "Basement ventilation", href: "/services/basement-ventilation" },
       { label: "Maintenance and support", href: "/services/maintenance-support" },
-      { label: "Commercial kitchen exhaust", href: "/services/commercial-kitchen-exhaust" },
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Project: Adani Shantigram", href: "/projects/adani-shantigram" },
       { label: "Contact us", href: "/contact" },
     ],
   },

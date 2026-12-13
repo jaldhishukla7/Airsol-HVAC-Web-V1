@@ -8,7 +8,7 @@ import { SITE, whatsappUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact Airsol HVAC Industry | Airsol",
-  description: `Contact Airsol HVAC Industry: ${SITE.phones.map((p) => p.display).join(", ")}, ${SITE.email}. Office location and map.`,
+  description: `Contact Airsol HVAC Industry: ${SITE.phones.map((p) => p.display).join(", ")}, ${SITE.emails.join(", ")}. Office location and map.`,
   path: "/contact",
 });
 

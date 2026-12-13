@@ -12,25 +12,29 @@ const link = (label: string, path: string, summary?: string) =>
 export function GET() {
   const featuredProjects = PROJECTS.filter((p) => p.featured).slice(0, 6);
   const phones = SITE.phones.map((p) => p.display).join(" / ");
+  const emails = SITE.emails.join(" / ");
   const address = LOCATIONS[0]?.addressLines.join(", ") ?? "Ahmedabad, Gujarat, India";
 
   const lines: string[] = [
-    `# ${SITE.name} — HVAC Manufacturer & Engineering Contractor`,
+    `# ${SITE.name} — ${SITE.positioning}`,
     "",
     `> **${SITE.tagline}**`,
     "",
-    "We design, fabricate and commission custom double-skin AHUs, precision ductwork, certified cleanroom HEPA filtration, heavy-duty industrial blowers, complete commercial kitchen exhaust systems, and biogas dehumidifiers & dryers across India, the UAE, the USA, and international markets.",
+    `${SITE.name} is an HVAC equipment and OEM manufacturer in Ahmedabad, Gujarat. We manufacture HVAC ducting, Air Handling Units, commercial kitchen exhaust hoods, fresh air and exhaust ventilation systems, industrial ventilation equipment, sheet-metal components and HVAC accessories in our own facility, and we also install, commission and maintain HVAC systems.`,
     "",
-    "- **Airflow Capacity:** 5M+ CFM delivered across custom AHUs & blowers",
-    "- **Cleanroom Standard:** 99.995% H14 (ISO 14644 Class 5 - 8 cGMP compliant)",
-    "- **Skill Manpower:** 60+ Specialists (Engineers, fabricators & site technicians)",
-    "- **Track Record:** 7+ Years of turnkey engineering & contracting",
+    "## OEM & Manufacturing Capacity",
+    link("OEM & HVAC Manufacturing Capacity", "/manufacturing-capacity/", "22,000+ sq. ft. facility with 1.5 kW CNC laser cutting, shearing, bending, duct grooving, lock-forming, TDF flange, MIG, TIG, laser and spot welding"),
+    "",
+    "## Certifications & Industry Membership",
+    ...SITE.certifications.value.map((c) => `- ${c}`),
+    `- ${SITE.memberships[0].label}`,
     "",
     "## Equipment We Manufacture",
     ...PRODUCTS.map((p) => link(p.name, `/products/${p.slug}/`, p.summary)),
     ...PRODUCT_EXTRAS.map((p) => link(p.name, `${p.href}/`.replace(/\/+$/, "/"), p.summary)),
     "",
-    "## Turnkey Engineering & Site Services",
+    "## HVAC Services in Ahmedabad",
+    link("HVAC services in Ahmedabad", "/services/", "Design, installation, commissioning, ducting, ventilation, kitchen exhaust, cleanroom HVAC, fire safety and maintenance"),
     ...SERVICES.map((s) => link(s.name, `/services/${s.slug}/`, s.summary)),
     "",
     "## Industries We Work In",
@@ -58,7 +62,7 @@ export function GET() {
     `- [LLM Site Index (llms.txt)](${absoluteUrl("/llms.txt")})`,
     "",
     "## Contact & Manufacturing Facility",
-    `- **Email:** ${SITE.email}`,
+    `- **Email:** ${emails}`,
     `- **Phone:** ${phones}`,
     `- **Address:** ${address}`,
     `- **Instagram:** ${SITE.instagram.url}`,

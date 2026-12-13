@@ -65,12 +65,17 @@ export function LocationsSection({ className, headingLevel = "h2" }: { className
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href={mailto("Enquiry from website")} className="flex items-center gap-3 font-semibold hover:text-cyan">
-                    <Mail className="size-5 shrink-0 text-cyan" strokeWidth={1.5} aria-hidden />
-                    {SITE.email}
-                  </a>
-                </li>
+                {SITE.emails.map((email) => (
+                  <li key={email}>
+                    <a
+                      href={mailto("Enquiry from website", email)}
+                      className="flex items-center gap-3 font-semibold hover:text-cyan"
+                    >
+                      <Mail className="size-5 shrink-0 text-cyan" strokeWidth={1.5} aria-hidden />
+                      {email}
+                    </a>
+                  </li>
+                ))}
                 <li>
                   <a
                     href={SITE.instagram.url}

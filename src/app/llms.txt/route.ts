@@ -13,6 +13,7 @@ const link = (label: string, path: string, note?: string) =>
 
 export function GET() {
   const phones = SITE.phones.map((p) => p.display).join(" / ");
+  const emails = SITE.emails.join(" / ");
   const address = LOCATIONS[0]?.addressLines.join(", ") ?? "Ahmedabad, Gujarat, India";
 
   const lines: string[] = [
@@ -20,26 +21,29 @@ export function GET() {
     "",
     `> ${SITE.tagline} — ${SITE.positioning} based in ${SITE.city}, ${SITE.region}, ${SITE.country}, serving India, the UAE, the USA, and international markets.`,
     "",
-    `${SITE.name} designs, fabricates, installs, and commissions custom HVAC equipment, cleanrooms, industrial ventilation, commercial kitchen exhaust systems, biogas dehumidifiers and dryers, fire safety systems, and AirnoX metal urban furniture.`,
+    `${SITE.name} is an ${SITE.positioning} in ${SITE.city}, ${SITE.region}, ${SITE.country}. We manufacture HVAC ducting, Air Handling Units, commercial kitchen exhaust hoods, fresh air and exhaust ventilation systems, industrial blowers, air washers, dust collectors, sheet-metal components, HVAC accessories, biogas dehumidifiers and dryers, and AirnoX metal urban furniture, including OEM production to approved drawings, and we also install, commission and maintain HVAC systems.`,
     "",
     `- Website: ${SITE.url}/`,
-    `- Email: ${SITE.email}`,
+    `- Email: ${emails}`,
     `- Phone: ${phones}`,
     `- Address: ${address}`,
+    `- Certifications: ${SITE.certifications.value.join("; ")} (Udyam: UDYAM-GJ-01-0136632)`,
+    `- Membership: ${SITE.memberships[0].label}`,
     `- Instagram: ${SITE.instagram.url}`,
     "",
     "## Core Pages",
-    link("Home", "/", "Company overview, capabilities, engineered equipment, and client portfolio"),
-    link("Products", "/products/", "Full HVAC, Biogas Dehumidifiers & Dryers, and AirnoX catalog"),
-    link("Services", "/services/", "Turnkey design, installation, commissioning, fire safety & AMC"),
-    link("Industries", "/industries/", "Sector-specific HVAC & ventilation engineering"),
+    link("Home", "/", "HVAC manufacturer overview, equipment range, OEM & manufacturing capacity and client portfolio"),
+    link("OEM & Manufacturing Capacity", "/manufacturing-capacity/", "22,000+ sq. ft. Ahmedabad facility, CNC laser, duct forming, welding machinery and OEM production"),
+    link("Products", "/products/", "AHUs, HVAC ducting, blowers, air washers, TFA units, dust collectors, HEPA filtration, kitchen hoods, sheet-metal fabrication, HVAC accessories, biogas dryers, AirnoX"),
+    link("HVAC services in Ahmedabad", "/services/", "HVAC design, installation, commissioning, ducting, ventilation, kitchen exhaust, cleanroom HVAC, fire safety & maintenance"),
+    link("Industries", "/industries/", "Pharma, healthcare, chemical, textile, food processing, hospitality, commercial buildings and warehouses"),
     link("Projects", "/projects/", `${PROJECTS.length} healthcare, industrial, PSU, hospitality, and commercial client projects`),
     link("AirnoX Metal Urban Furniture", "/products/airnox/", AIRNOX.subtitle),
     link("Engineering Tools", "/tools/", "CFM/CMH converter, ACH airflow estimator, and kitchen exhaust calculator"),
     link("Engineering Blogs", "/blogs/", "Technical selection guides for AHUs, blowers, kitchen exhaust, and ACH"),
-    link("International Supply", "/international/", "Export manufacturing and project support across India, UAE, USA & global markets"),
-    link("About Airsol", "/about/", "Company background, partnership profile, and manufacturing approach"),
-    link("Request a Quote", "/request-a-quote/", "Submit project airflow, filtration, equipment, or biogas drying requirements"),
+    link("International Supply", "/international/", "Custom-manufactured HVAC equipment from India for UAE, USA & global markets"),
+    link("About Airsol", "/about/", "Company background, space, machinery and quality approach"),
+    link("Request a Quote", "/request-a-quote/", "Submit equipment or HVAC project quote requests"),
     link("Contact", "/contact/", "Ahmedabad head office, manufacturing plant location, phones, and map"),
     "",
     "## Products",

@@ -11,12 +11,14 @@ export const PRODUCTS: DetailPage[] = [
     name: "Air Handling Units (AHU)",
     short: "Air handling units",
     icon: "ahu",
-    seoTitle: "Air Handling Unit Manufacturer in India | Airsol",
+    seoTitle: "AHU Manufacturer in Ahmedabad | Airsol",
     metaDescription:
-      "Custom air handling units manufactured by Airsol for pharmaceutical, commercial and industrial HVAC. Sized to your airflow, static pressure and filtration needs.",
+      "We manufacture custom single-skin and double-skin Air Handling Units (AHUs) in Ahmedabad for pharmaceutical, commercial and industrial HVAC projects.",
     h1: "Air handling units, built to your airflow and filtration brief",
     summary:
       "Double-skin and single-skin AHUs configured section by section, from fresh-air mixing to final filtration, for comfort, process and cleanroom applications.",
+    directAnswer:
+      "We manufacture custom single-skin and double-skin Air Handling Units (AHUs) at our facility in Ahmedabad, Gujarat for commercial, industrial and pharmaceutical applications. Each unit is fabricated to approved general arrangement drawings, airflow, external static pressure and filtration briefs.",
     image: { src: "/images/products/ahu-rooftop.webp", alt: "Modular air handling units installed on a building rooftop" },
     quoteProjectType: "ahu",
     sections: [
@@ -51,12 +53,32 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Access", value: "Hinged inspection doors and removable filter frames" },
       { label: "Drawings", value: "General arrangement drawing issued for approval before fabrication" },
     ],
+    materialsScope: {
+      inHouse: [
+        "Casing panels, structural framing and access doors",
+        "Filter frames, mixing boxes, plenums and drain pans",
+        "Sectional unit assembly and workmanship inspection",
+      ],
+      boughtIn: [
+        "Motors, fan/blower assemblies and variable frequency drives (VFDs)",
+        "Cooling/heating coils, pre-filters, fine filters and HEPA filter media",
+        "Dampers, actuators, gauges and electrical switchgear",
+      ],
+      note: "Final panel materials, insulation thickness and bought-in component makes follow the approved project specification.",
+    },
+    industries: [
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Food processing", href: "/industries/food-processing" },
+    ],
     selectionInputs: [
       "Design airflow (CFM or CMH) and the share of fresh air",
       "External static pressure of the duct system",
       "Cooling or heating load and the chilled-water or DX source",
       "Required filtration stages and any cleanroom class",
       "Installation location, available footprint and access route",
+      "Quantity and project schedule",
     ],
     applications: [
       "Pharmaceutical production and cleanrooms",
@@ -95,12 +117,14 @@ export const PRODUCTS: DetailPage[] = [
     name: "HVAC Ducting and Accessories",
     short: "HVAC ducting",
     icon: "duct",
-    seoTitle: "HVAC Ducting Manufacturer & Installation | Airsol",
+    seoTitle: "HVAC Duct Manufacturer in Ahmedabad | Airsol",
     metaDescription:
-      "Rectangular and round GI ducting, fittings, dampers, grilles and diffusers fabricated in-house and installed by our own teams.",
+      "We manufacture rectangular and round GI ducting, TDF-flanged ductwork, fittings, dampers, grilles and diffusers at our Ahmedabad facility for supply and installation.",
     h1: "HVAC ducting and accessories, fabricated and installed",
     summary:
       "Rectangular and round ductwork, fittings, dampers, grilles and diffusers, made in our own facility and installed to the approved shop drawings.",
+    directAnswer:
+      "We manufacture rectangular and round HVAC ducting, fittings and sheet-metal duct accessories at our Ahmedabad facility using CNC laser cutting, 5 ft duct grooving, lock-forming, Pittsburgh lock-forming and TDF flange machinery. We supply fabricated ductwork and also handle site installation and air balancing.",
     image: { src: "/images/products/ducting-fittings.webp", alt: "Galvanised sheet-metal duct fittings and transitions" },
     quoteProjectType: "ducting",
     sections: [
@@ -133,6 +157,24 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Terminals", value: "Grilles, registers, linear and square diffusers" },
       { label: "Insulation", value: "Thermal and acoustic insulation to project thickness" },
       { label: "Drawings", value: "Shop drawings issued for approval before fabrication" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Rectangular and round duct runs, bends, reducers and plenums",
+        "Grooved, Pittsburgh lock-formed and TDF-flanged duct sections",
+        "Custom sheet-metal collars, take-offs and mounting supports",
+      ],
+      boughtIn: [
+        "Standard grilles, registers, diffusers and fire/volume dampers (as specified)",
+        "Thermal and acoustic insulation rolls, sealants and fasteners",
+      ],
+      note: "Material grade and sheet gauge are selected strictly to the project or consultant specification.",
+    },
+    industries: [
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
     ],
     selectionInputs: [
       "HVAC layout or architectural drawings",
@@ -184,6 +226,8 @@ export const PRODUCTS: DetailPage[] = [
     h1: "Clean room and staged air filtration for controlled environments",
     summary:
       "Clean rooms, pre-filters, fine filters and HEPA stages arranged for controlled environments, in AHUs, ducted housings and terminal modules.",
+    directAnswer:
+      "Airsol HVAC Industry manufactures sealed filter frames, in-duct filter housings and ceiling terminal modules for pre-filter, fine filter and HEPA filtration stages. Working from your room classification or process brief, we configure the housing and fan duty together and source certified filter media matched to the application.",
     image: { src: "/images/products/filter-panel.webp", alt: "Technician holding a pleated panel air filter" },
     quoteProjectType: "cleanroom",
     sections: [
@@ -215,6 +259,21 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Housings", value: "Sealed frames and housings for AHU, in-duct or ceiling terminal mounting" },
       { label: "Monitoring", value: "Differential pressure gauges across stages (recommended)" },
       { label: "Testing access", value: "Test ports where the validation protocol requires them" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Filter mounting frames, plenums and terminal housings",
+        "Gasketed sealing assemblies and test-port integration",
+      ],
+      boughtIn: [
+        "Pre-filter, fine filter and HEPA filter elements",
+        "Differential pressure gauges and instrumentation",
+      ],
+    },
+    industries: [
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Food processing", href: "/industries/food-processing" },
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
     ],
     selectionInputs: [
       "Room classification or process cleanliness requirement",
@@ -256,12 +315,14 @@ export const PRODUCTS: DetailPage[] = [
     name: "Industrial Ventilation Fans and Blowers",
     short: "Blowers and fans",
     icon: "fan",
-    seoTitle: "Industrial Blowers & Ventilation Fans Manufacturer | Airsol",
+    seoTitle: "Industrial Blower Manufacturer | Airsol",
     metaDescription:
-      "Centrifugal blowers, axial and inline fans for exhaust, fresh air, kitchen and process ventilation, selected to your airflow and static pressure.",
+      "Centrifugal blowers and axial ventilation fans built and supplied by Airsol for industrial exhaust, fresh air, kitchen and process ventilation.",
     h1: "Industrial blowers and ventilation fans",
     summary:
       "Centrifugal blowers and axial fans selected to the airflow and static pressure of your system, for exhaust, fresh air and process duty.",
+    directAnswer:
+      "We fabricate and supply industrial centrifugal blowers and ventilation fans for exhaust, fresh-air supply, kitchen extraction and process ventilation. Units are configured to your airflow and static pressure requirements in our Ahmedabad facility.",
     image: { src: "/images/products/centrifugal-blower.webp", alt: "Centrifugal blower with motor on a base frame" },
     quoteProjectType: "industrial-ventilation",
     sections: [
@@ -292,6 +353,22 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Construction", value: "Specified for the air stream: clean, grease-laden, dusty or warm air" },
       { label: "Mounting", value: "Floor, wall, ceiling-suspended or rooftop with weather protection" },
       { label: "Accessories", value: "Flexible connections, vibration isolators, guards, dampers" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Blower casings, base frames, mounting brackets and transitions",
+        "Weather hoods, guards and sheet-metal enclosures",
+      ],
+      boughtIn: [
+        "Electric motors, VFD controllers, belts, pulleys and bearings",
+        "Vibration isolators and standard axial fan impellers (where specified)",
+      ],
+    },
+    industries: [
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
+      { label: "Warehouses and industrial facilities", href: "/industries/warehouses-industrial-facilities" },
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
     ],
     selectionInputs: [
       "Required airflow (CFM or CMH)",
@@ -333,12 +410,14 @@ export const PRODUCTS: DetailPage[] = [
     name: "Air Washers and Treated Fresh Air Units",
     short: "Air washers and TFA units",
     icon: "airWasher",
-    seoTitle: "Air Washer & Treated Fresh Air Unit Manufacturer | Airsol",
+    seoTitle: "Air Washer & TFA Unit Manufacturer | Airsol",
     metaDescription:
-      "Air washers for evaporative cooling of industrial spaces and treated fresh air (TFA) units that condition outdoor air before it enters a building.",
+      "Evaporative air washers for large industrial spaces and treated fresh air (TFA) units that filter and condition outdoor air before it enters a building.",
     h1: "Air washers and treated fresh air units",
     summary:
       "Evaporative air washers for large industrial spaces, and TFA units that filter and condition outdoor air before it reaches occupied rooms.",
+    directAnswer:
+      "We manufacture evaporative air washers for factories and warehouses alongside treated fresh air (TFA) units that filter, cool and dehumidify outdoor air for commercial and cleanroom buildings. Housings and sheet-metal assemblies are built in our Ahmedabad facility.",
     quoteProjectType: "industrial-ventilation",
     sections: [
       {
@@ -368,6 +447,22 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Fan", value: "Selected for the required airflow and static pressure" },
       { label: "Filtration", value: "Pre-filter and fine filter stages as required" },
       { label: "Access", value: "Service doors for media, pump, nozzles, tank and filters" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Unit casings, sump tanks, eliminator housings and access doors",
+        "Filter frames, mixing sections and connecting duct transitions",
+      ],
+      boughtIn: [
+        "Evaporative cooling pads, spray nozzles and circulation pumps",
+        "Motors, fan assemblies, pre/fine filter media and controls",
+      ],
+    },
+    industries: [
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Warehouses and industrial facilities", href: "/industries/warehouses-industrial-facilities" },
+      { label: "Food processing", href: "/industries/food-processing" },
+      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
     ],
     selectionInputs: [
       "Floor area, height and heat sources in the space",
@@ -408,12 +503,14 @@ export const PRODUCTS: DetailPage[] = [
     name: "Dust Collection and Industrial Air Management Equipment",
     short: "Dust collection",
     icon: "dust",
-    seoTitle: "Dust Collection & Industrial Air Management Systems | Airsol",
+    seoTitle: "Industrial Dust Collector Manufacturer | Airsol",
     metaDescription:
-      "Dust collectors, extraction hoods and ducting for industrial processes, designed around capture velocity, conveying velocity and system pressure.",
+      "Industrial dust collectors, cyclones, capture hoods and conveying ductwork manufactured by Airsol for manufacturing and process plants.",
     h1: "Dust collection and industrial air management equipment",
     summary:
       "Extraction hoods, conveying ductwork, collectors and fans designed together, so dust is captured at the source and carried to where it can be handled.",
+    directAnswer:
+      "We manufacture industrial dust collection equipment, cyclone bodies, machine capture hoods and conveying ductwork at our Ahmedabad facility. We size the hood, duct velocity, collector and fan together for grinding, powder handling, packaging and process plants.",
     quoteProjectType: "industrial-ventilation",
     sections: [
       {
@@ -443,6 +540,21 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Duct design", value: "Sized to keep conveying velocity for the material handled" },
       { label: "Monitoring", value: "Differential pressure across the collector (recommended)" },
       { label: "Access", value: "Clean-out points and filter access planned in" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Collector hoppers, cyclone bodies, housing panels and discharge transitions",
+        "Machine capture hoods, canopies and conveying ductwork",
+      ],
+      boughtIn: [
+        "Filter bags or cartridges, pulse-cleaning valves and timers",
+        "Motors, VFDs and differential pressure gauges",
+      ],
+    },
+    industries: [
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Food processing", href: "/industries/food-processing" },
     ],
     selectionInputs: [
       "Process description and the type of dust or fume",
@@ -476,6 +588,263 @@ export const PRODUCTS: DetailPage[] = [
       { label: "Industrial ventilation", href: "/services/industrial-ventilation" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Article: industrial ventilation, ACH and static pressure", href: "/blogs/industrial-ventilation-ach-static-pressure" },
+    ],
+  },
+  {
+    slug: "commercial-kitchen-exhaust-hoods",
+    name: "Commercial Kitchen Exhaust Hoods",
+    short: "Kitchen exhaust hoods",
+    icon: "hood",
+    seoTitle: "Kitchen Exhaust Hood Manufacturer | Airsol",
+    metaDescription:
+      "We manufacture stainless steel wall and island commercial kitchen exhaust hoods with grease filters in Ahmedabad for hotels, restaurants and central kitchens.",
+    h1: "Commercial kitchen exhaust hoods, built to your cooking line",
+    summary:
+      "Stainless steel wall-mounted, single-island and double-island canopy hoods fabricated with grease filters, drip channels and duct connections.",
+    directAnswer:
+      "We manufacture stainless steel commercial kitchen exhaust hoods at our facility in Ahmedabad for hotels, restaurants, central kitchens and industrial canteens. Hoods are fabricated to the cooking line layout using CNC laser cutting, TIG/MIG welding and sheet-metal forming, with optional fresh-air make-up integration.",
+    image: { src: "/images/work/site-3.webp", alt: "Commercial kitchen with stainless steel exhaust hoods over the cooking line" },
+    quoteProjectType: "kitchen-exhaust",
+    sections: [
+      {
+        heading: "Hood styles and stainless steel fabrication",
+        paragraphs: [
+          "Every cooking line releases heat, steam, smoke and grease differently depending on appliance layout and cooking duty. We fabricate wall-mounted canopy hoods, single-island hoods and double-island hoods sized to match the overhang and capture zone required above the equipment.",
+          "Canopy bodies are CNC laser-cut, bent and TIG/laser welded for clean joints, fitted with removable grease baffle filters, grease collection channels, drain plugs and duct collars ready for site connection.",
+        ],
+      },
+      {
+        heading: "Integrated with exhaust ducting and make-up air",
+        paragraphs: [
+          "A hood can only capture effectively when paired with properly sized exhaust ducting, a centrifugal exhaust blower and planned make-up air. We can supply standalone hoods to your approved drawings or deliver the complete kitchen exhaust and fresh-air package.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Hood configurations", value: "Wall-mounted canopy, single island, double island" },
+      { label: "Construction", value: "Stainless steel fabrication with CNC-cut and TIG/laser-welded joints" },
+      { label: "Filtration", value: "Removable grease filters with collection channel" },
+      { label: "Options", value: "Make-up air plenum, lighting provision, custom duct collars" },
+      { label: "Drawings", value: "Fabricated to approved kitchen layout or shop drawings" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Stainless steel canopy bodies, grease channels and plenum boxes",
+        "Exhaust duct collars, heavier-gauge grease ducting and mounting frames",
+      ],
+      boughtIn: [
+        "Standard grease baffle filters, lighting fixtures and exhaust fans/motors",
+        "Fire suppression interface hardware (when specified by project)",
+      ],
+    },
+    industries: [
+      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
+      { label: "Food processing", href: "/industries/food-processing" },
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+    ],
+    selectionInputs: [
+      "Cooking line layout and appliance dimensions",
+      "Hood style (wall-mounted, single island or double island)",
+      "Cooking duty (light, medium, heavy or extra-heavy)",
+      "Ceiling height, duct connection position and make-up air preference",
+      "Quantity and delivery schedule",
+    ],
+    applications: [
+      "Hotel and resort main kitchens",
+      "Restaurants and quick-service outlets",
+      "Central and cloud kitchens",
+      "Hospital and institutional canteens",
+    ],
+    faqs: [
+      {
+        q: "Can you fabricate kitchen exhaust hoods to custom dimensions?",
+        a: "Yes. We fabricate wall-mounted and island canopy hoods against your kitchen layout or approved shop drawings.",
+      },
+      {
+        q: "Do you supply standalone hoods or full kitchen exhaust systems?",
+        a: "We can supply standalone hoods or the complete kitchen exhaust system including heavier-gauge grease ducting, blowers and make-up air.",
+      },
+      {
+        q: "How do I estimate hood exhaust airflow before requesting a quote?",
+        a: "Use our kitchen exhaust calculator for a preliminary airflow estimate from hood length and cooking duty, then share your layout for detailed selection.",
+      },
+    ],
+    related: [
+      { label: "Service: commercial kitchen exhaust", href: "/services/commercial-kitchen-exhaust" },
+      { label: "Tool: kitchen exhaust calculator", href: "/tools#kitchen" },
+      { label: "Article: kitchen exhaust CFM calculation", href: "/blogs/commercial-kitchen-exhaust-cfm-calculation" },
+      { label: "Our manufacturing capacity", href: "/manufacturing-capacity" },
+    ],
+  },
+  {
+    slug: "sheet-metal-fabrication",
+    name: "Sheet-Metal Components & Customized Fabrication",
+    short: "Sheet-metal fabrication",
+    icon: "sheetMetal",
+    seoTitle: "Sheet Metal Fabrication in Ahmedabad | Airsol",
+    metaDescription:
+      "We fabricate sheet-metal components and custom HVAC enclosures in Ahmedabad using 1.5 kW CNC laser cutting, shearing, bending and MIG, TIG, laser and spot welding.",
+    h1: "Sheet-metal components and customized HVAC fabrication",
+    summary:
+      "Custom sheet-metal housings, plenums, transitions, frames and enclosures cut, formed and welded to approved drawings at our Ahmedabad facility.",
+    directAnswer:
+      "We fabricate sheet-metal components and custom HVAC assemblies at our manufacturing facility in Ahmedabad, Gujarat. Equipped with a 1.5 kW CNC laser cutting machine, shearing, power press/bending and MIG, TIG, laser and spot welding, we build parts to customer drawings and project specifications.",
+    quoteProjectType: "other",
+    sections: [
+      {
+        heading: "Cutting, bending and welding under one roof",
+        paragraphs: [
+          "HVAC installations and industrial plants regularly need custom sheet-metal parts that standard catalogues do not cover—specialized equipment housings, retrofit plenums, transition pieces, louvers, access panels and structural enclosures.",
+          "Using our 1.5 kW CNC laser cutter, sheet-metal shearing machine, power press/bending machine, drilling machine and grinding/cutting equipment, we form accurate blanks and bends before joining them with spot, MIG, TIG or laser welding as the joint finish requires.",
+        ],
+      },
+      {
+        heading: "Controlled checks before dispatch",
+        paragraphs: [
+          "Every fabrication batch follows our manufacturing sequence: material selection and inspection, cutting and processing, forming and fabrication, welding and assembly, dimensional and workmanship checks, and final inspection before dispatch.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Cutting & forming", value: "CNC Laser Cutting (1.5 kW), Shearing, Power Press / Bending, Drilling" },
+      { label: "Welding", value: "Foot-operated spot welding, MIG, TIG and laser welding" },
+      { label: "Duct forming", value: "5 ft duct grooving, lock-forming, Pittsburgh lock-forming, TDF flange" },
+      { label: "Drawings", value: "Fabricated to customer drawings or approved shop drawings" },
+      { label: "Checks", value: "Material, dimensional and workmanship inspection before dispatch" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "Laser cutting, shearing, bending, drilling and sheet-metal forming",
+        "MIG, TIG, laser and spot welding, assembly and dimensional checks",
+      ],
+      boughtIn: [
+        "Raw sheet metal coils/sheets, fasteners and bought-in hardware",
+        "Third-party surface coatings or electrical fittings when specified",
+      ],
+      note: "Material grade, sheet thickness and finish follow the customer drawing or project brief.",
+    },
+    industries: [
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Food processing", href: "/industries/food-processing" },
+    ],
+    selectionInputs: [
+      "Engineering drawings (CAD/PDF) or dimensional sketch",
+      "Material grade, sheet thickness and surface finish requirement",
+      "Welding and joint finish expectations",
+      "Quantity and target delivery schedule",
+    ],
+    applications: [
+      "Custom HVAC equipment casings and retrofit plenums",
+      "Industrial ventilation hoods, canopies and transitions",
+      "Equipment base frames and sheet-metal enclosures",
+      "Specialized duct fittings and access panels",
+    ],
+    faqs: [
+      {
+        q: "What cutting and welding machinery does Airsol have for sheet-metal fabrication?",
+        a: "Our Ahmedabad facility operates a 1.5 kW CNC laser cutting machine, shearing machine, power press/bending machine, drilling and grinding machines, plus MIG, TIG, laser and spot welding equipment.",
+      },
+      {
+        q: "Can you fabricate parts from our CAD or PDF drawings?",
+        a: "Yes. Email drawings to sales@airsolhvac.com or airsolhvac@gmail.com, or share them via our quote form; we review dimensions, material thickness and tolerances before confirming.",
+      },
+      {
+        q: "Do you handle small custom batches as well as project quantities?",
+        a: "Yes. Share your drawings, quantity and schedule and we will quote accordingly.",
+      },
+    ],
+    related: [
+      { label: "Our manufacturing capacity", href: "/manufacturing-capacity" },
+      { label: "HVAC ducting and accessories", href: "/products/hvac-ducting" },
+      { label: "HVAC accessories and supports", href: "/products/hvac-accessories" },
+      { label: "Air handling units", href: "/products/air-handling-units" },
+    ],
+  },
+  {
+    slug: "hvac-accessories",
+    name: "HVAC Accessories and Supporting Structures",
+    short: "HVAC accessories",
+    icon: "accessories",
+    seoTitle: "HVAC Accessories Manufacturer | Airsol",
+    metaDescription:
+      "We manufacture HVAC accessories and supporting structures in Ahmedabad including TDF flanges, duct supports, brackets, plenums, transitions, collars and access doors.",
+    h1: "HVAC accessories and supporting structures",
+    summary:
+      "TDF flanges, duct hangers, structural supports, plenums, take-off collars, access doors and sheet-metal fittings fabricated for reliable HVAC installation.",
+    directAnswer:
+      "We manufacture HVAC accessories and supporting structures at our Ahmedabad facility, including TDF-flanged connectors, plenums, collars, access doors, equipment mounting frames and structural duct supports. Fabricating accessories in-house ensures they match the ductwork and equipment built for the project.",
+    quoteProjectType: "ducting",
+    sections: [
+      {
+        heading: "Why matched accessories matter on site",
+        paragraphs: [
+          "Air leakage, sagging runs and vibration often start at the connections and supports rather than the straight duct itself. When flanges, collars, access doors and mounting brackets are fabricated together with the main ductwork and units, joints align cleanly and installation stays on schedule.",
+          "Our workshop produces TDF flanges, duct take-off collars, splitter/transition pieces, inspection access doors, equipment base frames and structural support brackets to match approved shop drawings.",
+        ],
+      },
+      {
+        heading: "Fabricated items vs sourced controls",
+        paragraphs: [
+          "Sheet-metal accessories, flanges, frames and supporting brackets are fabricated in our facility, while specialized control hardware such as motorized damper actuators, differential pressure gauges, vibration isolators and flexible connectors are sourced to project specification.",
+        ],
+      },
+    ],
+    specs: [
+      { label: "Flanges & joints", value: "TDF flange profiles, slip/drive connectors and corners" },
+      { label: "Duct fittings", value: "Take-off collars, plenum boxes, reducers, offsets and access doors" },
+      { label: "Supports", value: "Structural brackets, trapeze channels and equipment base frames" },
+      { label: "Machinery", value: "TDF flange machine, power press/bending, CNC laser and welding" },
+      { label: "Drawings", value: "Built to project duct layout or component specifications" },
+    ],
+    materialsScope: {
+      inHouse: [
+        "TDF flanges, duct collars, plenums, transitions and inspection doors",
+        "Structural duct supports, mounting brackets and equipment base frames",
+      ],
+      boughtIn: [
+        "Gaskets, sealants, fasteners, threaded rods and vibration isolators",
+        "Actuators, standard grilles/diffusers and gauges (where specified)",
+      ],
+    },
+    industries: [
+      { label: "Commercial buildings", href: "/industries/commercial-buildings" },
+      { label: "Manufacturing Industries", href: "/industries/manufacturing" },
+      { label: "Pharmaceutical and healthcare", href: "/industries/pharmaceutical-healthcare" },
+      { label: "Hotels and restaurants", href: "/industries/hotels-restaurants" },
+    ],
+    selectionInputs: [
+      "List of accessories or shop drawings showing sizes and quantities",
+      "Material grade and thickness specification",
+      "Duct flange standard (e.g. TDF) and support spacing requirements",
+      "Site location and delivery schedule",
+    ],
+    applications: [
+      "Commercial and industrial HVAC duct networks",
+      "AHU and blower base frames and duct transitions",
+      "Cleanroom and hospital service voids",
+      "Kitchen and process exhaust duct installations",
+    ],
+    faqs: [
+      {
+        q: "Can you supply HVAC accessories and supports for contractors installing their own projects?",
+        a: "Yes. We manufacture duct accessories, TDF-flanged fittings, collars, plenums and supporting structures to your schedule and drawings.",
+      },
+      {
+        q: "Do you supply dampers, grilles and diffusers along with sheet-metal accessories?",
+        a: "Yes. We supply volume control dampers, non-return dampers, grilles, registers and diffusers alongside our fabricated fittings.",
+      },
+      {
+        q: "Are custom equipment mounting frames and supports built in-house?",
+        a: "Yes. Structural base frames, brackets and supports are cut, bent and welded in our Ahmedabad workshop.",
+      },
+    ],
+    related: [
+      { label: "HVAC ducting and accessories", href: "/products/hvac-ducting" },
+      { label: "Sheet-metal fabrication", href: "/products/sheet-metal-fabrication" },
+      { label: "Ducting installation", href: "/services/hvac-ducting-installation" },
+      { label: "Our manufacturing capacity", href: "/manufacturing-capacity" },
     ],
   },
   {
@@ -734,12 +1103,6 @@ export const PRODUCTS: DetailPage[] = [
 
 /** Products on the facts list that are covered on a service page rather than a product page. */
 export const PRODUCT_EXTRAS = [
-  {
-    name: "Commercial kitchen exhaust hoods",
-    icon: "hood" as const,
-    summary: "Wall and island canopy hoods with grease filters, supplied as part of a full kitchen exhaust system.",
-    href: "/services/commercial-kitchen-exhaust",
-  },
   {
     name: "Fresh air and exhaust ventilation systems",
     icon: "airflow" as const,

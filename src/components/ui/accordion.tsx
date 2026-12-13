@@ -42,7 +42,8 @@ export function AccordionContent({
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
-      className="overflow-hidden data-[state=closed]:animate-[accordion-up_0.2s_ease-out] data-[state=open]:animate-[accordion-down_0.2s_ease-out]"
+      forceMount
+      className="overflow-hidden data-[state=closed]:hidden data-[state=closed]:animate-[accordion-up_0.2s_ease-out] data-[state=open]:animate-[accordion-down_0.2s_ease-out]"
       {...props}
     >
       <div className={cn("max-w-[68ch] pb-5 text-[15px] leading-relaxed text-graphite dark:text-slate-300", className)}>

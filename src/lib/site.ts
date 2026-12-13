@@ -24,12 +24,12 @@ const todo = <T>(value: T, note: string): Confirmable<T> => ({
 export const SITE = {
   name: "Airsol HVAC Industry",
   legalName: "Airsol HVAC Industry",
-  legalForm: "Partnership Firm",
   shortName: "Airsol",
-  tagline: "Redefine Air For Greener Tomorrow",
-  positioning: "HVAC manufacturer and HVAC engineering contractor",
+  tagline: "Redefine Air for Greener Tomorrow",
+  positioning: "HVAC Equipment & OEM Manufacturer",
   url: "https://www.airsolhvac.com",
   email: "sales@airsolhvac.com",
+  emails: ["sales@airsolhvac.com", "airsolhvac@gmail.com"],
   /** Primary number: used for WhatsApp and the header call button. */
   phone: {
     display: "+91 81418 48212",
@@ -74,8 +74,43 @@ export const SITE = {
   /** TODO_CONFIRM: hours shown on the old website. */
   hours: todo("Monday to Saturday, 9:00 AM to 6:00 PM. Sunday closed.", "Hours from the old website."),
 
-  /** TODO_CONFIRM: list only certifications the firm actually holds, with certificate numbers. */
-  certifications: todo<string[]>([], "No certifications are published until supplied with evidence."),
+  certifications: {
+    confirmed: true as const,
+    note: "Verified from ISO 9001:2015 and MSME ZED Bronze certificates.",
+    value: [
+      "ISO 9001:2015 Certified (Certificate No. VW26120097)",
+      "MSME Sustainable (ZED) Bronze Certified (Certificate No. 07092025_582819)",
+    ],
+    details: [
+      {
+        name: "ISO 9001:2015 Quality Management System",
+        certificateNumber: "VW26120097",
+        issuingBody: "Vatsin World Services Private Limited",
+        accreditation: "IAF / KAB (KAB-QC-90)",
+        initialRegistration: "10-12-2026",
+        validUntil: "09-12-2029",
+        scope:
+          "Design, engineering, manufacturing, fabrication, supply, installation, testing, commissioning and maintenance of HVAC systems, air handling units (AHUs), HVAC ducting, ventilation systems, air filtration systems, cleanroom solutions, industrial blowers, dust collection systems, commercial kitchen exhaust systems and associated HVAC accessories including fire safety systems, MS/SS/GI fabrication works, metal furniture, dustbin and other similar metal fabricated products.",
+      },
+      {
+        name: "MSME Sustainable (ZED) Bronze Certification",
+        certificateNumber: "07092025_582819",
+        issuingBody: "Ministry of Micro, Small & Medium Enterprises (MSME), Government of India",
+        udyamNumber: "UDYAM-GJ-01-0136632",
+        nicCode: "25 - Manufacture of fabricated metal products, except machinery and equipment",
+        issuedOn: "September 7, 2025",
+        validity: "Three years from the date of issue",
+      },
+    ],
+  },
+
+  memberships: [
+    {
+      name: "ISHRAE",
+      fullName: "Indian Society of Heating, Refrigerating and Air Conditioning Engineers",
+      label: "Member of ISHRAE (the Indian Society of Heating, Refrigerating and Air Conditioning Engineers)",
+    },
+  ] as const,
 
   /** TODO_CONFIRM: add profile URLs the firm actually owns. */
   instagram: {
@@ -133,8 +168,8 @@ export function yearsInOperation(now: Date = new Date()): number {
 
 export const absoluteUrl = (path = "/") => new URL(path, SITE.url).toString();
 
-export const mailto = (subject?: string) =>
-  `mailto:${SITE.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+export const mailto = (subject?: string, emailAddress: string = SITE.email) =>
+  `mailto:${emailAddress}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 
 export const whatsappUrl = (
   text = "Hello Airsol, I would like to discuss an HVAC requirement.",

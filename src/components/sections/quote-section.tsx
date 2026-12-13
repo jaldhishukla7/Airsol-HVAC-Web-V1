@@ -3,7 +3,15 @@ import { LazyQuoteForm } from "@/components/forms/lazy-quote-form";
 import { SITE } from "@/lib/site";
 
 /** Compact quote form placed at the bottom of product and service pages. */
-export function QuoteSection({ projectType, subject }: { projectType?: ProjectType; subject: string }) {
+export function QuoteSection({
+  projectType,
+  productCategory,
+  subject,
+}: {
+  projectType?: ProjectType;
+  productCategory?: string;
+  subject: string;
+}) {
   return (
     <section aria-labelledby="quote-title" className="blueprint border-t border-line bg-ice">
       <div className="container-x grid gap-10 py-14 lg:grid-cols-[0.8fr_1.2fr]">
@@ -27,7 +35,11 @@ export function QuoteSection({ projectType, subject }: { projectType?: ProjectTy
           </p>
         </div>
         <div className="relative rounded-lg border border-line bg-white p-5 sm:p-7">
-          <LazyQuoteForm variant="compact" defaultProjectType={projectType} />
+          <LazyQuoteForm
+            variant="compact"
+            defaultProjectType={projectType}
+            defaultProductCategory={productCategory}
+          />
         </div>
       </div>
     </section>

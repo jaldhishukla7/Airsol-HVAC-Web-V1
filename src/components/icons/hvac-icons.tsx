@@ -260,6 +260,25 @@ const paths = {
       <path d="M2 20h17" />
     </>
   ),
+  /** CNC laser / bent sheet-metal enclosure. */
+  sheetMetal: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="1" />
+      <path d="M9 5v14M15 5v14" />
+      <path d="M5 10h2M5 14h2M17 10h2M17 14h2" />
+      <circle cx="12" cy="12" r="2" />
+    </>
+  ),
+  /** HVAC accessories, brackets, flanges and supporting hardware. */
+  accessories: (
+    <>
+      <path d="M4 7h16v4H4z" />
+      <path d="M7 11v7M17 11v7" />
+      <path d="M4 18h16" />
+      <circle cx="8" cy="9" r=".7" />
+      <circle cx="16" cy="9" r=".7" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof paths;

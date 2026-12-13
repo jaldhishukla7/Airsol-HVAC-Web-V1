@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { AIRNOX } from "@content/airnox";
+import { INSTALLED_MACHINERY, MANUFACTURING_CAPABILITIES, MANUFACTURING_SPACE } from "@content/manufacturing";
 import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { PROJECTS, SECTORS, getSector } from "@content/projects";
 import { SERVICES } from "@content/services";
@@ -90,13 +91,13 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
     {
       name: "get_company_information",
       description:
-        "Get Airsol HVAC Industry's verified company profile, tagline, engineering positioning, official phones, email, Instagram, Ahmedabad manufacturing address, and markets served (India, UAE, USA). Read-only.",
+        "Get Airsol HVAC Industry's verified company profile, manufacturer positioning, tagline, official phones, email, Instagram, Ahmedabad facility address, manufacturing capacity & machinery, and markets served (India, UAE, USA). Read-only.",
       inputSchema: {
         type: "object",
         properties: {
           section: {
             type: "string",
-            enum: ["all", "overview", "contact", "locations", "markets"],
+            enum: ["all", "overview", "contact", "locations", "markets", "capacity"],
             description: "Optional section to retrieve (defaults to 'all').",
           },
         },
@@ -108,13 +109,14 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
           return errJson({ ok: false, error: "Invalid arguments: expected an object." });
         }
         const rawSection = args?.section;
+        const allowedSections = ["all", "overview", "contact", "locations", "markets", "capacity"];
         if (
           rawSection !== undefined &&
-          (typeof rawSection !== "string" || !["all", "overview", "contact", "locations", "markets"].includes(rawSection))
+          (typeof rawSection !== "string" || !allowedSections.includes(rawSection))
         ) {
           return errJson({
             ok: false,
-            error: "Invalid 'section'. Allowed values: 'all', 'overview', 'contact', 'locations', 'markets'.",
+            error: "Invalid 'section'. Allowed values: 'all', 'overview', 'contact', 'locations', 'markets', 'capacity'.",
           });
         }
         const section = (rawSection as string | undefined) ?? "all";
@@ -126,10 +128,11 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
                 overview: {
                   name: SITE.name,
                   legalName: SITE.legalName,
-                  legalForm: SITE.legalForm,
                   positioning: SITE.positioning,
                   tagline: SITE.tagline,
                   url: SITE.url,
+                  certifications: SITE.certifications.details,
+                  memberships: SITE.memberships,
                 },
               }
             : {}),
@@ -137,6 +140,7 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
             ? {
                 contact: {
                   email: SITE.email,
+                  emails: SITE.emails,
                   phones: SITE.phones.map((p) => ({ display: p.display, tel: p.tel })),
                   instagram: SITE.instagram.url,
                 },
@@ -156,6 +160,17 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
           ...(include("markets")
             ? {
                 markets: SITE.markets,
+              }
+            : {}),
+          ...(include("capacity")
+            ? {
+                capacity: {
+                  url: "/manufacturing-capacity",
+                  location: "Odhav Industrial Estate, Ahmedabad, Gujarat, India",
+                  floorSpace: MANUFACTURING_SPACE,
+                  capabilities: MANUFACTURING_CAPABILITIES,
+                  machinery: INSTALLED_MACHINERY,
+                },
               }
             : {}),
         });
@@ -409,8 +424,11 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
             enum: projectTypeEnums,
             description: "One of the valid project types returned by get_project_types.",
           },
+          productCategory: { type: "string", description: "Optional equipment/product category slug or name." },
+          quantity: { type: "string", description: "Optional unit count or batch quantity." },
           area: { type: "string", description: "Optional facility area in sq ft as numeric string (e.g. '2500')." },
-          city: { type: "string", description: "Optional project city or country." },
+          city: { type: "string", description: "Optional project city." },
+          country: { type: "string", description: "Optional project or buyer country." },
           message: { type: "string", description: "Project requirements and engineering notes (10-4000 chars)." },
           confirmed: {
             type: "boolean",
@@ -435,8 +453,11 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
           phone: stringOrUndefined(args.phone),
           email: stringOrUndefined(args.email),
           projectType: stringOrUndefined(args.projectType),
+          productCategory: stringOrUndefined(args.productCategory),
+          quantity: stringOrUndefined(args.quantity),
           area: stringOrUndefined(args.area),
           city: stringOrUndefined(args.city),
+          country: stringOrUndefined(args.country),
           message: stringOrUndefined(args.message),
           website: "",
           source: typeof window !== "undefined" ? `${window.location.pathname} (WebMCP)` : "WebMCP",
@@ -460,8 +481,11 @@ function buildAirsolTools(): WebMcpToolDefinition[] {
               phone: parsed.data.phone,
               email: parsed.data.email,
               projectType: parsed.data.projectType,
+              productCategory: parsed.data.productCategory || undefined,
+              quantity: parsed.data.quantity || undefined,
               area: parsed.data.area || undefined,
               city: parsed.data.city || undefined,
+              country: parsed.data.country || undefined,
               message: parsed.data.message,
             },
             error:

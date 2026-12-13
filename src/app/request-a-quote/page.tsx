@@ -33,7 +33,7 @@ export default function RequestQuotePage() {
             <ol className="mt-4 space-y-4 text-[15px] text-graphite">
               <li className="flex gap-3">
                 <Mail className="mt-0.5 size-5 shrink-0 text-steel" strokeWidth={1.5} aria-hidden />
-                Your request goes to our sales team at {SITE.email}.
+                Your request goes to our sales team at {SITE.emails.join(" / ")}.
               </li>
               <li className="flex gap-3">
                 <FileText className="mt-0.5 size-5 shrink-0 text-steel" strokeWidth={1.5} aria-hidden />
@@ -49,9 +49,14 @@ export default function RequestQuotePage() {
             <h2 className="font-display text-2xl font-semibold">Have drawings?</h2>
             <p className="mt-2 text-[15px] text-graphite">
               Email layouts, room data sheets or specifications to{" "}
-              <a href={mailto("Drawings for quote")} className="font-semibold text-steel underline">
-                {SITE.email}
-              </a>{" "}
+              {SITE.emails.map((email, idx) => (
+                <span key={email}>
+                  <a href={mailto("Drawings for quote", email)} className="font-semibold text-steel underline">
+                    {email}
+                  </a>
+                  {idx < SITE.emails.length - 1 ? " or " : ""}
+                </span>
+              ))}{" "}
               and mention your name so we can match them to this request.
             </p>
             <div className="mt-4 flex flex-col gap-2">

@@ -29,29 +29,30 @@ export const MARKETS: Market[] = [
   {
     id: "uae",
     name: "UAE",
-    heading: "UAE: equipment built to your consultant's specification",
+    heading: "UAE: custom HVAC equipment manufactured in India",
     paragraphs: [
-      "For projects in the UAE we manufacture equipment in India to the specification and drawings issued by your consultant or contractor, and supply it for installation on site. Typical requirements in the region include kitchen exhaust for hospitality, fresh-air treatment for humid coastal conditions and ventilation for industrial and logistics buildings.",
+      "For projects in the UAE we manufacture equipment at our Ahmedabad, India facility to the specification and drawings issued by your consultant or contractor, and supply it for installation on site. Typical requirements in the region include kitchen exhaust for hospitality, fresh-air treatment for humid coastal conditions and ventilation for industrial and logistics buildings.",
       "Hot and humid outdoor air places a heavy latent load on fresh-air systems, so coil selection and condensate handling get particular attention in our designs for this market. Local authority and civil defence requirements are set by your project's consultant, and we build to the approved specification.",
     ],
     points: [
-      "Supply to the approved specification and drawings",
+      "Manufactured in Ahmedabad, India to approved drawings",
+      "Supply to approved specifications and project schedules",
       "Fresh-air units selected for humid outdoor conditions",
       "Kitchen exhaust equipment for hotels and restaurants",
-      "Installation arrangements agreed per project",
+      "Export documentation and shipping coordinated per order",
     ],
   },
   {
     id: "usa",
     name: "USA",
-    heading: "USA: custom fabrication against submitted drawings",
+    heading: "USA: custom HVAC fabrication against submitted drawings",
     paragraphs: [
-      "For buyers in the USA we manufacture custom HVAC equipment and sheet-metal components against submitted drawings and specifications, with data in imperial units: airflow in CFM, pressure in inches of water gauge and dimensions in inches.",
+      "For buyers in the USA we manufacture custom HVAC equipment and sheet-metal components at our India facility against submitted drawings and specifications, with data in imperial units: airflow in CFM, pressure in inches of water gauge and dimensions in inches.",
       "Code compliance in the USA is the responsibility of the engineer of record and the local authority having jurisdiction. Some equipment, such as commercial kitchen hoods, may require specific third-party listings. If your project needs a particular listing or certification, tell us at the enquiry stage so we can confirm whether it can be met before you place an order.",
     ],
     points: [
       "Imperial units throughout: CFM, in. w.g., inches",
-      "Built to submitted drawings and specifications",
+      "Built in India to submitted drawings and specifications",
       "Listing and certification requirements checked at enquiry",
       "Export packing and documentation per order",
     ],

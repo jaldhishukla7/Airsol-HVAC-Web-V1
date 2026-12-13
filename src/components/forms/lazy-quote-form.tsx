@@ -34,7 +34,11 @@ function FormPlaceholder() {
  * only when it comes within 600px of the viewport, keeping that JavaScript
  * off the critical path of product and service pages.
  */
-export function LazyQuoteForm(props: { variant?: "full" | "compact"; defaultProjectType?: ProjectType }) {
+export function LazyQuoteForm(props: {
+  variant?: "full" | "compact";
+  defaultProjectType?: ProjectType;
+  defaultProductCategory?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 

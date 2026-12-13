@@ -59,12 +59,17 @@ export function HeaderClient({ nav = MAIN_NAV }: { nav?: NavItem[] }) {
                 </a>
               </li>
             ))}
-            <li>
-              <a href={mailto("Enquiry from website")} className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-cyan">
-                <Mail className="size-3 text-cyan sm:size-3.5" strokeWidth={1.5} aria-hidden />
-                <span>{SITE.email}</span>
-              </a>
-            </li>
+            {SITE.emails.map((email) => (
+              <li key={email}>
+                <a
+                  href={mailto("Enquiry from website", email)}
+                  className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-cyan"
+                >
+                  <Mail className="size-3 text-cyan sm:size-3.5" strokeWidth={1.5} aria-hidden />
+                  <span>{email}</span>
+                </a>
+              </li>
+            ))}
           </ul>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
             <a
@@ -115,7 +120,7 @@ export function HeaderClient({ nav = MAIN_NAV }: { nav?: NavItem[] }) {
                       href={item.href}
                       aria-current={pathname === item.href ? "page" : undefined}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[15px] font-medium tracking-tight whitespace-nowrap transition-colors xl:px-3",
+                        "inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-[14px] font-medium tracking-tight whitespace-nowrap transition-colors xl:px-2.5 xl:text-[15px]",
                         pathname.startsWith(item.href)
                           ? "bg-slate-100 font-semibold text-steel dark:bg-white/10 dark:text-cyan"
                           : "text-slate-700 hover:bg-slate-50 hover:text-navy dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white",
@@ -212,7 +217,7 @@ function MegaMenuItem({
           href={item.href}
           aria-current={active ? "page" : undefined}
           onClick={() => onOpenChange(false)}
-          className="py-2 pl-3 pr-1 text-[15px] font-medium tracking-tight"
+          className="py-2 pl-2.5 pr-1 text-[14px] font-medium tracking-tight xl:pl-3 xl:text-[15px]"
         >
           {item.label}
         </Link>

@@ -9,6 +9,12 @@ export type ContentSection = {
 
 export type RelatedLink = { label: string; href: string };
 
+export type MaterialsScope = {
+  inHouse: string[];
+  boughtIn: string[];
+  note?: string;
+};
+
 /** Shared shape for product and service detail pages. */
 export type DetailPage = {
   slug: string;
@@ -22,12 +28,18 @@ export type DetailPage = {
   h1: string;
   /** One or two sentences shown under the H1 and on cards. */
   summary: string;
+  /** Plain 2-3 sentence direct answer rendered at the top of the page body for readers and AI assistants. */
+  directAnswer?: string;
   sections: ContentSection[];
   /** Spec / feature list rendered as a datasheet table. */
   specs: { label: string; value: string }[];
+  /** Optional breakdown of in-house fabrication vs bought-in components. */
+  materialsScope?: MaterialsScope;
   /** What we ask the client for to size and quote. */
   selectionInputs: string[];
   applications: string[];
+  /** Industries served (linked). */
+  industries?: RelatedLink[];
   faqs: Faq[];
   related: RelatedLink[];
   /** Optional photo (must exist in /public). */

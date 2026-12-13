@@ -126,33 +126,41 @@ export const INDUSTRIES: Industry[] = [
   },
   {
     slug: "manufacturing",
-    name: "Manufacturing Industries",
+    name: "Manufacturing, Chemical & Textile Industries",
     icon: "factory",
-    seoTitle: "Industrial Ventilation & Dust Collection for Manufacturing | Airsol",
+    seoTitle: "Industrial, Chemical & Textile HVAC & Dust Collection | Airsol",
     metaDescription:
-      "Shop-floor ventilation, dust and fume extraction, air washers and blowers for manufacturing plants.",
-    h1: "Ventilation and dust control for manufacturing plants",
-    summary: "Heat removal, fresh air, and dust and fume extraction for production floors and process areas.",
+      "Shop-floor ventilation, dust and fume extraction, air washers and blowers for manufacturing, chemical and textile plants.",
+    h1: "Ventilation, air washers and dust control for manufacturing, chemical and textile plants",
+    summary:
+      "Heat removal, fresh air, evaporative air washers, and dust and fume extraction for manufacturing floors, chemical processing and textile mills.",
     intro: [
       "Manufacturing floors deal with heat from machines and roofs, dust from cutting, grinding and handling, and fumes from welding, coating and chemical processes. The right answer is rarely a few more wall fans; it is a ventilation and extraction system designed around where these loads come from.",
-      "We design and build that system, from capture hoods at the machine to the blower and collector at the end of the duct, and the fresh-air supply that replaces what is extracted.",
+      "Across chemical plants and textile mills, air requirements are even more specific: chemical processes demand reliable fume capture, local exhaust and corrosion-aware material selection, while textile spinning and weaving floors require high-volume fresh air, lint/dust handling and evaporative air washers where outdoor climate permits.",
+      "We design and manufacture that equipment in Ahmedabad—from capture hoods, dust collectors and air washers to centrifugal blowers and fresh-air supply systems—and execute installation where required.",
     ],
     challenges: [
-      { title: "Hot shop floors", body: "Ventilation sized for heat removal, with air washers or fresh-air supply." },
-      { title: "Dust at the machine", body: "Capture hoods, conveying duct and collectors designed together." },
-      { title: "Fumes from processes", body: "Local exhaust at the source, discharged safely." },
-      { title: "Equipment wear", body: "Blowers built for the air stream they handle." },
+      { title: "Hot shop floors and textile halls", body: "High-volume ventilation sized for heat removal, paired with air washers or fresh-air supply." },
+      { title: "Dust and lint at the machine", body: "Capture hoods, conveying duct and collectors designed together for process dust and fibre." },
+      { title: "Chemical fumes and process vapours", body: "Local exhaust at the source with materials and coatings specified for the air stream." },
+      { title: "Equipment durability", body: "Blowers, scrubbers and housings built for continuous industrial operation." },
     ],
     solutions: [
       { label: "Dust collection", href: "/products/dust-collection" },
+      { label: "Air washers and TFA units", href: "/products/air-washers" },
       { label: "Blowers and fans", href: "/products/blowers-and-fans" },
       { label: "Industrial ventilation", href: "/services/industrial-ventilation" },
-      { label: "Air washers and TFA units", href: "/products/air-washers" },
+      { label: "Sheet-metal fabrication", href: "/products/sheet-metal-fabrication" },
+      { label: "HVAC accessories", href: "/products/hvac-accessories" },
     ],
     faqs: [
       {
-        q: "Can you design extraction for a specific machine?",
-        a: "Yes. We study how the machine releases dust or fumes and design a hood and duct connection for it.",
+        q: "Can you design extraction for a specific machine or chemical process?",
+        a: "Yes. We study how the machine or vessel releases dust or fumes and design a hood, duct connection and collector or blower arrangement for it.",
+      },
+      {
+        q: "Do you supply air washers and ventilation for textile units?",
+        a: "Yes. We manufacture evaporative air washers, blowers and ducting for textile floors and industrial sheds where high air volumes and humidity/temperature control are needed.",
       },
       {
         q: "Will more exhaust fans fix a hot factory?",

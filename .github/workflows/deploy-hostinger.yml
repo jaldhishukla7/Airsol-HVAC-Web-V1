@@ -32,11 +32,13 @@ jobs:
         run: npm ci
 
       - name: Build static export
+        env:
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
         run: npm run build
 
       - name: Check the export is complete
         run: |
-          for f in index.html index.md 404.html .htaccess robots.txt llms.txt .well-known/mcp/server-card.json api/quote.php api/project-types.json api/mcp.php api/mcp-catalog.json; do
+          for f in index.html index.md 404.html .htaccess robots.txt llms.txt 4f8e2c9a1b7d4e6a9c3f8b2d5a7e1c40.txt .well-known/mcp/server-card.json api/quote.php api/project-types.json api/mcp.php api/mcp-catalog.json manufacturing-capacity/index.html; do
             test -f "out/$f" || { echo "Missing out/$f"; exit 1; }
           done
 
@@ -47,3 +49,7 @@ jobs:
           publish_branch: deploy
           publish_dir: ./out
           commit_message: "Deploy ${{ github.sha }}"
+
+      - name: Submit sitemap URLs to IndexNow
+        continue-on-error: true
+        run: node scripts/submit-indexnow.mjs

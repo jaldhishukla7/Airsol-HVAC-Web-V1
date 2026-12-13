@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "HVAC & Biogas Equipment Products | Airsol",
   description:
-    "Air handling units, HVAC ducting, HEPA filtration, blowers, air washers, dust collection, and biogas dehumidifiers and dryers manufactured by Airsol.",
+    "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, blowers, air washers, dust collectors, HEPA filtration, sheet-metal components and HVAC accessories in Ahmedabad.",
   path: "/products",
 });
 
@@ -24,9 +24,22 @@ export default function ProductsPage() {
     <>
       <PageHeader
         crumbs={[{ label: "Products", href: "/products" }]}
-        title="HVAC equipment, manufactured in-house"
-        summary="Every unit is configured for the project it serves: its airflow, static pressure, filtration and installation conditions."
-      />
+        title="HVAC equipment we manufacture"
+        summary="We manufacture HVAC equipment, sheet-metal components and accessories in our Ahmedabad facility, configured for each project's airflow, static pressure and installation conditions."
+      >
+        <Link
+          href="/manufacturing-capacity"
+          className="rounded-md bg-orange px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-orange-600"
+        >
+          See Our Manufacturing Capacity &rarr;
+        </Link>
+        <Link
+          href="/request-a-quote"
+          className="rounded-md border border-white/30 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-cyan"
+        >
+          Request a Quote
+        </Link>
+      </PageHeader>
       <section className="container-x py-16">
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {hvacProducts.map((p) => (

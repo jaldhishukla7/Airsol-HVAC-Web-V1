@@ -1,8 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ARTICLES } from "@content/articles";
 import { INDUSTRIES } from "@content/industries";
+import { INSTALLED_MACHINERY, MANUFACTURING_CAPABILITIES, MANUFACTURING_SPACE } from "@content/manufacturing";
 import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { PROJECTS, SITE_PHOTOS } from "@content/projects";
 import { SERVICES } from "@content/services";
@@ -36,27 +37,31 @@ import {
 
 const HOME_FAQS: Faq[] = [
   {
-    q: "What HVAC equipment does Airsol manufacture in-house?",
-    a: "Airsol manufactures double-skin and single-skin air handling units (AHUs), rectangular and round HVAC ducting, cleanroom HEPA filtration systems, centrifugal blowers, axial flow fans, commercial kitchen exhaust hoods, scrubbers, mist collectors, air showers, and biogas dehumidifiers & dryers at its Odhav Industrial Estate facility in Ahmedabad.",
+    q: "Who manufactures HVAC equipment in Ahmedabad?",
+    a: `Airsol HVAC Industry is an HVAC equipment and OEM manufacturer with its own ${MANUFACTURING_SPACE} facility at Road B Line 5, Plot No. 38/3, Odhav Road, Odhav Industrial Estate, Ahmedabad, Gujarat 382415. We manufacture HVAC ducting, AHUs, commercial kitchen exhaust hoods, ventilation equipment and sheet-metal components.`,
   },
   {
-    q: "Does Airsol handle both equipment manufacturing and turnkey installation?",
-    a: "Yes. Across India, Airsol manages engineering selection, in-house fabrication, site installation, ducting erection, airflow balancing, commissioning, and annual maintenance so one team owns both equipment quality and delivered site performance.",
+    q: "What does Airsol manufacture?",
+    a: "We manufacture HVAC ducting, Air Handling Units (AHUs), commercial kitchen exhaust hoods, fresh air and exhaust ventilation systems, industrial ventilation equipment, blowers and fans, air washers and TFA units, dust collectors, HEPA filtration housings, sheet-metal components, HVAC accessories and biogas dehumidifiers and dryers.",
   },
   {
-    q: "Which markets does Airsol serve beyond India?",
-    a: "In addition to full design-build HVAC contracting across India, Airsol supplies custom-manufactured AHUs, blowers, kitchen exhaust equipment, and cleanroom systems for projects in the UAE, the USA, and other international markets.",
+    q: "What machinery does Airsol have?",
+    a: "Our Ahmedabad facility is equipped with a 1.5 kW CNC laser cutting machine, sheet-metal shearing, power press/bending, drilling and grinding machines, 5 ft duct grooving, lock-forming, Pittsburgh lock-forming and TDF flange machines, and MIG, TIG, laser and foot-operated spot welding equipment.",
   },
   {
-    q: "What details are needed to request an HVAC engineering quote?",
-    a: "Share your required airflow (CFM or CMH), external static pressure, room dimensions or cleanroom classification, filtration stages, and project location. If only architectural drawings or room usage are available, our engineering team derives the sizing during evaluation.",
+    q: "Which HVAC services does Airsol provide?",
+    a: "Alongside equipment manufacturing, we provide HVAC system design, commercial kitchen exhaust, pharmaceutical and cleanroom HVAC, industrial and basement ventilation, duct fabrication and installation, AHU installation and commissioning, fire safety installation and AMC, and planned maintenance.",
+  },
+  {
+    q: "What certifications and industry memberships does Airsol hold?",
+    a: "Airsol HVAC Industry holds ISO 9001:2015 Quality Management System certification (Certificate No. VW26120097), MSME Sustainable (ZED) Bronze certification (Certificate No. 07092025_582819, Udyam: UDYAM-GJ-01-0136632), and is a Member of ISHRAE (the Indian Society of Heating, Refrigerating and Air Conditioning Engineers).",
   },
 ];
 
 export const metadata = pageMetadata({
-  title: "HVAC Manufacturer & Engineering Contractor | Airsol",
+  title: "HVAC Equipment Manufacturer in Ahmedabad | Airsol",
   description:
-    "Airsol HVAC Industry designs, manufactures and installs AHUs, ducting, HEPA filtration, blowers, ventilation and kitchen exhaust systems for projects in India, the UAE, the USA and beyond.",
+    "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, ventilation equipment and sheet-metal components at our own facility in Ahmedabad.",
   path: "/",
 });
 
@@ -137,13 +142,18 @@ export default function HomePage() {
         <Reveal>
           <SectionHeading
             id="products-title"
-            tag="ENGINEERED EQUIPMENT"
+            tag="WE MANUFACTURE"
             title="Equipment we manufacture"
-            intro="Built in our own manufacturing facility and configured for each project's airflow, pressure and filtration requirements."
+            intro="We manufacture HVAC ducting, Air Handling Units, commercial kitchen exhaust hoods, fresh air and exhaust ventilation systems, industrial blowers, air washers, dust collectors, sheet-metal fabrication and HVAC accessories in our own facility."
             action={
-              <Link href="/products" className="link-underline text-[15px] font-semibold text-steel dark:text-cyan">
-                All Products &rarr;
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/manufacturing-capacity" className="link-underline text-[15px] font-semibold text-steel dark:text-cyan">
+                  OEM &amp; Manufacturing Capacity &rarr;
+                </Link>
+                <Link href="/products" className="link-underline text-[15px] font-semibold text-steel dark:text-cyan">
+                  All Products &rarr;
+                </Link>
+              </div>
             }
           />
         </Reveal>
@@ -208,6 +218,82 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* OEM & Manufacturing Capacity */}
+      <section aria-labelledby="capacity-title" className="border-t border-line bg-white py-20 dark:border-line-dark dark:bg-[#061325]">
+        <div className="container-x">
+          <Reveal>
+            <SectionHeading
+              id="capacity-title"
+              tag="OEM & IN-HOUSE MACHINERY"
+              title="OEM & Manufacturing Capacity"
+              intro={`Our ${MANUFACTURING_SPACE} facility in Ahmedabad, Gujarat is equipped with sheet-metal cutting, duct forming and welding machinery for both Airsol-branded HVAC equipment and OEM manufacturing against approved drawings.`}
+              action={
+                <Link href="/manufacturing-capacity" className="link-underline text-[15px] font-semibold text-steel dark:text-cyan">
+                  Explore OEM &amp; Manufacturing Capacity &rarr;
+                </Link>
+              }
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="rounded-xl border border-line bg-ice p-6 dark:border-line-dark dark:bg-navy-900">
+              <h3 className="font-display text-2xl font-bold text-navy dark:text-white">Our Manufacturing Capabilities</h3>
+              <ul className="mt-4 space-y-2.5 text-[15px] text-graphite dark:text-slate-300">
+                {MANUFACTURING_CAPABILITIES.map((cap) => (
+                  <li key={cap} className="flex items-start gap-2.5">
+                    <Check className="mt-1 size-4 shrink-0 text-cyan-ink dark:text-cyan" strokeWidth={2} aria-hidden />
+                    <span>{cap}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {INSTALLED_MACHINERY.map((group) => (
+                <div
+                  key={group.category}
+                  className="rounded-xl border border-line bg-white p-5 dark:border-line-dark dark:bg-navy-900"
+                >
+                  <h3 className="font-display text-lg font-bold text-navy dark:text-white">{group.category}</h3>
+                  <ul className="mt-3 space-y-2 text-sm text-graphite dark:text-slate-300">
+                    {group.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cyan-ink dark:bg-cyan" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-6 grid gap-3 rounded-xl border border-line bg-ice p-5 sm:grid-cols-3 dark:border-line-dark dark:bg-navy-900">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-steel dark:text-cyan">
+                ISO 9001:2015 Certified
+              </p>
+              <p className="mt-1 text-sm font-medium text-navy dark:text-white">
+                Certificate No. VW26120097 · Quality Management System
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-steel dark:text-cyan">
+                MSME ZED Bronze Certified
+              </p>
+              <p className="mt-1 text-sm font-medium text-navy dark:text-white">
+                Certificate No. 07092025_582819 · Govt. of India MSME Scheme
+              </p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-steel dark:text-cyan">
+                Industry Membership
+              </p>
+              <p className="mt-1 text-sm font-medium text-navy dark:text-white">
+                Member of ISHRAE (Indian Society of Heating, Refrigerating and Air Conditioning Engineers)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Turnkey Services */}
       <section aria-labelledby="services-title" className="blueprint bg-ice dark:bg-[#07172b]">
         <DuctDivider tone="ice" />
@@ -215,9 +301,14 @@ export default function HomePage() {
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
               id="services-title"
-              tag="TURNKEY CONTRACTING"
+              tag="INSTALLATION & SERVICES"
               title="From design to handover, one contractor"
-              intro="Design, fabrication, installation, commissioning and maintenance stay with one team, so drawings, equipment and site work stay aligned."
+              intro="Alongside manufacturing, our engineering and site teams design, install, commission and maintain HVAC systems from our base in Odhav, Ahmedabad."
+              action={
+                <Link href="/services" className="link-underline text-[15px] font-semibold text-steel dark:text-cyan">
+                  HVAC services in Ahmedabad &rarr;
+                </Link>
+              }
             />
             <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-xl border border-line shadow-md lg:block dark:border-line-dark">
               <Image
@@ -424,9 +515,9 @@ export default function HomePage() {
           hvacBusinessSchema(),
           webPageSchema({
             path: "/",
-            name: "HVAC Manufacturer & Engineering Contractor | Airsol",
+            name: "HVAC Equipment Manufacturer in Ahmedabad | Airsol",
             description:
-              "Airsol HVAC Industry designs, manufactures and installs AHUs, ducting, HEPA filtration, blowers, ventilation and kitchen exhaust systems for projects in India, the UAE, the USA and beyond.",
+              "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, ventilation equipment and sheet-metal components at our own facility in Ahmedabad.",
           }),
           itemListSchema({
             name: "Airsol HVAC Equipment & Engineering Services",

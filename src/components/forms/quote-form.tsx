@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck, LoaderCircle } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
 import { useForm, type FieldPath } from "react-hook-form";
@@ -9,7 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PROJECT_TYPES, type ProjectType } from "@content/types";
-import { quoteSchema, type QuoteInput, type QuoteResult } from "@/lib/quote-schema";
+import { trackEvent } from "@/lib/analytics";
+import { PRODUCT_CATEGORIES, quoteSchema, type QuoteInput, type QuoteResult } from "@/lib/quote-schema";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -27,10 +29,16 @@ async function submitQuote(input: QuoteInput): Promise<QuoteResult> {
 type Props = {
   variant?: "full" | "compact";
   defaultProjectType?: ProjectType;
+  defaultProductCategory?: string;
   className?: string;
 };
 
-export function QuoteForm({ variant = "full", defaultProjectType, className }: Props) {
+export function QuoteForm({
+  variant = "full",
+  defaultProjectType,
+  defaultProductCategory = "",
+  className,
+}: Props) {
   const uid = useId();
   const pathname = usePathname();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -51,8 +59,11 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
       phone: "",
       email: "",
       projectType: defaultProjectType ?? ("" as ProjectType),
+      productCategory: defaultProductCategory,
+      quantity: "",
       area: "",
       city: "",
+      country: "",
       message: "",
       website: "",
     },
@@ -63,6 +74,12 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
     try {
       const res = await submitQuote({ ...values, source: pathname });
       if (res.ok) {
+        trackEvent("generate_lead", {
+          form_name: "quote_request",
+          project_type: values.projectType,
+          product_category: values.productCategory || "unspecified",
+          page_path: pathname,
+        });
         setDone({ reference: res.reference, name: values.name });
         reset();
         return;
@@ -162,24 +179,47 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
           ))}
         </NativeSelect>,
       )}
-      {compact
-        ? field("city", "City", <Input autoComplete="address-level2" {...a11y("city")} {...register("city")} />, {
-          optional: true,
-        })
-        : field("area", "Area (sq ft)", <Input inputMode="decimal" {...a11y("area")} {...register("area")} />, {
-          optional: true,
-        })}
+      {field(
+        "productCategory",
+        "Product category",
+        <NativeSelect {...a11y("productCategory")} {...register("productCategory")}>
+          <option value="">Not specified</option>
+          {PRODUCT_CATEGORIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
+        </NativeSelect>,
+        { optional: true },
+      )}
       {compact
         ? null
-        : field("city", "City", <Input autoComplete="address-level2" {...a11y("city")} {...register("city")} />, {
-          optional: true,
-        })}
+        : field(
+            "quantity",
+            "Quantity",
+            <Input placeholder="e.g. 2 units or project lot" {...a11y("quantity")} {...register("quantity")} />,
+            { optional: true },
+          )}
+      {compact
+        ? null
+        : field("area", "Area (sq ft)", <Input inputMode="decimal" {...a11y("area")} {...register("area")} />, {
+            optional: true,
+          })}
+      {field("city", "City", <Input autoComplete="address-level2" {...a11y("city")} {...register("city")} />, {
+        optional: true,
+      })}
+      {field(
+        "country",
+        "Country",
+        <Input autoComplete="country-name" placeholder="e.g. India, UAE, USA" {...a11y("country")} {...register("country")} />,
+        { optional: true },
+      )}
       {field(
         "message",
         "Project details",
         <Textarea
           rows={compact ? 3 : 5}
-          placeholder="Application, airflow or room sizes if known, drawings available, timeline"
+          placeholder="Application, airflow or room sizes if known, delivery schedule, and whether drawings are available"
           {...a11y("message")}
           {...register("message")}
         />,
@@ -193,8 +233,21 @@ export function QuoteForm({ variant = "full", defaultProjectType, className }: P
       </div>
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] text-muted dark:text-slate-400">
-          Sent to {SITE.email}. We use your details only to respond to this request.
+        <p className="text-[12.5px] leading-relaxed text-muted dark:text-slate-400">
+          Drawings can be emailed to{" "}
+          {SITE.emails.map((email, idx) => (
+            <span key={email}>
+              <a href={`mailto:${email}`} className="font-medium text-steel underline dark:text-cyan">
+                {email}
+              </a>
+              {idx < SITE.emails.length - 1 ? " or " : ""}
+            </span>
+          ))}
+          . By submitting, you consent to us using your details to respond to this enquiry per our{" "}
+          <Link href="/privacy-policy" className="font-medium text-steel underline dark:text-cyan">
+            Privacy Policy
+          </Link>
+          .
         </p>
         <Button type="submit" size="lg" disabled={isSubmitting} className="sm:min-w-48">
           {isSubmitting ? (

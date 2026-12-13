@@ -119,11 +119,11 @@ function mcp_tools(): array
     return [
         [
             'name' => 'get_company_information',
-            'description' => "Get Airsol HVAC Industry's company overview, tagline, official contacts, Ahmedabad facility address, and markets served. Read-only.",
+            'description' => "Get Airsol HVAC Industry's company overview, manufacturer positioning, tagline, official contacts, Ahmedabad facility address, manufacturing capacity & machinery, and markets served. Read-only.",
             'inputSchema' => [
                 'type' => 'object',
                 'properties' => [
-                    'section' => ['type' => 'string', 'enum' => ['all', 'overview', 'contact', 'locations', 'markets']],
+                    'section' => ['type' => 'string', 'enum' => ['all', 'overview', 'contact', 'locations', 'markets', 'capacity']],
                 ],
                 'additionalProperties' => false,
             ],
@@ -251,22 +251,25 @@ if ($rpcMethod === 'tools/call') {
 
     if ($toolName === 'get_company_information') {
         $section = $args['section'] ?? 'all';
-        if (!is_string($section) || !in_array($section, ['all', 'overview', 'contact', 'locations', 'markets'], true)) {
-            rpc_ok($id, tool_err("Invalid 'section'. Allowed: all, overview, contact, locations, markets."));
+        if (!is_string($section) || !in_array($section, ['all', 'overview', 'contact', 'locations', 'markets', 'capacity'], true)) {
+            rpc_ok($id, tool_err("Invalid 'section'. Allowed: all, overview, contact, locations, markets, capacity."));
         }
         $c = $catalog['company'] ?? [];
         $out = [];
         if ($section === 'all' || $section === 'overview') {
-            $out['overview'] = array_intersect_key($c, array_flip(['name', 'legalName', 'legalForm', 'positioning', 'tagline', 'url']));
+            $out['overview'] = array_intersect_key($c, array_flip(['name', 'legalName', 'positioning', 'tagline', 'url', 'certifications', 'memberships']));
         }
         if ($section === 'all' || $section === 'contact') {
-            $out['contact'] = array_intersect_key($c, array_flip(['email', 'phones', 'instagram']));
+            $out['contact'] = array_intersect_key($c, array_flip(['email', 'emails', 'phones', 'instagram']));
         }
         if ($section === 'all' || $section === 'locations') {
             $out['locations'] = $c['locations'] ?? [];
         }
         if ($section === 'all' || $section === 'markets') {
             $out['markets'] = $c['markets'] ?? [];
+        }
+        if ($section === 'all' || $section === 'capacity') {
+            $out['capacity'] = $catalog['manufacturingCapacity'] ?? [];
         }
         rpc_ok($id, tool_ok($out));
     }

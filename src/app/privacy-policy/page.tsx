@@ -14,19 +14,20 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       path="/privacy-policy"
-      updated="18 November 2026"
+      updated="13 December 2026"
       sections={[
         {
           heading: "Who we are",
           body: [
-            `This website is operated by ${SITE.name}, a ${SITE.legalForm.toLowerCase()} based in ${SITE.locality}, ${SITE.city}, ${SITE.region}, India. Questions about this policy can be sent to ${SITE.email}.`,
+            `This website is operated by ${SITE.name}, based in ${SITE.locality}, ${SITE.city}, ${SITE.region}, India. Questions about this policy can be sent to ${SITE.emails.join(" or ")}.`,
           ],
         },
         {
           heading: "What we collect",
           body: [
-            "When you send a quote request or contact form, we receive the details you enter: your name, company, phone number, email address, project type, area, city and message, along with the page you sent it from.",
+            "When you send a quote request or contact form, we receive the details you enter: your name, company, phone number, email address, project type, optional product category, quantity, area, city, country and message, along with the page you sent it from. Drawings or specifications sent to sales@airsolhvac.com or airsolhvac@gmail.com are also retained with your enquiry.",
             "Our hosting provider keeps standard server logs, such as IP address, browser type and the pages requested, for security and to keep the site running. The calculators on this site run in your browser; the values you enter are not sent to us.",
+            "When Google Analytics (GA4) is enabled on a build, it records aggregate page views and interaction events (such as quote form submissions and clicks on phone, email or WhatsApp links) using cookies or similar measurement identifiers.",
           ],
         },
         {
@@ -50,7 +51,7 @@ export default function PrivacyPage() {
         {
           heading: "Your choices",
           body: [
-            `You can ask us to see, correct or delete the personal information we hold about you by writing to ${SITE.email}.`,
+            `You can ask us to see, correct or delete the personal information we hold about you by writing to ${SITE.emails.join(" or ")}.`,
           ],
         },
       ]}
