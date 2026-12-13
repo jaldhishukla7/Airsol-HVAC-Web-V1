@@ -1,13 +1,16 @@
-# Airsol HVAC Industry — HVAC Manufacturer & Engineering Contractor
+# Airsol HVAC Industry — HVAC Equipment & OEM Manufacturer
 
-> **Redefine Air For Greener Tomorrow**
+> **Redefine Air for Greener Tomorrow**
 
-We design, fabricate and commission custom double-skin AHUs, precision ductwork, certified cleanroom HEPA filtration, heavy-duty industrial blowers, complete commercial kitchen exhaust systems, and biogas dehumidifiers & dryers across India, the UAE, the USA, and international markets.
+Airsol HVAC Industry is an HVAC equipment and OEM manufacturer in Ahmedabad, Gujarat. We manufacture HVAC ducting, Air Handling Units, commercial kitchen exhaust hoods, fresh air and exhaust ventilation systems, industrial ventilation equipment, sheet-metal components and HVAC accessories in our own facility, and we also install, commission and maintain HVAC systems.
 
-- **Airflow Capacity:** 5M+ CFM delivered across custom AHUs & blowers
-- **Cleanroom Standard:** 99.995% H14 (ISO 14644 Class 5 - 8 cGMP compliant)
-- **Skill Manpower:** 60+ Specialists (Engineers, fabricators & site technicians)
-- **Track Record:** 7+ Years of turnkey engineering & contracting
+## OEM & Manufacturing Capacity
+- [OEM & HVAC Manufacturing Capacity](https://www.airsolhvac.com/manufacturing-capacity/): 22,000+ sq. ft. facility with 1.5 kW CNC laser cutting, shearing, bending, duct grooving, lock-forming, TDF flange, MIG, TIG, laser and spot welding
+
+## Certifications & Industry Membership
+- ISO 9001:2015 Certified (Certificate No. VW26120097)
+- MSME Sustainable (ZED) Bronze Certified (Certificate No. 07092025_582819)
+- Member of ISHRAE (the Indian Society of Heating, Refrigerating and Air Conditioning Engineers)
 
 ## Equipment We Manufacture
 - [Air Handling Units (AHU)](https://www.airsolhvac.com/products/air-handling-units/): Double-skin and single-skin AHUs configured section by section, from fresh-air mixing to final filtration, for comfort, process and cleanroom applications.
@@ -16,14 +19,17 @@ We design, fabricate and commission custom double-skin AHUs, precision ductwork,
 - [Industrial Ventilation Fans and Blowers](https://www.airsolhvac.com/products/blowers-and-fans/): Centrifugal blowers and axial fans selected to the airflow and static pressure of your system, for exhaust, fresh air and process duty.
 - [Air Washers and Treated Fresh Air Units](https://www.airsolhvac.com/products/air-washers/): Evaporative air washers for large industrial spaces, and TFA units that filter and condition outdoor air before it reaches occupied rooms.
 - [Dust Collection and Industrial Air Management Equipment](https://www.airsolhvac.com/products/dust-collection/): Extraction hoods, conveying ductwork, collectors and fans designed together, so dust is captured at the source and carried to where it can be handled.
+- [Commercial Kitchen Exhaust Hoods](https://www.airsolhvac.com/products/commercial-kitchen-exhaust-hoods/): Stainless steel wall-mounted, single-island and double-island canopy hoods fabricated with grease filters, drip channels and duct connections.
+- [Sheet-Metal Components & Customized Fabrication](https://www.airsolhvac.com/products/sheet-metal-fabrication/): Custom sheet-metal housings, plenums, transitions, frames and enclosures cut, formed and welded to approved drawings at our Ahmedabad facility.
+- [HVAC Accessories and Supporting Structures](https://www.airsolhvac.com/products/hvac-accessories/): TDF flanges, duct hangers, structural supports, plenums, take-off collars, access doors and sheet-metal fittings fabricated for reliable HVAC installation.
 - [Biogas Dehumidifier – Refrigerated Type](https://www.airsolhvac.com/products/biogas-dehumidifier-refrigerated-type/): Single-skid stainless steel refrigerated dehumidifier removing biogas moisture to protect gas engines from corrosion and cavitation.
 - [Biogas Dryer – Heatless Type](https://www.airsolhvac.com/products/biogas-dryer-heatless-type/): Fully automatic twin-tower molecular sieve desiccant dryer achieving -40°C dew point for CBG plants and biogas pipelines.
 - [Biogas Dryer – Externally Heated Type](https://www.airsolhvac.com/products/biogas-dryer-externally-heated-type/): Advanced externally heated twin-tower biogas dryer using dry hot biogas regeneration for dew points down to -60°C with very low purge loss.
-- [Commercial kitchen exhaust hoods](https://www.airsolhvac.com/services/commercial-kitchen-exhaust/): Wall and island canopy hoods with grease filters, supplied as part of a full kitchen exhaust system.
 - [Fresh air and exhaust ventilation systems](https://www.airsolhvac.com/services/industrial-ventilation/): Supply and extract systems for buildings, basements and industrial spaces.
 - [AirnoX Metal Urban Furniture](https://www.airsolhvac.com/products/airnox/): Outdoor benches, architectural planters, SS bollards, litter bins, shelters, pergolas and canteen tables.
 
-## Turnkey Engineering & Site Services
+## HVAC Services in Ahmedabad
+- [HVAC services in Ahmedabad](https://www.airsolhvac.com/services/): Design, installation, commissioning, ducting, ventilation, kitchen exhaust, cleanroom HVAC, fire safety and maintenance
 - [Commercial Kitchen Exhaust and Fresh Air Ventilation](https://www.airsolhvac.com/services/commercial-kitchen-exhaust/): Hoods, grease-duty ducting, exhaust blowers and make-up air designed as one system, so smoke, heat and grease leave the kitchen and fresh air replaces them.
 - [Pharmaceutical and Cleanroom HVAC](https://www.airsolhvac.com/services/cleanroom-hvac/): Air handling, filtration, pressure control and air distribution for controlled environments, designed around your room classes and process.
 - [Industrial and Commercial Ventilation](https://www.airsolhvac.com/services/industrial-ventilation/): Fresh-air supply and exhaust systems that remove heat, fumes and stale air from factories, warehouses and commercial buildings.
@@ -37,7 +43,7 @@ We design, fabricate and commission custom double-skin AHUs, precision ductwork,
 - [Hotels and restaurants](https://www.airsolhvac.com/industries/hotels-restaurants/): Kitchen exhaust, make-up air and guest-area ventilation that keep heat, smoke and odour where they belong.
 - [Pharmaceutical and healthcare](https://www.airsolhvac.com/industries/pharmaceutical-healthcare/): Controlled air for cleanrooms, operating theatres and laboratories: filtration, pressure cascades and stable conditions.
 - [Food processing](https://www.airsolhvac.com/industries/food-processing/): Clean, filtered air for processing and packing rooms, and exhaust for cooking, frying and steam.
-- [Manufacturing Industries](https://www.airsolhvac.com/industries/manufacturing/): Heat removal, fresh air, and dust and fume extraction for production floors and process areas.
+- [Manufacturing, Chemical & Textile Industries](https://www.airsolhvac.com/industries/manufacturing/): Heat removal, fresh air, evaporative air washers, and dust and fume extraction for manufacturing floors, chemical processing and textile mills.
 - [Commercial buildings](https://www.airsolhvac.com/industries/commercial-buildings/): Air handling, ducting, fresh air and basement ventilation coordinated with the building's other services.
 - [Warehouses and industrial facilities](https://www.airsolhvac.com/industries/warehouses-industrial-facilities/): Large-volume air movement for tall sheds and storage buildings, sized for heat and the people working inside.
 
@@ -66,7 +72,7 @@ We design, fabricate and commission custom double-skin AHUs, precision ductwork,
 - [LLM Site Index (llms.txt)](https://www.airsolhvac.com/llms.txt)
 
 ## Contact & Manufacturing Facility
-- **Email:** sales@airsolhvac.com
+- **Email:** sales@airsolhvac.com / airsolhvac@gmail.com
 - **Phone:** +91 81418 48212 / +91 79905 44540
 - **Address:** Road B Line 5, Plot No. 38/3, Odhav Road, Odhav Industrial Estate, Ahmedabad, Gujarat, 382415
 - **Instagram:** https://www.instagram.com/airsol.hvac/

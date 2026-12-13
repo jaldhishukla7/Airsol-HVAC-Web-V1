@@ -5,5 +5,17 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Host: https://www.airsolhvac.com/
 Sitemap: https://www.airsolhvac.com/sitemap.xml
