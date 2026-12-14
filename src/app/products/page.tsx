@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "HVAC & Biogas Equipment Products | Airsol",
   description:
-    "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, blowers, air washers, dust collectors, HEPA filtration, sheet-metal components and HVAC accessories in Ahmedabad.",
+    "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, blowers, air washers, dust collectors, HEPA filtration and SS304/SS316L refrigerated & molecular sieve biogas dehumidifiers and dryers in Ahmedabad.",
   path: "/products",
 });
 

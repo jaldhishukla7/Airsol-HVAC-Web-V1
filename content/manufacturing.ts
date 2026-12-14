@@ -3,6 +3,7 @@ export const MANUFACTURING_SPACE = "22,000+ sq. ft.";
 export const MANUFACTURING_CAPABILITIES = [
   "HVAC duct manufacturing and fabrication",
   "Air Handling Unit (AHU) fabrication",
+  "Biogas dehumidifiers and twin-tower gas dryer skid fabrication",
   "Commercial kitchen exhaust hoods",
   "Fresh air and exhaust ventilation systems",
   "Industrial ventilation equipment",
