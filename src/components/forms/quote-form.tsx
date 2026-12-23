@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CircleCheck, LoaderCircle } from "lucide-react";
+import { CircleCheck, LoaderCircle, Paperclip, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
@@ -11,11 +11,34 @@ import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PROJECT_TYPES, type ProjectType } from "@content/types";
 import { trackEvent } from "@/lib/analytics";
-import { PRODUCT_CATEGORIES, quoteSchema, type QuoteInput, type QuoteResult } from "@/lib/quote-schema";
-import { SITE } from "@/lib/site";
+import {
+  DRAWING_ACCEPT,
+  PRODUCT_CATEGORIES,
+  quoteSchema,
+  validateDrawingFile,
+  type QuoteInput,
+  type QuoteResult,
+} from "@/lib/quote-schema";
+import { QUOTE_RESPONSE_TIME, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-async function submitQuote(input: QuoteInput): Promise<QuoteResult> {
+async function submitQuote(input: QuoteInput, drawing: File | null): Promise<QuoteResult> {
+  if (drawing) {
+    const formData = new FormData();
+    for (const [k, v] of Object.entries(input)) {
+      if (typeof v === "string") formData.append(k, v);
+    }
+    formData.append("drawing", drawing, drawing.name);
+    const res = await fetch("/api/quote.php", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: formData,
+    });
+    const data = (await res.json()) as QuoteResult;
+    if (typeof data?.ok !== "boolean") throw new Error(`Unexpected response (${res.status})`);
+    return data;
+  }
+
   const res = await fetch("/api/quote.php", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -41,6 +64,9 @@ export function QuoteForm({
 }: Props) {
   const uid = useId();
   const pathname = usePathname();
+  const [fileInputKey, setFileInputKey] = useState(0);
+  const [drawing, setDrawing] = useState<File | null>(null);
+  const [drawingError, setDrawingError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [done, setDone] = useState<{ reference: string; name: string } | null>(null);
 
@@ -71,8 +97,14 @@ export function QuoteForm({
 
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
+    const fileErr = validateDrawingFile(drawing);
+    if (fileErr) {
+      setDrawingError(fileErr);
+      return;
+    }
+    setDrawingError(null);
     try {
-      const res = await submitQuote({ ...values, source: pathname });
+      const res = await submitQuote({ ...values, source: pathname }, drawing);
       if (res.ok) {
         trackEvent("generate_lead", {
           form_name: "quote_request",
@@ -81,12 +113,16 @@ export function QuoteForm({
           page_path: pathname,
         });
         setDone({ reference: res.reference, name: values.name });
+        setDrawing(null);
+        setFileInputKey((k) => k + 1);
         reset();
         return;
       }
       if (res.fieldErrors) {
         for (const [k, msg] of Object.entries(res.fieldErrors)) {
-          if (msg) setError(k as FieldPath<QuoteInput>, { message: msg });
+          if (!msg) continue;
+          if (k === "drawing") setDrawingError(msg);
+          else setError(k as FieldPath<QuoteInput>, { message: msg });
         }
       }
       setServerError(res.error);
@@ -226,6 +262,50 @@ export function QuoteForm({
         { wide: true },
       )}
 
+      <div className="space-y-1.5 sm:col-span-2">
+        <Label htmlFor={`${uid}-drawing`}>
+          Drawing or specification <span className="font-normal text-muted">(optional — PDF, DWG, DXF, JPG, PNG, XLSX, max 10 MB)</span>
+        </Label>
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            key={fileInputKey}
+            id={`${uid}-drawing`}
+            name="drawing"
+            type="file"
+            accept={DRAWING_ACCEPT}
+            aria-invalid={drawingError ? true : undefined}
+            aria-describedby={drawingError ? `${uid}-drawing-err` : undefined}
+            onChange={(e) => {
+              const selected = e.target.files?.[0] ?? null;
+              setDrawing(selected);
+              setDrawingError(validateDrawingFile(selected));
+            }}
+            className="block w-full text-sm text-graphite file:mr-3 file:rounded-md file:border file:border-line file:bg-ice file:px-3 file:py-2 file:text-xs file:font-semibold file:text-navy hover:file:border-cyan dark:text-slate-300 dark:file:border-line-dark dark:file:bg-navy-900 dark:file:text-cyan"
+          />
+          {drawing ? (
+            <button
+              type="button"
+              onClick={() => {
+                setDrawing(null);
+                setDrawingError(null);
+                setFileInputKey((k) => k + 1);
+              }}
+              className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-danger dark:text-slate-400"
+            >
+              <Paperclip className="size-3.5" aria-hidden />
+              <span>{drawing.name}</span>
+              <X className="size-3.5" aria-hidden />
+              <span className="sr-only">Remove attachment</span>
+            </button>
+          ) : null}
+        </div>
+        {drawingError ? (
+          <p id={`${uid}-drawing-err`} className="text-[13px] text-danger">
+            {drawingError}
+          </p>
+        ) : null}
+      </div>
+
       {/* Honeypot field: visually hidden and skipped by keyboard and screen readers. */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor={`${uid}-website`}>Website</label>
@@ -234,7 +314,8 @@ export function QuoteForm({
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[12.5px] leading-relaxed text-muted dark:text-slate-400">
-          Drawings can be emailed to{" "}
+          {QUOTE_RESPONSE_TIME ? `${QUOTE_RESPONSE_TIME}. ` : null}
+          Drawings can also be emailed to{" "}
           {SITE.emails.map((email, idx) => (
             <span key={email}>
               <a href={`mailto:${email}`} className="font-medium text-steel underline dark:text-cyan">

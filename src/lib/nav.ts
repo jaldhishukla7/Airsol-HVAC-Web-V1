@@ -1,3 +1,4 @@
+import { GUJARAT_CITIES } from "@content/gujarat";
 import { INDUSTRIES } from "@content/industries";
 import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { SERVICES } from "@content/services";
@@ -24,8 +25,16 @@ export const MAIN_NAV: NavItem[] = [
     href: "/services",
     mega: {
       heading: "Engineering and site services",
-      items: SERVICES.map((s) => ({ label: s.short, href: `/services/${s.slug}`, icon: s.icon, description: s.summary })),
-      footer: { label: "All services", href: "/services" },
+      items: [
+        ...SERVICES.map((s) => ({ label: s.short, href: `/services/${s.slug}`, icon: s.icon, description: s.summary })),
+        {
+          label: "HVAC company in Gujarat",
+          href: "/gujarat",
+          icon: "factory",
+          description: "Gujarat manufacturing hub plus dedicated Gandhinagar and Vapi-Ankleshwar coverage.",
+        },
+      ],
+      footer: { label: "All services & Gujarat coverage", href: "/services" },
     },
   },
   {
@@ -79,6 +88,8 @@ export const FOOTER_NAV: { heading: string; links: NavLeaf[] }[] = [
     heading: "Company",
     links: [
       { label: "OEM & manufacturing capacity", href: "/manufacturing-capacity" },
+      { label: "HVAC company in Gujarat", href: "/gujarat" },
+      ...GUJARAT_CITIES.map((c) => ({ label: `${c.name} HVAC`, href: `/gujarat/${c.slug}` })),
       { label: "About Airsol", href: "/about" },
       { label: "Projects", href: "/projects" },
       { label: "International", href: "/international" },

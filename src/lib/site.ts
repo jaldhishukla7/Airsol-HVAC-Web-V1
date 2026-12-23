@@ -21,6 +21,12 @@ const todo = <T>(value: T, note: string): Confirmable<T> => ({
   note,
 });
 
+/**
+ * TODO_CONFIRM: confirmed quotation response time SLA.
+ * Left empty by default so unconfirmed response times are not shown.
+ */
+export const QUOTE_RESPONSE_TIME = "";
+
 export const SITE = {
   name: "Airsol HVAC Industry",
   legalName: "Airsol HVAC Industry",

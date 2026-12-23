@@ -2,6 +2,7 @@ import { ArrowRight, FileText } from "lucide-react";
 import Link from "next/link";
 import { QuoteForm } from "@/components/forms/quote-form";
 import { Button } from "@/components/ui/button";
+import { QUOTE_RESPONSE_TIME } from "@/lib/site";
 
 export function QuoteCta({
   title = "Share your drawings or requirements",
@@ -32,7 +33,9 @@ export function QuoteCta({
           <div className={showForm ? "relative z-10 max-w-xl" : "relative z-10 max-w-2xl"}>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-3.5 py-1 font-mono text-xs font-semibold tracking-wider text-cyan-light uppercase">
               <FileText className="size-3.5 text-cyan" />
-              <span>RAPID ENGINEERING ESTIMATE &bull; 24-HOUR RESPONSE</span>
+              <span>
+                RAPID ENGINEERING ESTIMATE{QUOTE_RESPONSE_TIME ? ` • ${QUOTE_RESPONSE_TIME}` : ""}
+              </span>
             </div>
             <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
               {title}

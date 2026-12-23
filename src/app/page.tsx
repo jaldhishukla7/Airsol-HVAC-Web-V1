@@ -63,6 +63,7 @@ export const metadata = pageMetadata({
   description:
     "We manufacture HVAC ducting, AHUs, kitchen exhaust hoods, ventilation equipment and sheet-metal components at our own facility in Ahmedabad.",
   path: "/",
+  image: null,
 });
 
 const APPROACH = [
