@@ -151,9 +151,20 @@ export default function ServicesPage() {
               <h2 className="font-display text-3xl font-semibold text-navy dark:text-white">
                 Projects in the Ahmedabad area
               </h2>
-              <Link href="/projects" className="link-underline text-sm font-semibold text-steel dark:text-cyan">
-                All Projects &rarr;
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/gujarat" className="link-underline text-sm font-semibold text-steel dark:text-cyan">
+                  HVAC in Gujarat &rarr;
+                </Link>
+                <Link href="/gujarat/gandhinagar" className="link-underline text-sm font-semibold text-steel dark:text-cyan">
+                  Gandhinagar &rarr;
+                </Link>
+                <Link href="/gujarat/vapi-ankleshwar" className="link-underline text-sm font-semibold text-steel dark:text-cyan">
+                  Vapi &amp; Ankleshwar &rarr;
+                </Link>
+                <Link href="/projects" className="link-underline text-sm font-semibold text-steel dark:text-cyan">
+                  All Projects &rarr;
+                </Link>
+              </div>
             </div>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {ahmedabadProjects.map((p) => (

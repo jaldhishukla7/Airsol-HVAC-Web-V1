@@ -10,6 +10,11 @@ const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
 const AREA_SERVED_NAMES = SITE.markets.slice(0, 3);
 
+function toIsoDate(value: string): string {
+  const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(value.trim());
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : value;
+}
+
 export function organizationSchema() {
   const org: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -61,8 +66,8 @@ export function organizationSchema() {
         "@type": "Organization",
         name: cert.issuingBody,
       },
-      ...("initialRegistration" in cert ? { validFrom: cert.initialRegistration } : {}),
-      ...("validUntil" in cert ? { expires: cert.validUntil } : {}),
+      ...("initialRegistration" in cert ? { validFrom: toIsoDate(cert.initialRegistration) } : {}),
+      ...("validUntil" in cert ? { expires: toIsoDate(cert.validUntil) } : {}),
     }));
   }
   return org;

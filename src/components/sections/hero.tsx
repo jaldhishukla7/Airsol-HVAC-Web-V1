@@ -43,9 +43,9 @@ export function Hero() {
             className="animate-page-in mt-5 font-display text-[2.45rem] leading-[1.03] font-extrabold tracking-tight text-white sm:text-5xl xl:text-[3.75rem]"
             style={{ animationDelay: "80ms" }}
           >
-            We Are{" "}
+            HVAC Equipment Manufacturer{" "}
             <span className="bg-gradient-to-r from-white via-cyan-light to-cyan bg-clip-text text-transparent">
-              HVAC Manufacturers
+              in Ahmedabad, Gujarat
             </span>
           </h1>
 

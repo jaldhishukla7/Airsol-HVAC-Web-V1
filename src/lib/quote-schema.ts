@@ -49,9 +49,30 @@ export const quoteSchema = z.object({
   source: z.string().max(200).optional(),
 });
 
+export const MAX_DRAWING_BYTES = 10 * 1024 * 1024;
+export const DRAWING_EXTENSIONS = [".pdf", ".dwg", ".dxf", ".jpg", ".jpeg", ".png", ".xlsx"] as const;
+export const DRAWING_ACCEPT = DRAWING_EXTENSIONS.join(",");
+
+/** Validates an optional drawing/specification attachment on the client. */
+export function validateDrawingFile(file: File | null | undefined): string | null {
+  if (!file) return null;
+  const lower = file.name.trim().toLowerCase();
+  const extOk = DRAWING_EXTENSIONS.some((ext) => lower.endsWith(ext));
+  if (!extOk) {
+    return "Unsupported file type. Allowed formats: PDF, DWG, DXF, JPG, PNG, XLSX.";
+  }
+  if (file.size <= 0) {
+    return "The selected file is empty.";
+  }
+  if (file.size > MAX_DRAWING_BYTES) {
+    return "Drawing file must be 10 MB or smaller.";
+  }
+  return null;
+}
+
 export type QuoteInput = z.input<typeof quoteSchema>;
 export type Quote = z.output<typeof quoteSchema>;
 
 export type QuoteResult =
   | { ok: true; reference: string }
-  | { ok: false; error: string; fieldErrors?: Partial<Record<keyof QuoteInput, string>> };
+  | { ok: false; error: string; fieldErrors?: Partial<Record<keyof QuoteInput | "drawing", string>> };

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@content/articles";
+import { GUJARAT_CITIES } from "@content/gujarat";
 import { INDUSTRIES } from "@content/industries";
 import { PRODUCTS } from "@content/products";
 import { PROJECTS } from "@content/projects";
@@ -21,6 +22,7 @@ const PAGE_LASTMOD: Record<string, string> = {
   "/industries": "2026-12-13",
   "/projects": "2026-12-10",
   "/international": "2026-12-13",
+  "/gujarat": "2026-12-23",
   "/blogs": "2026-11-23",
   "/tools": "2026-11-18",
   "/about": "2026-12-13",
@@ -115,9 +117,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...productEntries, ...serviceEntries, ...industryEntries, ...articleEntries, ...projectEntries].map(
+  const gujaratEntries = GUJARAT_CITIES.map((c) => ({
+    path: `/gujarat/${c.slug}`,
+    lastModified: "2026-12-23",
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const withTrailingSlash = (p: string) => (p === "/" ? "/" : p.endsWith("/") ? p : `${p}/`);
+
+  return [
+    ...staticEntries,
+    ...productEntries,
+    ...serviceEntries,
+    ...industryEntries,
+    ...gujaratEntries,
+    ...articleEntries,
+    ...projectEntries,
+  ].map(
     ({ path, lastModified, changeFrequency, priority }) => ({
-      url: absoluteUrl(path),
+      url: absoluteUrl(withTrailingSlash(path)),
       lastModified,
       changeFrequency,
       priority,

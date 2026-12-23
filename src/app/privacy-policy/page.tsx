@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         {
           heading: "What we collect",
           body: [
-            "When you send a quote request or contact form, we receive the details you enter: your name, company, phone number, email address, project type, optional product category, quantity, area, city, country and message, along with the page you sent it from. Drawings or specifications sent to sales@airsolhvac.com or airsolhvac@gmail.com are also retained with your enquiry.",
+            "When you send a quote request or contact form, we receive the details you enter: your name, company, phone number, email address, project type, optional product category, quantity, area, city, country and message, along with the page you sent it from. If you attach an optional technical drawing or specification file (PDF, DWG, DXF, JPG, PNG or XLSX up to 10 MB), that file is stored privately outside our public web directory and forwarded with your enquiry email. Drawings or specifications emailed directly to sales@airsolhvac.com or airsolhvac@gmail.com are also retained with your enquiry.",
             "Our hosting provider keeps standard server logs, such as IP address, browser type and the pages requested, for security and to keep the site running. The calculators on this site run in your browser; the values you enter are not sent to us.",
             "When Google Analytics (GA4) is enabled on a build, it records aggregate page views and interaction events (such as quote form submissions and clicks on phone, email or WhatsApp links) using cookies or similar measurement identifiers.",
           ],

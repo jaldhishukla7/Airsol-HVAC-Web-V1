@@ -1,5 +1,6 @@
 import { AIRNOX } from "@content/airnox";
 import { ARTICLES } from "@content/articles";
+import { GUJARAT_CITIES, GUJARAT_HUB } from "@content/gujarat";
 import { INDUSTRIES } from "@content/industries";
 import { PRODUCTS, PRODUCT_EXTRAS } from "@content/products";
 import { PROJECTS } from "@content/projects";
@@ -41,6 +42,8 @@ export function GET() {
     link("AirnoX Metal Urban Furniture", "/products/airnox/", AIRNOX.subtitle),
     link("Engineering Tools", "/tools/", "CFM/CMH converter, ACH airflow estimator, and kitchen exhaust calculator"),
     link("Engineering Blogs", "/blogs/", "Technical selection guides for AHUs, blowers, kitchen exhaust, and ACH"),
+    link("HVAC Company in Gujarat", "/gujarat/", GUJARAT_HUB.summary),
+    ...GUJARAT_CITIES.map((c) => link(`${c.name} HVAC`, `/gujarat/${c.slug}/`, c.summary)),
     link("International Supply", "/international/", "Custom-manufactured HVAC equipment from India for UAE, USA & global markets"),
     link("About Airsol", "/about/", "Company background, space, machinery and quality approach"),
     link("Request a Quote", "/request-a-quote/", "Submit equipment or HVAC project quote requests"),
