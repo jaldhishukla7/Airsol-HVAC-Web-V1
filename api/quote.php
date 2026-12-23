@@ -34,6 +34,8 @@ const DEFAULT_FROM       = 'Airsol Website <website@airsolhvac.com>';
 const RATE_LIMIT         = 5;          // requests ...
 const RATE_WINDOW_SEC    = 10 * 60;    // ... per 10 minutes per IP
 const MAX_BODY_BYTES     = 64 * 1024;
+const MAX_FILE_BYTES     = 10 * 1024 * 1024; // 10 MB max drawing upload
+const DRAWING_EXTENSIONS = ['pdf', 'dwg', 'dxf', 'jpg', 'jpeg', 'png', 'xlsx'];
 
 $PRIVATE_DIR = dirname(__DIR__, 2) . '/airsol-private';
 
@@ -113,13 +115,27 @@ if ($origin !== '') {
     }
 }
 
-$raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
-if ($raw === false || strlen($raw) > MAX_BODY_BYTES) {
-    respond(['ok' => false, 'error' => 'Request too large.'], 413);
-}
-$input = json_decode($raw, true);
-if (!is_array($input) || array_is_list($input) && $input !== []) {
-    respond(['ok' => false, 'error' => 'Invalid request.'], 400);
+$contentType = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
+$isMultipart = str_contains($contentType, 'multipart/form-data');
+
+if ($isMultipart) {
+    if ($_POST === [] && $_FILES === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+        respond([
+            'ok' => false,
+            'error' => 'Uploaded file exceeds the server upload limit (max 10 MB).',
+            'fieldErrors' => ['drawing' => 'Drawing file must be 10 MB or smaller.'],
+        ], 413);
+    }
+    $input = $_POST;
+} else {
+    $raw = file_get_contents('php://input', false, null, 0, MAX_BODY_BYTES + 1);
+    if ($raw === false || strlen($raw) > MAX_BODY_BYTES) {
+        respond(['ok' => false, 'error' => 'Request too large.'], 413);
+    }
+    $input = json_decode($raw, true);
+    if (!is_array($input) || array_is_list($input) && $input !== []) {
+        respond(['ok' => false, 'error' => 'Invalid request.'], 400);
+    }
 }
 
 /* ------------------------------------------------------------------ */
@@ -281,6 +297,117 @@ if ($v !== null) {
     $data['source'] = $v;
 }
 
+/** Validates an optional uploaded drawing file against extension, size, MIME, and magic header rules. */
+function inspect_drawing_upload(array $file): array
+{
+    $errCode = $file['error'] ?? UPLOAD_ERR_NO_FILE;
+    if ($errCode === UPLOAD_ERR_NO_FILE) {
+        return ['present' => false];
+    }
+    if ($errCode === UPLOAD_ERR_INI_SIZE || $errCode === UPLOAD_ERR_FORM_SIZE) {
+        return ['error' => 'Drawing file must be 10 MB or smaller.'];
+    }
+    if ($errCode !== UPLOAD_ERR_OK) {
+        return ['error' => 'File upload failed. Please try again.'];
+    }
+
+    $tmpName  = (string) ($file['tmp_name'] ?? '');
+    $origName = (string) ($file['name'] ?? '');
+    if ($tmpName === '' || !is_uploaded_file($tmpName)) {
+        return ['error' => 'Invalid file upload.'];
+    }
+
+    $ext = strtolower((string) pathinfo($origName, PATHINFO_EXTENSION));
+    if ($ext === '' || !in_array($ext, DRAWING_EXTENSIONS, true)) {
+        return ['error' => 'Unsupported file type. Allowed formats: PDF, DWG, DXF, JPG, PNG, XLSX.'];
+    }
+
+    $size = @filesize($tmpName);
+    if ($size === false || $size <= 0) {
+        return ['error' => 'The uploaded file is empty.'];
+    }
+    if ($size > MAX_FILE_BYTES) {
+        return ['error' => 'Drawing file must be 10 MB or smaller.'];
+    }
+
+    $detectedMime = '';
+    if (function_exists('finfo_open')) {
+        $finfo = @finfo_open(FILEINFO_MIME_TYPE);
+        if ($finfo !== false) {
+            $detected = @finfo_file($finfo, $tmpName);
+            if (is_string($detected)) $detectedMime = strtolower($detected);
+            finfo_close($finfo);
+        }
+    }
+    $clientMime = strtolower(trim((string) ($file['type'] ?? '')));
+    $head = (string) @file_get_contents($tmpName, false, null, 0, 16);
+
+    $allowedMimes = [
+        'pdf'  => ['application/pdf'],
+        'jpg'  => ['image/jpeg', 'image/pjpeg'],
+        'jpeg' => ['image/jpeg', 'image/pjpeg'],
+        'png'  => ['image/png'],
+        'xlsx' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/zip', 'application/octet-stream'],
+        'dwg'  => ['application/acad', 'application/x-acad', 'application/autocad_dwg', 'image/vnd.dwg', 'application/dwg', 'application/octet-stream'],
+        'dxf'  => ['application/dxf', 'image/vnd.dwg', 'image/vnd.dxf', 'image/x-dxf', 'text/plain', 'application/octet-stream'],
+    ];
+
+    if ($detectedMime !== '' && !in_array($detectedMime, $allowedMimes[$ext], true)) {
+        return ['error' => 'File contents do not match the declared file type.'];
+    }
+    if ($clientMime !== '' && !in_array($clientMime, $allowedMimes[$ext], true)) {
+        return ['error' => 'Unsupported content type for this drawing file.'];
+    }
+
+    $magicOk = match ($ext) {
+        'pdf'         => str_starts_with($head, '%PDF-'),
+        'png'         => str_starts_with($head, "\x89PNG\r\n\x1a\n"),
+        'jpg', 'jpeg' => str_starts_with($head, "\xFF\xD8\xFF"),
+        'xlsx'        => str_starts_with($head, 'PK'),
+        'dwg'         => str_starts_with($head, 'AC10'),
+        'dxf'         => !preg_match('/<\?php|<script\b|<html\b/i', $head),
+        default       => false,
+    };
+    if (!$magicOk) {
+        return ['error' => 'File header does not match a valid ' . strtoupper($ext) . ' file.'];
+    }
+
+    $emailMime = match ($ext) {
+        'pdf'         => 'application/pdf',
+        'jpg', 'jpeg' => 'image/jpeg',
+        'png'         => 'image/png',
+        'xlsx'        => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'dwg'         => 'application/acad',
+        'dxf'         => 'application/dxf',
+    };
+
+    $safeOrig = preg_replace('/[^A-Za-z0-9._-]/', '_', basename($origName));
+    if (!is_string($safeOrig) || $safeOrig === '' || $safeOrig === '.' || $safeOrig === '..') {
+        $safeOrig = 'drawing.' . $ext;
+    }
+
+    return [
+        'present'  => true,
+        'tmpName'  => $tmpName,
+        'ext'      => $ext,
+        'size'     => $size,
+        'mime'     => $emailMime,
+        'origName' => $safeOrig,
+    ];
+}
+
+$drawingInfo = ['present' => false];
+if (isset($_FILES['drawing'])) {
+    if (!is_array($_FILES['drawing']) || is_array($_FILES['drawing']['error'] ?? null)) {
+        $errors['drawing'] = 'Upload one drawing file at a time.';
+    } else {
+        $drawingInfo = inspect_drawing_upload($_FILES['drawing']);
+        if (isset($drawingInfo['error'])) {
+            $errors['drawing'] = $drawingInfo['error'];
+        }
+    }
+}
+
 if ($errors !== []) {
     // A filled honeypot means a bot: pretend success so it learns nothing.
     if (isset($errors['website'])) {
@@ -370,6 +497,29 @@ if ($store !== null && is_readable($store . '/quote-config.php')) {
 }
 
 $reference = make_reference();
+$savedAttachment = null;
+if (($drawingInfo['present'] ?? false) === true) {
+    $uploadsDir = $store !== null ? private_dir($store . '/uploads') : null;
+    $storedName = $reference . '-' . bin2hex(random_bytes(8)) . '.' . $drawingInfo['ext'];
+    $bytes      = @file_get_contents((string) $drawingInfo['tmpName']);
+    if ($bytes === false) {
+        respond(['ok' => false, 'error' => 'Could not read the uploaded drawing file.'], 400);
+    }
+    if ($uploadsDir !== null) {
+        $destPath = $uploadsDir . '/' . $storedName;
+        if (!@move_uploaded_file((string) $drawingInfo['tmpName'], $destPath)) {
+            @file_put_contents($destPath, $bytes, LOCK_EX);
+        }
+    }
+    $savedAttachment = [
+        'filename'   => (string) $drawingInfo['origName'],
+        'storedName' => $storedName,
+        'mime'       => (string) $drawingInfo['mime'],
+        'size'       => (int) $drawingInfo['size'],
+        'bytes'      => $bytes,
+    ];
+}
+
 $q = $data + [
     'company' => '',
     'productCategory' => '',
@@ -392,6 +542,7 @@ $rows = [
     ['Area (sq ft)', $q['area'] !== '' ? $q['area'] : '-'],
     ['City', $q['city'] !== '' ? $q['city'] : '-'],
     ['Country', $q['country'] !== '' ? $q['country'] : '-'],
+    ['Drawing attachment', $savedAttachment !== null ? ($savedAttachment['filename'] . ' (' . round($savedAttachment['size'] / 1024, 1) . ' KB)') : '-'],
     ['Sent from', $q['source'] !== '' ? $q['source'] : '-'],
     ['Message', $q['message']],
 ];
@@ -450,23 +601,49 @@ function send_via_resend(string $apiKey, array $payload): void
     }
 }
 
-function send_via_mail(string $from, string $to, string $replyTo, string $subject, string $text, string $html): void
-{
-    $boundary = 'b' . bin2hex(random_bytes(12));
+function send_via_mail(
+    string $from,
+    string $to,
+    string $replyTo,
+    string $subject,
+    string $text,
+    string $html,
+    ?array $attachment = null
+): void {
+    $altBoundary = 'alt' . bin2hex(random_bytes(10));
+    $altBody = "--{$altBoundary}\r\n"
+             . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+             . chunk_split(base64_encode($text))
+             . "--{$altBoundary}\r\n"
+             . "Content-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+             . chunk_split(base64_encode($html))
+             . "--{$altBoundary}--\r\n";
+
     $headers = [
         'From: ' . $from,
         'Reply-To: ' . $replyTo,
         'MIME-Version: 1.0',
-        'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
         'X-Mailer: Airsol-Website',
     ];
-    $body = "--{$boundary}\r\n"
-          . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-          . chunk_split(base64_encode($text))
-          . "--{$boundary}\r\n"
-          . "Content-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-          . chunk_split(base64_encode($html))
-          . "--{$boundary}--\r\n";
+
+    if ($attachment !== null) {
+        $mixBoundary = 'mix' . bin2hex(random_bytes(10));
+        $headers[]   = 'Content-Type: multipart/mixed; boundary="' . $mixBoundary . '"';
+        $safeName    = str_replace(['"', "\r", "\n"], '', (string) $attachment['filename']);
+        $body = "--{$mixBoundary}\r\n"
+              . "Content-Type: multipart/alternative; boundary=\"{$altBoundary}\"\r\n\r\n"
+              . $altBody
+              . "--{$mixBoundary}\r\n"
+              . "Content-Type: {$attachment['mime']}; name=\"{$safeName}\"\r\n"
+              . "Content-Disposition: attachment; filename=\"{$safeName}\"\r\n"
+              . "Content-Transfer-Encoding: base64\r\n\r\n"
+              . chunk_split(base64_encode((string) $attachment['bytes']))
+              . "--{$mixBoundary}--\r\n";
+    } else {
+        $headers[] = 'Content-Type: multipart/alternative; boundary="' . $altBoundary . '"';
+        $body      = $altBody;
+    }
+
     $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
     // Envelope sender = the From address, which helps SPF on Hostinger.
@@ -493,21 +670,39 @@ function save_quote(?string $dir, array $record): void
     );
 }
 
-$record = $data + ['reference' => $reference, 'receivedAt' => (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d\TH:i:s.v\Z')];
+$record = $data + [
+    'reference' => $reference,
+    'receivedAt' => (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d\TH:i:s.v\Z'),
+    ...($savedAttachment !== null ? [
+        'attachment' => [
+            'storedName' => $savedAttachment['storedName'],
+            'originalName' => $savedAttachment['filename'],
+            'mime' => $savedAttachment['mime'],
+            'size' => $savedAttachment['size'],
+        ],
+    ] : []),
+];
 
 try {
     $apiKey = (string) ($config['resend_api_key'] ?? '');
     if ($apiKey !== '') {
-        send_via_resend($apiKey, [
+        $payload = [
             'from' => $from,
             'to' => [$to],
             'reply_to' => $replyTo,
             'subject' => $subject,
             'text' => $text,
             'html' => $html,
-        ]);
+        ];
+        if ($savedAttachment !== null) {
+            $payload['attachments'] = [[
+                'filename' => $savedAttachment['filename'],
+                'content' => base64_encode((string) $savedAttachment['bytes']),
+            ]];
+        }
+        send_via_resend($apiKey, $payload);
     } else {
-        send_via_mail($from, $to, $replyTo, $subject, $text, $html);
+        send_via_mail($from, $to, $replyTo, $subject, $text, $html, $savedAttachment);
     }
 } catch (Throwable $e) {
     error_log('[quote] email failed: ' . $e->getMessage());
